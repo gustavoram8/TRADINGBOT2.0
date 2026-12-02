@@ -529,6 +529,14 @@ def mide(ruta, cajas, nuevas=None):
                 out.append(None)
                 continue
             alto, bajo, ct, cb, sx0, sx1 = r
+            # 🔑 Si la vela tiene CONTORNO oscuro, manda el contorno y no el
+            #    color. Ver `AF.por_contorno` (2026-12-02): las cajas de
+            #    TradingView del mismo color que la vela hacían medir el
+            #    sombreado del stop como si fuera la vela.
+            c = AF.por_contorno(a, sx0, sx1, by0, by1, (gy0, gy1),
+                                (alto, bajo))
+            if c:
+                alto, bajo, ct, cb, sx0, sx1 = c
             # 🔴 El color se lee del INTERIOR del cuerpo, sin el contorno.
             #    Ver `AF.color_cuerpo`: con velas de borde negro —las de
             #    TradingView por defecto— el borde ganaba la votación en las

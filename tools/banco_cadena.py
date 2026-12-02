@@ -96,6 +96,12 @@ PISTAS_DIB = [False]
 # Interruptor del BORDE del cuerpo (relleno con contorno de otro color, como
 # TradingView). Ver el sexto agujero de fabrica en `lamina`.
 BORDES = [True]
+# Interruptor del ESTILO TRADINGVIEW en la fábrica: mecha del color del borde
+# y cajas del MISMO color que el relleno de la vela. Ver `lamina`.
+ESTILO_TV = [True]
+# Interruptor de la medición por CONTORNO oscuro (`AF.por_contorno`,
+# 2026-12-02). Encendido = igual que la cadena; `--sin-contorno` mide el antes.
+CONTORNO = [True]
 # Interruptor del PASO: True = la cadena lo mide sola (como en produccion),
 # False = se le regala el verdadero (como hacia el banco hasta el 13-sep).
 PASO_MEDIDO = [True]
@@ -291,6 +297,33 @@ def lamina(ruta, rnd, n=60, marca_de_agua=True, verticales=True,
     #    ANTES de las velas. Ver `_marca_de_agua`.
     if marca_de_agua:
         im = _marca_de_agua(im, t, rnd)
+
+    # 🔴 SÉPTIMO AGUJERO DE FÁBRICA (2026-12-02) — EL ESTILO TRADINGVIEW DEL
+    #    DUEÑO. En `mnq_long_ote` sus velas llevan contorno Y MECHA negros, y
+    #    la caja de posición de TradingView (TP/SL) pinta detrás una franja del
+    #    MISMO color que el relleno de su vela alcista. La fábrica no tenía ni
+    #    lo uno (la mecha iba siempre del color del cuerpo) ni lo otro (la zona
+    #    se elegía a propósito de otro color). Resultado medido: la vela 131 se
+    #    midió sobre el sombreado rosa del stop y salió un BOS en el aire.
+    #    🔑 Con contorno, una zona del color del relleno SÍ es legítima: la
+    #    vela sigue viéndose por su borde. Sin contorno no, y no se dibuja.
+    #    ⚠️ Todo con un azar APARTE, sembrado con el tema, para no consumir
+    #    `rnd`: con `ESTILO_TV` apagado las láminas son las de siempre, byte a
+    #    byte, y los números viejos siguen siendo comparables.
+    t['mecha_borde'] = False
+    if ESTILO_TV[0] and t['borde'] and sum(t['fondo']) > 380:
+        r2 = random.Random(hash((t['fondo'], t['sube'], t['baja'], AN)))
+        t['mecha_borde'] = r2.random() < 0.7
+        # ⚠️ La caja solo si la mecha es del borde: con la mecha del color del
+        #    relleno, sobre una caja de ese mismo color la mecha NO EXISTE en
+        #    la imagen, y el banco le cobraría al extractor no ver lo invisible.
+        if t['mecha_borde'] and r2.random() < 0.6:
+            for _ in range(r2.randint(1, 2)):
+                bx = r2.randint(MARGEN_X, AN - 300)
+                caja = (bx, r2.randint(60, AL // 2), bx + r2.randint(80, 260),
+                        r2.randint(AL // 2, AL - 40))
+                d0 = ImageDraw.Draw(im)
+                d0.rectangle(caja, fill=r2.choice([t['sube'], t['baja']]))
     d = ImageDraw.Draw(im)
 
     paso = t['ancho'] + t['sep']
@@ -304,7 +337,8 @@ def lamina(ruta, rnd, n=60, marca_de_agua=True, verticales=True,
         cx = x + t['ancho'] // 2
         yo, yc, yh, yl = py(o), py(c), py(h), py(l)
         ct, cb = min(yo, yc), max(yo, yc)
-        d.line([(cx, yh), (cx, yl)], fill=col)
+        d.line([(cx, yh), (cx, yl)],
+               fill=t['borde'] if t['mecha_borde'] else col)
         if t['hueco_cuerpo'] and alc:
             d.rectangle([x, ct, x + t['ancho'] - 1, cb], outline=col)
         elif t['borde']:
@@ -489,6 +523,13 @@ def _mide1(ruta, columnas, guias=None, banda=None, tope=None,
             out.append(None)
             continue
         alto, bajo, ct, cb, sx0, sx1 = r
+        # 🔴 MISMA REGLA QUE LA CADENA (`analizador2.mide`): si la vela tiene
+        #    contorno oscuro, manda el contorno. Si el banco no lo hiciera,
+        #    mediría un programa que ya no es el que corre.
+        if CONTORNO[0]:
+            c = AF.por_contorno(a, sx0, sx1, Y0, Y1, guia, (alto, bajo))
+            if c:
+                alto, bajo, ct, cb, sx0, sx1 = c
         out.append({'x0': sx0, 'x1': sx1, 'max': alto, 'min': bajo,
                     'cuerpo_alto': ct, 'cuerpo_bajo': cb,
                     'color': _color_cuerpo(a, sx0, sx1, ct, cb)})
@@ -1023,6 +1064,11 @@ if __name__ == '__main__':
     ap.add_argument('--salida', default=os.path.join(RAIZ, 'out', 'banco_cadena'))
     ap.add_argument('--paso-regalado', action='store_true',
                     help='le da a la cadena el paso VERDADERO en vez de dejar que lo mida, como hacia el banco hasta el 13-sep')
+    ap.add_argument('--sin-estilo-tv', action='store_true',
+                    help='láminas como antes del 2026-12-02 (sin mecha negra '
+                         'ni cajas del color de la vela)')
+    ap.add_argument('--sin-contorno', action='store_true',
+                    help='mide sin la regla del contorno oscuro (el ANTES)')
     ap.add_argument('--sin-bordes', action='store_true',
                     help='dibuja los cuerpos SIN contorno, para medir cuanto '
                          'cuesta el borde con las MISMAS laminas')
@@ -1052,6 +1098,10 @@ if __name__ == '__main__':
     VERTICALES[0] = not a.sin_verticales
     DIBUJOS[0] = not a.sin_dibujos
     PISTAS_DIB[0] = a.pistas_dib
+    if a.sin_estilo_tv:
+        ESTILO_TV[0] = False
+    if a.sin_contorno:
+        CONTORNO[0] = False
     if a.sin_bordes:
         BORDES[0] = False
     if a.paso_regalado:

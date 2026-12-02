@@ -949,6 +949,177 @@ def afina(a, x0, x1, y0, y1, margen=5, deslizar=False, guia=None,
     return (y0 + alto, y0 + bajo, y0 + ct, y0 + cb, x0, x1)
 
 
+# ══════════════════════════════════════════════════════════════════════════
+# 🔑 MEDIR POR EL CONTORNO NEGRO (2026-12-02)
+# ══════════════════════════════════════════════════════════════════════════
+# 🔴 EL FALLO QUE LO PIDE, cazado por el dueño en `mnq_long_ote`: la vela 131
+#    (gris clara, relleno (172,176,188)) cae sobre la franja gris de la caja
+#    de posición de TradingView (177,174,170). Por COLOR son la misma cosa:
+#    `afina` tomó la vela por fondo y midió el sombreado ROSA del stop como si
+#    fuera la vela → una vela plana que "cerraba" en 29.418 (la línea del SL)
+#    y un BOS bajista dibujado en el aire. La vela 124 se enganchó al borde del
+#    recuadro verde de su indicador de FVG (máximo 29.543 en vez de 29.508).
+#    Es el mismo caso que la caja de Asia de `nq_5m_oct` (mismo RGB que la
+#    vela): ninguna regla de COLOR los separa.
+# 🔑 Lo que sí los separa es la FORMA: TradingView pinta cada vela con un
+#    contorno oscuro de 1 px —dos bordes verticales a la distancia exacta del
+#    ancho del cuerpo, cerrados arriba y abajo— y una mecha oscura de 1 px en
+#    el centro. Ninguna caja, sombreado ni recuadro de indicador tiene eso.
+#    Así que, cuando la vela TIENE contorno oscuro, se mide por el contorno y
+#    no por el color.
+# ⚠️ Si la vela no tiene contorno oscuro (velas lisas, huecas de color, temas
+#    oscuros con borde claro) esta función devuelve None y manda `afina`.
+# 📊 MEDIDO (2026-12-02):
+#    · `mnq_long_ote`: 79 de 135 velas cambian, y las 79 se revisaron a ojo
+#      ampliadas: en TODAS la nueva cae sobre la vela y la vieja sobre textos
+#      ("NYAM.L", "LO.L", la cabecera), la línea "$$" o el sombreado del SL.
+#      `mes_long_ote`: 47 de 109, mismo resultado. Con las velas bien, el
+#      0,5 de su fib sale en 29.525,71 (su gráfico: 29.526,00) con anclas
+#      117 y 121, y el MSS bajista cae en la 133 — donde su propio indicador
+#      pone "ChoCh". El BOS de la 131 desaparece.
+#    · Banco, semilla 7, 72 láminas: con las láminas de siempre NADA cambia
+#      (extenso 88,9 = 88,9). Con el estilo TradingView (`ESTILO_TV`):
+#      extenso 89,2 → 90,6 · FVG 81,7 → 83,9 · OB 74,2 → 75,7 · DOL 84,0 →
+#      85,6. Una sola semilla: la tabla PRECISION de analizador2 NO se tocó.
+#    ⛔ La 1ª versión no miraba el tema y en temas OSCUROS se tragaba la
+#      imagen entera: el banco bajó a 25,4%. Por eso existen FONDO_CLARO y
+#      la condición de la mecha oscura.
+NEGRO_CONTORNO = 80    # canal máximo de un píxel de contorno
+HUECO_MECHA = 2        # filas que puede cortar una línea que cruza la mecha
+CONTORNO_MIN = 3       # filas seguidas de los dos bordes para creer en un cuerpo
+FONDO_CLARO = 150     # mediana del canal máximo para considerar el fondo claro
+HUECO_CONTORNO = 8     # filas que un dibujo encima puede cortar los dos bordes (flecha de salida: 6)
+
+
+def _solape(t, y0, ref):
+    """Filas en común entre el tramo t (relativo a y0) y ref=(ya, yb)."""
+    if not ref:
+        return 0
+    return max(0, min(t[1] + y0, ref[1]) - max(t[0] + y0, ref[0]) + 1)
+
+
+def _tramos(fila, hueco=0):
+    """Tramos de True seguidos (índices ini, fin), tolerando `hueco` Falses."""
+    out, ini, ult = [], None, None
+    for i, f in enumerate(fila):
+        if not f:
+            continue
+        if ini is None:
+            ini = i
+        elif i - ult > hueco + 1:
+            out.append((ini, ult))
+            ini = i
+        ult = i
+    if ini is not None:
+        out.append((ini, ult))
+    return out
+
+
+def por_contorno(a, sx0, sx1, y0, y1, guia=None, previo=None):
+    """(alto, bajo, cuerpo_alto, cuerpo_bajo, x0, x1) leídos del CONTORNO
+    oscuro de la vela, o None si la vela no tiene contorno claro.
+
+    `guia` = (gy0, gy1) del modelo; `previo` = (alto, bajo) de `afina`. Sirven
+    para elegir, entre varios tramos, el que es esta vela."""
+    H, W, _ = a.shape
+    # ⚠️ La búsqueda NO se recorta a la guía: el modelo a veces encierra solo
+    #    un trozo de la vela (en la 133 de `mnq_long_ote`, la mitad de abajo) y
+    #    un recorte a la guía la partía. La guía solo sirve para ELEGIR.
+    y0 = max(0, y0)
+    y1 = min(H, y1)
+    if y1 - y0 < CONTORNO_MIN:
+        return None
+    ancho = sx1 - sx0 + 1
+    if ancho < 3:
+        return None
+    ref = guia or previo
+    lx0 = max(0, sx0 - 2)
+    lx1 = min(W - 1, sx1 + 2)
+    zona = a[y0:y1, lx0:lx1 + 1]
+    # ⚠️ SOLO CON TEMA CLARO. En un tema oscuro el propio fondo pasa por
+    #    "negro" y el método se traga la imagen entera (el banco lo cazó:
+    #    medición 88,9% → 25,4% con la primera versión).
+    #    🔑 El tema se mira en el GRÁFICO ENTERO, no en la franja de la vela:
+    #    en una zona de velas oscuras pegadas (la 124 entre la 123 y la 125)
+    #    la franja sale oscura aunque el fondo sea claro.
+    if np.median(a[::7, ::7].max(2)) < FONDO_CLARO:
+        return None
+    neg = zona.max(2) < NEGRO_CONTORNO
+
+    # Los dos bordes: columnas oscuras separadas por el ancho del cuerpo (±1).
+    mejor = None
+    for il in range(neg.shape[1]):
+        for sep in (ancho - 2, ancho - 1, ancho):
+            ir = il + sep
+            if sep < 2 or ir >= neg.shape[1]:
+                continue
+            ambos = neg[:, il] & neg[:, ir]
+            # Hueco de HUECO_CONTORNO filas: la flecha de salida de TradingView
+            # (blanca con borde rojo) corta los dos bordes unas 4 filas.
+            tr = _tramos(ambos, HUECO_CONTORNO)
+            if not tr:
+                continue
+            t = max(tr, key=lambda t: (_solape(t, y0, ref), t[1] - t[0]))
+            largo = t[1] - t[0] + 1
+            # cerrado arriba y abajo: las filas extremas oscuras de borde a
+            # borde, SIN un solo hueco. ⚠️ Con 0,7 una vela rellena de oscuro
+            # (la 124) se emparejaba con el borde de la vecina saltando el
+            # píxel claro que las separa.
+            tapa = (neg[t[0], il:ir + 1].all() and
+                    neg[t[1], il:ir + 1].all())
+            if largo < CONTORNO_MIN or not tapa:
+                continue
+            centrado = -abs((il + ir) / 2.0 + lx0 - (sx0 + sx1) / 2.0)
+            clave = (_solape(t, y0, ref) > 0, centrado >= -1.5, largo,
+                     centrado)
+            if mejor is None or clave > mejor[0]:
+                mejor = (clave, il, ir, t)
+    if mejor is None:
+        return None
+    _, il, ir, (ct, cb) = mejor
+
+    # Una fila es LÍNEA (nivel, fib, borde de caja) si es oscura también fuera
+    # de la vela por los dos lados: no cuenta como mecha.
+    def es_linea(i):
+        iz = neg[i, :max(0, il - 1)]
+        de = neg[i, min(neg.shape[1], ir + 2):]
+        return iz.any() and de.any()
+
+    xc0, xc1 = il + (ir - il) // 2, il + (ir - il + 1) // 2
+    mecha = neg[:, xc0] | neg[:, xc1]
+    lin = np.array([es_linea(i) for i in range(neg.shape[0])])
+    util = mecha & ~lin
+
+    def extiende(desde, paso):
+        i, ultimo, hueco = desde, desde, 0
+        while 0 <= i + paso < neg.shape[0]:
+            i += paso
+            if util[i]:
+                ultimo, hueco = i, 0
+            else:
+                hueco += 1
+                if hueco > HUECO_MECHA:
+                    break
+        return ultimo
+
+    alto = extiende(ct, -1)
+    bajo = extiende(cb, +1)
+    # ⚠️ SOLO SI LA MECHA TAMBIÉN ES OSCURA (como en TradingView por defecto).
+    #    Si `afina` ve mecha y aquí no aparece ninguna oscura, la mecha es del
+    #    color de la vela: este método no la ve y no debe sustituir a nada
+    #    (en el banco la mecha va del color del cuerpo).
+    if previo and alto == ct and bajo == cb:
+        if previo[0] < ct + y0 - 2 or previo[1] > cb + y0 + 2:
+            return None
+    # ¿Es ESTA la vela? Tiene que solaparse con la guía (o con lo que midió
+    # `afina` si no hay guía). Un contorno ajeno no reemplaza a nada.
+    if ref:
+        s = min(bajo + y0, ref[1]) - max(alto + y0, ref[0])
+        if s < 0:
+            return None
+    return (alto + y0, bajo + y0, ct + y0, cb + y0, il + lx0, ir + lx0)
+
+
 def dibuja(ruta, columnas, salida, banda=None, margen=5, deslizar=False):
     """`columnas` = [(x0,x1)] o [(x0,x1,gy0,gy1)] si se tiene la guía de la IA."""
     """Pinta el recuadro AJUSTADO de cada vela y devuelve las medidas."""
