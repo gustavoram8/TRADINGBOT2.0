@@ -1053,6 +1053,13 @@ if __name__ == '__main__':
                                        'anterior. Corre la cadena entera SIN '
                                        'red y SIN cuota.')
     ap.add_argument('--max-velas', type=int, default=80)
+    # 🔑 (2026-12-02) El paso forzado existía en `analiza()` y en
+    #    `analizador_lab`, pero NO aquí: los docs lo citaban como escape manual
+    #    de esta herramienta y no se podía usar. En `mnq_mobile.jpg` el
+    #    estimador da 17,01 donde el real es 8,74.
+    ap.add_argument('--paso', type=float,
+                    help='px entre vela y vela medidos a mano (muleta de '
+                         'laboratorio, ver analiza)')
     ap.add_argument('--ref', type=int,
                     help='vela desde la que se mira el DOL y la resistencia de '
                          'cada nivel (por defecto la última). Se le pasa la '
@@ -1071,7 +1078,8 @@ if __name__ == '__main__':
         # modelo se puede cambiar, una medición sin esa línea no se puede
         # comparar con otra.
         print('modelo: %s' % a.modelo)
-    r = analiza(a.imagen, prov, modelo, cajas, a.max_velas, ref=a.ref)
+    r = analiza(a.imagen, prov, modelo, cajas, a.max_velas, ref=a.ref,
+                paso=a.paso)
     p, velas, escala = r['panel'], r['velas'], r['escala']
     print('\npanel x %d-%d · paso %.2f px · %d velas medidas'
           % (p['x0'], p['x1'], p['paso'], len(velas)))
