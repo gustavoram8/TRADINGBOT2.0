@@ -66,3 +66,13 @@ Las dos causas, medidas:
 sortea cuerpos rellenos o huecos a propósito para que la cadena aguante las dos
 cosas. De ahí salió la confusión original: un hallazgo verdadero *sobre el
 banco* se arrastró a las capturas del dueño, donde es falso.
+
+### `mnq_mobile.jpg` — MNQ 5m, captura de MÓVIL (dictado por el dueño, 2026-12-05)
+- **Alcistas: BLANCAS.** Medido con `colores_velas.py`: `(255,255,255)`.
+- **Bajistas: NEGRAS.** Medido: `(0,0,0)` (y grises `(29-31,…)` del suavizado del JPG).
+- Contorno negro de 1 px en las dos. **RELLENAS. NO son huecas.**
+- ⚠️ "En este gráfico en específico": el tema de su móvil NO es el de sus
+  capturas de computadora (gris claro / negro). Cada captura lleva su ficha.
+- Fondo crema `(252,240,228)`. Paso entre velas **8,74 px** contado a mano
+  (eje de tiempo: 8,78); el estimador da **17,01 — el DOBLE**, primer caso
+  real en que falla por lo ALTO. Correr con `--paso 8.74`.
