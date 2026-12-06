@@ -581,7 +581,7 @@ def serie(velas):
     return out
 
 
-def hechos(ohlc, ref=None, rango=None):
+def hechos(ohlc, ref=None, rango=None, nivel=None):
     """Los hechos, por familia, con el índice de la vela.
 
     `ref` es la vela desde la que se mira el DOL y la resistencia de cada
@@ -716,14 +716,39 @@ def hechos(ohlc, ref=None, rango=None):
     #    separar; el silencio no es una instrucción).
     rg = HG.rango_de(ohlc, rango[0], rango[1], ref=r_ref) if rango else None
     if rg:
-        u = HG.ubica(rg, HG._c(ohlc[r_ref]))
-        if u:
+        cierre = HG._c(ohlc[r_ref])
+        u = HG.ubica(rg, cierre)
+        # 🔴 EL NIVEL DE SU FIB EN EL QUE ENTRÓ (2026-12-06, pedido del dueño:
+        #    *"no quisiera decirle entré en el 0,5 y que solo entienda que
+        #    entré por algún lugar cercano a esa vela"*). Sin esto el bloque
+        #    ubicaba el CIERRE de la vela de entrada: en `mnq_mobile` entró con
+        #    la mecha EXACTAMENTE en el 0,5 y la vela cerró más arriba, así que
+        #    el bloque dijo "premium, retroceso del 39%" y la IA le escribió
+        #    que había entrado caro. Con sus anclas y su nivel, el precio de
+        #    entrada se CALCULA al tick: es su fib, no una estimación.
+        if nivel is not None and u:
+            precio = (rg['techo'] - nivel * rg['rango']
+                      if rg['pierna'] == 'alcista'
+                      else rg['suelo'] + nivel * rg['rango'])
+            ue = HG.ubica(rg, precio)
+            if ue:
+                out['rangop'] = [dict(rg, i=r_ref, nivel=nivel,
+                                      precio_entrada=precio, cierre=cierre,
+                                      ret_cierre=u['retroceso'], **ue)]
+        elif u:
             out['rangop'] = [dict(rg, i=r_ref, **u)]
     out['manip'] = HG.manipulacion(ohlc, K_SWING)
     out['acum'] = HG.acumulacion(ohlc)
+    # 🔑 Cada order block lleva la vela del FVG que lo CONFIRMA. Un OB solo
+    #    existe cuando llega el desplazamiento: en `mnq_mobile` el "OB bajista
+    #    de la vela 33" (su vela de entrada) nace del FVG de la 37 —la de su
+    #    stop— y la IA escribió que le estorbaba "en el momento de la
+    #    entrada". Nombrando la vela que lo confirma, la ventana del
+    #    laboratorio lo pone donde va: en "lo que pasó después".
     out['ob'] = _sin_repetir(
         [{'i': o['i'], 'tipo': o['tipo'], 'suelo': o['suelo'],
-          'techo': o['techo']} for o in HG.order_blocks(ohlc, g)])
+          'techo': o['techo'], 'fvg': o['fvg']}
+         for o in sorted(HG.order_blocks(ohlc, g), key=lambda o: o['fvg'])])
     return out
 
 
@@ -800,6 +825,30 @@ def bloque(velas, hs, escala, minimo=MIN_PRECISION, minimo_mencion=MIN_MENCION):
             #    coletilla "APROXIMADOS" era honesta mientras los elegíamos
             #    nosotros (68% de acierto); repetirla sobre las anclas que él
             #    mismo dio sería tirarle dudas encima de su propio fib.
+            if 'nivel' in h:
+                pe = _pre(h['precio_entrada'], escala)
+                pc = _pre(h['cierre'], escala)
+                niv = ('%g' % h['nivel']).replace('.', ',')
+                return ('RANGO OPERATIVO del trader: la pierna %s va de%s a%s '
+                        '(sus anclas: velas %d y %d) · equilibrio%s. Su '
+                        'ENTRADA, según él, fue en el nivel %s de su fib%s: '
+                        'eso es %s, un retroceso del %d%% · %s la banda OTE '
+                        '(62-79%%)%s. (Su vela de entrada, la %d, CERRÓ%s, '
+                        'en el %d%% del retroceso: eso es dónde cerró, no '
+                        'dónde entró.)'
+                        % (h['pierna'],
+                           '' if b_ is None else ' %s' % _fmt(b_),
+                           '' if a_ is None else ' %s' % _fmt(a_),
+                           h['i_bajo'], h['i_alto'],
+                           '' if eq is None else ' en %s' % _fmt(eq),
+                           niv, '' if pe is None else ' = %s' % _fmt(pe),
+                           donde, int(round(100 * h['retroceso'])),
+                           'DENTRO de' if h['en_ote'] else 'FUERA de',
+                           '' if o0 is None else
+                           ', que va de %s a %s' % (_fmt(min(o0, o1)),
+                                                    _fmt(max(o0, o1))),
+                           h['i'], '' if pc is None else ' en %s' % _fmt(pc),
+                           int(round(100 * h['ret_cierre']))))
             return ('RANGO OPERATIVO en la vela %d (la referencia): la pierna '
                     '%s va de%s a%s (las anclas que dio EL TRADER: velas '
                     '%d y %d) · equilibrio%s. El precio de esa vela está %s, '
@@ -920,7 +969,10 @@ def bloque(velas, hs, escala, minimo=MIN_PRECISION, minimo_mencion=MIN_MENCION):
         a, b = _pre(h['techo'], escala), _pre(h['suelo'], escala)
         rango = '' if a is None else ' entre %s y %s' % (_fmt(b), _fmt(a))
         if fam == 'ob':
-            return '%s · order block %s%s' % (n, h['tipo'], rango)
+            conf = ('' if h.get('fvg') is None else
+                    ' (lo confirma el desplazamiento que dejó el FVG de la '
+                    'vela %d: antes de esa vela no existía)' % h['fvg'])
+            return '%s · order block %s%s%s' % (n, h['tipo'], rango, conf)
         est = ESTADO_TXT[h['estado']]
         if '%s' in est:
             est = est % (h['tocado_en'] if h['estado'] == 'tocado' else
@@ -974,7 +1026,7 @@ def _fmt(p):
 
 
 def analiza(ruta, prov=None, modelo=None, cajas=None, max_velas=80,
-            verboso=True, ref=None, rango=None, paso=None):
+            verboso=True, ref=None, rango=None, paso=None, nivel=None):
     """`paso` FUERZA los píxeles que hay entre vela y vela, saltándose al
     estimador.
 
@@ -1042,7 +1094,7 @@ def analiza(ruta, prov=None, modelo=None, cajas=None, max_velas=80,
         except SystemExit:
             escala = None
     return {'panel': p, 'velas': velas, 'ohlc': ohlc, 'escala': escala,
-            'hechos': hechos(ohlc, ref, rango)}
+            'hechos': hechos(ohlc, ref, rango, nivel)}
 
 
 if __name__ == '__main__':

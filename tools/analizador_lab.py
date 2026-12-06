@@ -284,8 +284,27 @@ def _velas_de(texto):
 ANTES, DESPUES = 8, 2
 
 
+def nivel_de_entrada(texto):
+    """El nivel de su fib en el que dice que entró, leído de su texto.
+
+    "entré en el nivel 0,5 de mi fib" · "lo tomé en el 0.705 del fib" ·
+    "entry at the 0.62 level". Solo números entre 0 y 1 pegados a la palabra
+    nivel/level o a fib/OTE; si hay más de uno distinto, NO se adivina."""
+    pat = (r'(?:nivel|level)\s+(?:del?\s+)?(0[.,]\d{1,3}|1(?:[.,]0+)?)'
+           r'|(0[.,]\d{1,3})\s*(?:de|del|of)?\s*(?:mi|my|la|el|su)?\s*'
+           r'(?:fib|fibo|ote)'
+           r'|(0[.,]\d{1,3})\s+(?:level|nivel)')
+    hallados = set()
+    for m in re.finditer(pat, texto, re.I):
+        v = float((m.group(1) or m.group(2) or m.group(3)).replace(',', '.'))
+        if 0 <= v <= 1:
+            hallados.add(v)
+    return hallados.pop() if len(hallados) == 1 else None
+
+
 def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
-                     entrada=None, salida=None, rango=None, paso=None):
+                     entrada=None, salida=None, rango=None, paso=None,
+                     nivel=None):
     """El bloque de hechos de `analizador2`, en texto plano y SIN PÍXELES.
 
     🔴 LAS COORDENADAS EN PÍXELES HAY QUE QUITARLAS, y por poco se cuelan. El
@@ -331,7 +350,8 @@ def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
     #    todo ese rato: el dueño no podía distinguir "está trabajando" de "se
     #    colgó". Con el archivo ya hecho es instantáneo y no hace falta ruido.
     r = A2.analiza(imagen, prov=prov, modelo=modelo, cajas=cajas,
-                   verboso=(cajas is None), ref=entrada, rango=rango, paso=paso)
+                   verboso=(cajas is None), ref=entrada, rango=rango, paso=paso,
+                   nivel=nivel)
     firmes, marcados = A2.bloque(r['velas'], r['hechos'], r['escala'])
     total = len(r['velas'])
 
@@ -504,6 +524,12 @@ def main():
     #    estimador del paso falla en 3 de las 6 capturas reales del dueño y eso
     #    tapa todo lo demás. Midiendo el paso por fuera (eje de tiempo, o
     #    contando velas) se puede probar el ANÁLISIS sin esperar a arreglarlo.
+    # 🔴 EL NIVEL DE SU FIB EN EL QUE ENTRÓ (2026-12-06). Con `--rango`, el
+    #    precio de entrada se calcula AL TICK desde sus anclas. Si no se pasa,
+    #    se busca en su construcción ("entré en el nivel 0,5 de mi fib") y se
+    #    IMPRIME lo que se leyó, para que se vea y se pueda corregir.
+    ap.add_argument('--nivel', type=float,
+                    help='nivel de su fib en el que entró, p.ej. 0.5 o 0.705')
     ap.add_argument('--paso', type=float,
                     help='px entre vela y vela, medidos a mano, para saltarse '
                          'al estimador (p.ej. 5.84). Muleta de laboratorio.')
@@ -553,6 +579,11 @@ def main():
             raise SystemExit('🔴 ninguna vela cae en esa x. ¿Seguro que es la '
                              'flecha de entrada?')
 
+    if a.nivel is None and a.rango and notas:
+        a.nivel = nivel_de_entrada(notas)
+        if a.nivel is not None:
+            print('   nivel de entrada leído de su construcción: %s de su fib'
+                  % ('%g' % a.nivel).replace('.', ','))
     hechos_txt = None
     # 🔴 ANTES ERA `if a.columnas:` A SECAS, y sin archivo de columnas el
     #    programa se saltaba el bloque de hechos EN SILENCIO: las variantes C y
@@ -576,11 +607,11 @@ def main():
         hechos_txt, _r, _marcados = bloque_de_hechos(
             a.imagen, a.columnas, prov, modelo,
             entrada=a.entrada, salida=a.vela_salida, rango=rango,
-            paso=a.paso)
+            paso=a.paso, nivel=a.nivel)
         completo_txt, _r2, _m2 = bloque_de_hechos(
             a.imagen, a.columnas, prov, modelo, completo=True,
             entrada=a.entrada, salida=a.vela_salida, rango=rango,
-            paso=a.paso)
+            paso=a.paso, nivel=a.nivel)
         tabla_txt = tabla_ohlc(_r)
         # 🔴 SIN EJE, LA PRUEBA NO VALE Y HAY QUE PARAR. Corrió entera el
         #    08-sep con el modelo de Gemini retirado: el bloque salió sin
