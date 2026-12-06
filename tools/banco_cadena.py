@@ -570,7 +570,8 @@ def _verdad_ohlc(verdad):
 # Eslabón C — los hechos
 # ══════════════════════════════════════════════════════════════════════════
 
-FAMILIAS = ('fvg', 'bos', 'barrida', 'ob', 'estado', 'estado_ob', 'piscina',
+FAMILIAS = ('fvg', 'bos', 'barrida', 'ob', 'estado', 'ifvg', 'estado_ob',
+            'piscina',
             'manip', 'acum', 'liq', 'estruct', 'mss')
 # ⚠️ `liq_lado`, `liq_estado`, `liq_res` y `dol` NO van en FAMILIAS a propósito.
 #    Son VISTAS del mismo hecho, no hechos aparte: metiéndolas en el conjunto
@@ -579,6 +580,7 @@ FAMILIAS = ('fvg', 'bos', 'barrida', 'ob', 'estado', 'estado_ob', 'piscina',
 #    Se calculan aparte en `probar`, igual que `acum±1` y `acum~`.
 NOMBRES = {'fvg': 'FVG', 'bos': 'BOS', 'barrida': 'barrida de liquidez',
            'ob': 'order block', 'estado': 'estado del FVG',
+           'ifvg': 'IFVG / fakeout',
            'estado_ob': 'estado del order block',
            'piscina': 'piscina BSL/SSL', 'manip': 'pierna de manipulacion',
            'acum': 'acumulacion', 'acum±1': 'acumulacion (±1 vela)',
@@ -617,6 +619,14 @@ def _hechos(ohlc):
     # precisión es la del OHLC pasada por su definición.
     for e in HG.estado_fvgs(ohlc, g):
         s.add(('estado', e['i'], e['estado']))
+        # IFVG con la regla del dueño (2026-12-06): cada ruptura de un FVG se
+        # anota en la vela que la hizo, como IFVG o como FAKEOUT. Acierta si
+        # la cadena ve la misma ruptura, en la misma vela y con el mismo final.
+        for j in e.get('fakeouts', []):
+            s.add(('ifvg', j, 'fakeout'))
+        if e['invertido_en'] is not None:
+            s.add(('ifvg', e['invertido_en'],
+                   'sin_confirmar' if e.get('sin_confirmar') else 'ifvg'))
     for x in HG.piscinas(ohlc):
         s.add(('piscina', x['i'], x['tipo']))
     for x in HG.manipulacion(ohlc):

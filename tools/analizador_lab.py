@@ -302,6 +302,78 @@ def nivel_de_entrada(texto):
     return hallados.pop() if len(hallados) == 1 else None
 
 
+def dice_ifvg(texto):
+    """¿Dice el trader que entró en un IFVG? ("IFVG", "iFVG", "I-FVG")."""
+    return bool(re.search(r'\bi-?fvgs?\b', texto or '', re.I))
+
+
+def ifvg_de_entrada(fvg_v, fvg_todo, entrada, ini, direccion=None):
+    """El IFVG en el que entró el trader, AL TICK, sin mirar el futuro.
+
+    🔴 DEFINICIÓN DEL DUEÑO (2026-12-06): *"un IFVG es simplemente el
+    rompimiento de un FVG"* — no es una zona que se espera respetada. Y una
+    ruptura cuya vela siguiente vuelve a cerrar dentro es FAKEOUT, no IFVG.
+
+    `fvg_v` son los FVG calculados SOLO hasta la entrada (lo que él veía);
+    `fvg_todo`, con el gráfico entero (para decir qué le pasó DESPUÉS a esa
+    misma ruptura). Se busca la ruptura más reciente entre `ini` y `entrada`;
+    con dirección, solo la que va a su favor (un LONG entra en un FVG BAJISTA
+    roto hacia arriba). Devuelve (líneas antes/al entrar, líneas después)."""
+    d = (direccion or '').strip().lower()
+    quiere = None
+    if d.startswith(('long', 'compra', 'buy', 'alc')):
+        quiere = 'bajista'
+    elif d.startswith(('short', 'venta', 'sell', 'baj')):
+        quiere = 'alcista'
+    cand = []
+    for f in fvg_v:
+        if quiere and f['tipo'] != quiere:
+            continue
+        for j in f.get('fakeouts', []):
+            if ini <= j <= entrada:
+                cand.append((j, 'fakeout', f))
+        j = f.get('invertido_en')
+        if j is not None and ini <= j <= entrada:
+            cand.append((j, 'pendiente' if f.get('sin_confirmar') else 'ifvg',
+                         f))
+    if not cand:
+        return None, [], []
+    j, que, f = max(cand, key=lambda c: c[0])
+    nombre = 'el FVG %s de la vela %d' % (f['tipo'], f['i'])
+    al = []
+    if que == 'ifvg':
+        al.append('HIS IFVG: %s fue roto por el CIERRE de la vela %d y la '
+                  'vela %d NO volvió a cerrar dentro: era un IFVG confirmado '
+                  'ANTES de su entrada (vela %d).' % (nombre, j, j + 1,
+                                                       entrada))
+    elif que == 'pendiente':
+        al.append('HIS IFVG: %s fue roto por el CIERRE de su misma vela de '
+                  'entrada (%d). Al entrar todavía NO estaba confirmado: '
+                  'faltaba ver si la vela siguiente volvía a cerrar dentro '
+                  '(eso sería FAKEOUT).' % (nombre, j))
+    else:
+        al.append('HIS "IFVG" WAS A FAKEOUT: %s fue roto por el cierre de la '
+                  'vela %d, pero la vela %d volvió a cerrar DENTRO del FVG, '
+                  'antes de su entrada (vela %d). Por la regla de fakeout, '
+                  'eso NO era un IFVG cuando entró.' % (nombre, j, j + 1,
+                                                        entrada))
+    despues = []
+    if que == 'pendiente':
+        mismo = [g for g in fvg_todo if g['i'] == f['i']
+                 and g['tipo'] == f['tipo']]
+        if mismo and j in mismo[0].get('fakeouts', []):
+            despues.append('HIS IFVG TURNED INTO A FAKEOUT: la vela %d volvió '
+                           'a cerrar DENTRO de %s, así que la ruptura de su '
+                           'vela de entrada (%d) no se sostuvo.'
+                           % (j + 1, nombre, j))
+        elif mismo and mismo[0].get('invertido_en') == j and \
+                not mismo[0].get('sin_confirmar'):
+            despues.append('HIS IFVG HELD: la vela %d NO volvió a cerrar '
+                           'dentro de %s; la ruptura de su vela de entrada '
+                           'quedó confirmada como IFVG.' % (j + 1, nombre))
+    return (j, que, f), al, despues
+
+
 def _lado_del_trade(direccion):
     """Qué lado del gráfico es el del OBJETIVO y cuál el del STOP.
 
@@ -370,7 +442,7 @@ def _sin_camino_del_stop(t, direccion):
 
 def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
                      entrada=None, salida=None, rango=None, paso=None,
-                     nivel=None, direccion=None):
+                     nivel=None, direccion=None, ifvg=False):
     """El bloque de hechos de `analizador2`, en texto plano y SIN PÍXELES.
 
     🔴 LAS COORDENADAS EN PÍXELES HAY QUE QUITARLAS, y por poco se cuelan. El
@@ -496,6 +568,20 @@ def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
                 continue
             if ini <= min(vs) <= fin or ini <= max(vs) <= fin:
                 despues.append(t)
+        # 🔑 IFVG AL TICK (2026-12-06): si él dice que entró en un IFVG, el
+        #    laboratorio lo busca en el gráfico tal como lo veía y dice si era
+        #    IFVG, IFVG sin confirmar o FAKEOUT — y en (3), qué le pasó.
+        if ifvg:
+            hall, al, tras = ifvg_de_entrada(
+                h_v.get('fvg', []), r['hechos'].get('fvg', []), entrada, ini,
+                direccion)
+            if not completo: print('   · IFVG de la entrada: %s' % (
+                'no encontré ninguna ruptura de FVG entre la vela %d y la %d'
+                % (ini, entrada) if hall is None else
+                '%s en la vela %d (FVG %s de la vela %d)'
+                % (hall[1], hall[0], hall[2]['tipo'], hall[2]['i'])))
+            durante += al
+            despues += tras
         antes = [_sin_camino_del_stop(t, direccion) for t in antes]
         durante = [_sin_camino_del_stop(t, direccion) for t in durante]
         despues = [_sin_camino_del_stop(t, direccion) for t in despues]
@@ -590,6 +676,9 @@ def main():
     #    salida, y el modelo la trata como un hecho que le dio el trader.
     ap.add_argument('--instrumento')
     ap.add_argument('--direccion')
+    ap.add_argument('--ifvg', action='store_true',
+                    help='entró en un IFVG (si su texto dice "IFVG" se activa '
+                         'solo)')
     ap.add_argument('--sesion')
     ap.add_argument('--resultado')
     ap.add_argument('--htf')
@@ -687,6 +776,9 @@ def main():
             raise SystemExit('🔴 ninguna vela cae en esa x. ¿Seguro que es la '
                              'flecha de entrada?')
 
+    if not a.ifvg and notas and dice_ifvg(notas):
+        a.ifvg = True
+        print('   · su texto dice que entró en un IFVG: lo busco en el gráfico')
     if a.nivel is None and a.rango and notas:
         a.nivel = nivel_de_entrada(notas)
         if a.nivel is not None:
@@ -715,11 +807,13 @@ def main():
         hechos_txt, _r, _marcados = bloque_de_hechos(
             a.imagen, a.columnas, prov, modelo,
             entrada=a.entrada, salida=a.vela_salida, rango=rango,
-            paso=a.paso, nivel=a.nivel, direccion=a.direccion)
+            paso=a.paso, nivel=a.nivel, direccion=a.direccion,
+            ifvg=a.ifvg)
         completo_txt, _r2, _m2 = bloque_de_hechos(
             a.imagen, a.columnas, prov, modelo, completo=True,
             entrada=a.entrada, salida=a.vela_salida, rango=rango,
-            paso=a.paso, nivel=a.nivel, direccion=a.direccion)
+            paso=a.paso, nivel=a.nivel, direccion=a.direccion,
+            ifvg=a.ifvg)
         tabla_txt = tabla_ohlc(_r)
         # 🔴 SIN EJE, LA PRUEBA NO VALE Y HAY QUE PARAR. Corrió entera el
         #    08-sep con el modelo de Gemini retirado: el bloque salió sin

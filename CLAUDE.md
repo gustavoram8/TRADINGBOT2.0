@@ -742,6 +742,13 @@ protege la credibilidad. 🔴 Toca el analizador: no se mueve sin que el dueño 
   genérica e ignora hechos relevantes como el OB de la 17 respetado en su vela 32); medir coste y
   tiempo real con Gemini antes de llevarlo al sitio. Los % de PRECISION no se tocaron (una sola semilla).
 
+
+### IFVG y fakeout (2026-12-06, decisión del dueño — no reabrir)
+- **IFVG = el rompimiento de un FVG** (un cierre al otro lado). NO se sigue como zona a respetar/retestear.
+- **FAKEOUT**: si la vela SIGUIENTE a la ruptura vuelve a cerrar dentro del FVG (o del lado original), no fue IFVG; el FVG sigue vivo. Si más tarde otra vela cierra fuera y la siguiente no vuelve, ahí sí es IFVG. Ruptura en la última vela = "IFVG sin confirmar".
+- Código: `HG._ruptura` / `estado_fvgs` (campos `fakeouts`, `sin_confirmar`). Lab: si su texto dice "IFVG" (o `--ifvg`), `ifvg_de_entrada` dice al tick si al entrar era IFVG, sin confirmar o fakeout, y en (3) si luego aguantó. Pruebas: `test_ifvg_entrada.py`.
+- Banco (semilla 7): estado del FVG 77.1 → 78.2; familia nueva **IFVG / fakeout 73.2%** (403 reales).
+
 ## 📌 PENDIENTES DE ÉL (recordárselos cuando toque, no cada mensaje)
 0. ⚪ **ROTAR LOS SECRETOS — el dueño DECIDIÓ NO HACERLO y asume el riesgo (2026-08-13).** Textual:
    *"si es ese el riesgo yo lo asumo"*. 🔴 **NO volver a sacárselo cada semana**; solo si él
