@@ -326,6 +326,48 @@ def _lado_del_trade(direccion):
             % (d.upper(), obj, stop, stop, stop, obj), '']
 
 
+_CAMINO = (r' y con el camino (?:ESTORBADO por \d+ zona\(s\) contraria\(s\)'
+           r'|LIMPIO) EN ESE MOMENTO \((?:HRL|LRL)\)')
+_HRL_LINEA = (r' · (?:HRL|LRL) medido en la última vela: hay \d+ zona\(s\) '
+              r'contraria\(s\) en el camino \([^)]*\)'
+              r'| · (?:HRL|LRL) medido en la última vela: camino limpio')
+
+
+def _sin_camino_del_stop(t, direccion):
+    """Quita la etiqueta HRL/LRL de la liquidez que está del lado del STOP.
+
+    🔴 (2026-12-06, `mnq_mobile`, LONG) Con la línea "WHICH SIDE IS WHICH"
+    escrita EN EL BLOQUE, las variantes C y E SIGUIERON escribiendo "HRL en el
+    camino hacia el objetivo" con las zonas de ABAJO — y la E añadió "no
+    fueron tocados, pero podrían haber influido". Es la lección del 09-sep:
+    decirle a un modelo que no use un dato y dárselo igual no funciona. O es
+    un hecho y entra, o no entra. El HRL/LRL describe el camino HACIA ese
+    nivel; del lado del stop no dice nada sobre el objetivo y solo confunde.
+    Se conservan el nivel, su estado (tomada / sin tomar) y la distancia."""
+    d = (direccion or '').strip().lower()
+    if d in ('long', 'buy', 'compra', 'largo', 'alcista'):
+        sigla, lado = 'SSL', 'ABAJO'
+    elif d in ('short', 'sell', 'venta', 'corto', 'bajista'):
+        sigla, lado = 'BSL', 'ARRIBA'
+    else:
+        return t
+    if ' %s ' % sigla in t:
+        t = re.sub(_HRL_LINEA, '', t)
+    if t.lstrip().startswith('DOL ') or ' DOL en ' in t:
+        # El tramo de ese lado va de "ABAJO " hasta el "; " que lo separa del
+        # otro lado (o hasta el final). ⚠️ No se corta en el primer punto: los
+        # precios llevan punto de miles ("27.289,26").
+        ini = t.find('%s ' % lado)
+        if ini >= 0:
+            fin = t.find('; ', ini)
+            fin = len(t) if fin < 0 else fin
+            tramo = re.sub(_CAMINO, '', t[ini:fin])
+            tramo = tramo.replace('%s ' % lado,
+                                  '%s (the side of their STOP) ' % lado, 1)
+            t = t[:ini] + tramo + t[fin:]
+    return t
+
+
 def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
                      entrada=None, salida=None, rango=None, paso=None,
                      nivel=None, direccion=None):
@@ -454,6 +496,9 @@ def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
                 continue
             if ini <= min(vs) <= fin or ini <= max(vs) <= fin:
                 despues.append(t)
+        antes = [_sin_camino_del_stop(t, direccion) for t in antes]
+        durante = [_sin_camino_del_stop(t, direccion) for t in durante]
+        despues = [_sin_camino_del_stop(t, direccion) for t in despues]
         for l in (antes, durante, despues):
             l.sort(key=_vela_de)
         lineas += [
