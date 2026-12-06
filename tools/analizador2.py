@@ -541,7 +541,8 @@ def mide(ruta, cajas, nuevas=None):
             #    Ver `AF.color_cuerpo`: con velas de borde negro —las de
             #    TradingView por defecto— el borde ganaba la votación en las
             #    velas pequeñas y la dirección salía a cara o cruz.
-            col = AF.color_cuerpo(a, sx0, sx1, ct, cb)
+            col = (AF.color_por_contorno(a, sx0, sx1, ct, cb) if c else
+                   AF.color_cuerpo(a, sx0, sx1, ct, cb))
             out.append({'x0': sx0, 'x1': sx1, 'max': alto, 'min': bajo,
                         'cuerpo_alto': ct, 'cuerpo_bajo': cb,
                         'rejilla': caja in nuevas,

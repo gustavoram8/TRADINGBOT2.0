@@ -526,13 +526,15 @@ def _mide1(ruta, columnas, guias=None, banda=None, tope=None,
         # 🔴 MISMA REGLA QUE LA CADENA (`analizador2.mide`): si la vela tiene
         #    contorno oscuro, manda el contorno. Si el banco no lo hiciera,
         #    mediría un programa que ya no es el que corre.
+        c = None
         if CONTORNO[0]:
             c = AF.por_contorno(a, sx0, sx1, Y0, Y1, guia, (alto, bajo))
             if c:
                 alto, bajo, ct, cb, sx0, sx1 = c
         out.append({'x0': sx0, 'x1': sx1, 'max': alto, 'min': bajo,
                     'cuerpo_alto': ct, 'cuerpo_bajo': cb,
-                    'color': _color_cuerpo(a, sx0, sx1, ct, cb)})
+                    'color': (AF.color_por_contorno(a, sx0, sx1, ct, cb) if c
+                              else _color_cuerpo(a, sx0, sx1, ct, cb))})
     return out
 
 

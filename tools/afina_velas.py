@@ -1120,6 +1120,31 @@ def por_contorno(a, sx0, sx1, y0, y1, guia=None, previo=None):
     return (alto + y0, bajo + y0, ct + y0, cb + y0, il + lx0, ir + lx0)
 
 
+def color_por_contorno(a, x0, x1, ct, cb):
+    """Color del relleno de una vela medida POR SU CONTORNO: la MEDIANA del
+    interior (sin las filas de las tapas).
+
+    🔴 (2026-12-05, `mnq_mobile.jpg`) La vela 29 —blanca, 3 px de relleno
+    entre dos bordes negros, en un JPG— salía BAJISTA: `color_cuerpo` toma el
+    color más repetido, y con la compresión los blancos se reparten en mil
+    tonos (254,255,253…) mientras los bordes suman votos. Era el ancla de la
+    fib del trader. La mediana no se deja arrastrar por los bordes."""
+    # ⚠️ Solo la(s) columna(s) CENTRAL(ES): en una vela de 3 px de relleno la
+    #    mediana de todo el ancho mezcla relleno y borde y devuelve un gris
+    #    que no es ninguno de los dos. En TradingView la mecha no atraviesa el
+    #    cuerpo, así que el centro del cuerpo es relleno puro.
+    xc0, xc1 = x0 + (x1 - x0) // 2, x0 + (x1 - x0 + 1) // 2
+    y0, y1 = ct + 1, max(ct + 2, cb)
+    zona = a[y0:y1, xc0:xc1 + 1]
+    if zona.size == 0:
+        zona = a[ct:cb + 1, xc0:xc1 + 1]
+    m = np.median(zona.reshape(-1, 3), axis=0)
+    # 🔑 Redondeado a pasos de 16: el ruido del JPG reparte un mismo negro en
+    #    (0,0,0), (1,0,0), (0,1,0)… y `direccion` agrupa por color EXACTO —
+    #    se quedaba con dos negros como "los dos colores del gráfico".
+    return tuple(min(255, int(round(v / 16.0)) * 16) for v in m)
+
+
 def dibuja(ruta, columnas, salida, banda=None, margen=5, deslizar=False):
     """`columnas` = [(x0,x1)] o [(x0,x1,gy0,gy1)] si se tiene la guía de la IA."""
     """Pinta el recuadro AJUSTADO de cada vela y devuelve las medidas."""
