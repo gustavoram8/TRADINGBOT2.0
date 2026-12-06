@@ -551,7 +551,15 @@ def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
                        '83%, say it looks like X rather than asserting X. The '
                        'same citation rule applies: quote them exactly, invent '
                        'nothing:']
-        lineas += ['  - ' + t for _f, t in marcados] or ['  - (none)']
+        extra = [t for _f, t in marcados]
+        if entrada is not None:
+            # 🔴 (2026-12-06) Esta lista va con el gráfico ENTERO: sus HRL/LRL
+            #    están "medidos en la última vela", o sea DESPUÉS del trade. La
+            #    variante E sacaba de aquí "HRL en el camino hacia el objetivo"
+            #    aunque las secciones del trade ya no lo traían.
+            extra = [re.sub(_HRL_LINEA, '', _sin_camino_del_stop(t, direccion))
+                     for t in extra]
+        lineas += ['  - ' + t for t in extra] or ['  - (none)']
     return '\n'.join(lineas), r, marcados
 
 
