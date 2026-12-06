@@ -400,13 +400,36 @@ def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
         fin = (salida if salida is not None else entrada) + DESPUES
         ini = entrada - ANTES
         antes, durante, despues = [], [], []
+        # 🔴 (2026-12-06) LAS SECCIONES (1) Y (2) SE CALCULAN SOLO CON LAS
+        #    VELAS HASTA LA ENTRADA — el gráfico tal como lo veía el trader. Antes
+        #    salían del gráfico ENTERO y se colaba el futuro por tres puertas,
+        #    las tres cazadas en `mnq_mobile`:
+        #    · "estructura mixta, HH en la vela 32": confirmar ese giro exige
+        #      las velas 33-35, posteriores a la entrada;
+        #    · "HRL: 6 zonas en el camino (… FVG de la 33)": contadas en la
+        #      ÚLTIMA vela, y la IA escribió que le estorbaban al entrar;
+        #    · el FVG alcista grande de la 31, en el que ESTABA su entrada,
+        #      salía solo en "después" (su línea acaba en la 36, donde murió):
+        #      se perdía que al entrar estaba dentro y se estaba respetando.
+        #    Ahora una zona que existía al entrar sale en (1) con su estado EN
+        #    ESE MOMENTO, y en (3) con lo que le pasó después.
+        o_v = r['ohlc'][:entrada + 1]
+        h_v = A2.hechos(o_v, ref=entrada, rango=rango, nivel=nivel)
+        f_v, m_v = A2.bloque(r['velas'][:entrada + 1], h_v, r['escala'])
+        vistos = set()
+        for _f, t in [limpia(p) for p in f_v + m_v]:
+            vs = _velas_de(t)
+            if not vs or not (ini <= min(vs) <= entrada or
+                              ini <= max(vs) <= entrada):
+                continue
+            (antes if max(vs) < entrada else durante).append(t)
+            vistos.add(t)
         for _f, t in firmes + marcados:
             vs = _velas_de(t)
-            if not vs or not (ini <= min(vs) <= fin or ini <= max(vs) <= fin):
+            if not vs or t in vistos or max(vs) <= entrada:
                 continue
-            ult = max(vs)
-            (antes if ult < entrada else
-             durante if ult == entrada else despues).append(t)
+            if ini <= min(vs) <= fin or ini <= max(vs) <= fin:
+                despues.append(t)
         for l in (antes, durante, despues):
             l.sort(key=_vela_de)
         lineas += [
@@ -431,6 +454,13 @@ def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
                    'to %d). 🔴 They could NOT see any of this when they '
                    'entered. Use it to explain what killed the trade, NEVER to '
                    'say they should have known:' % (entrada + 1, fin)]
+        lineas += ['  🔴 A ZONE (FVG or order block) ONLY INTERACTED WITH THE '
+                   'TRADE IF THE PRICE TOUCHED IT after the entry — its line '
+                   'says so (touched / respected / crossed / filled / '
+                   'invalidated, with the candle). A zone the price NEVER '
+                   'reached between the entry and the exit did NOT influence '
+                   'the result: do NOT cite it as a cause, an obstacle or a '
+                   'resistance that "may have" stopped the price.']
         lineas += ['  - ' + t for t in despues] or ['  - (nothing measured)']
         lineas += ['']
     lineas += ['ALL MEASURED FACTS, in order (verified, >=90%% accuracy):']

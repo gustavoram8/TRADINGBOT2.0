@@ -674,7 +674,13 @@ def tendencia(ohlc, k=2, hasta=None):
 
     ⚠️ `hasta` corta el futuro: para juzgar una entrada hay que preguntar por
     la estructura que existía ENTONCES."""
-    e = [x for x in estructura(ohlc, k) if hasta is None or x['i'] <= hasta]
+    # 🔴 SE CORTA LA SERIE, no solo la lista de giros (2026-12-06). Filtrar
+    #    `i <= hasta` sobre giros calculados con la serie ENTERA deja pasar
+    #    giros de las últimas k velas antes de `hasta`, que solo se confirman
+    #    con velas POSTERIORES: en `mnq_mobile` salía "HH en la vela 32" para
+    #    juzgar la entrada en la 33 — la 32 necesita a la 33, 34 y 35.
+    serie = ohlc if hasta is None else ohlc[:hasta + 1]
+    e = [x for x in estructura(serie, k) if hasta is None or x['i'] <= hasta]
     alto = next((x for x in reversed(e) if x['tipo'] in ('HH', 'LH')), None)
     bajo = next((x for x in reversed(e) if x['tipo'] in ('HL', 'LL')), None)
     if alto is None or bajo is None:
@@ -1361,8 +1367,14 @@ def probar():
     # 🔴 Tras UN solo LH la estructura no es bajista todavía —no ha roto nada—
     #    pero ya no es limpiamente alcista. Ese hueco es donde se toman los
     #    peores trades; forzarlo a un bando le quitaría al trader el aviso.
-    caso('tras el LH pasa a MIXTA, no a bajista',
-         tendencia(o, hasta=14)['estado'] == 'mixta', tendencia(o, hasta=14))
+    # ⚠️ (2026-12-06) Antes se preguntaba en `hasta=14` y pasaba POR EL
+    #    FALLO: el LH de la vela 13 solo se confirma con las velas 14 y 15
+    #    (k=2), así que en la 14 todavía no existe. Se pregunta en la 15, que
+    #    es cuando un trader YA lo ve; y en la 14 tiene que seguir alcista.
+    caso('tras el LH pasa a MIXTA, no a bajista (en cuanto se confirma, vela 15)',
+         tendencia(o, hasta=15)['estado'] == 'mixta', tendencia(o, hasta=15))
+    caso('y en la 14, con el LH aún sin confirmar, sigue ALCISTA (sin futuro)',
+         tendencia(o, hasta=14)['estado'] == 'alcista', tendencia(o, hasta=14))
     m = mss(o)
     caso('el MSS cae en la vela %d' % t['mss_i'],
          len(m) == 1 and m[0]['i'] == t['mss_i'],
