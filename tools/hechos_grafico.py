@@ -169,12 +169,23 @@ def bos_eventos(ohlc, k=2):
     return sorted(vistos.values(), key=lambda b: b['i'])
 
 
-def order_blocks(ohlc, gaps):
+def order_blocks(ohlc, gaps, k=None):
     """El OB se califica por su ORIGEN, no por ser 'la última vela roja'.
 
-    Se busca la última vela de dirección CONTRARIA justo antes del
-    desplazamiento que abrió el FVG. Sin FVG detrás no hay desplazamiento, y
-    sin desplazamiento eso es una vela cualquiera."""
+    Es la última vela de dirección CONTRARIA antes de un movimiento que lo
+    CONFIRMA. Dos confirmaciones valen (decisión del dueño, 2026-12-06):
+      · un DESPLAZAMIENTO que abre un FVG (lo que había desde septiembre);
+      · una RUPTURA DE ESTRUCTURA (BOS/MSS), con `k` = el k de los giros.
+    🔴 POR QUÉ SE AMPLIÓ. Hasta hoy SOLO contaba el FVG ("sin FVG detrás no
+    hay desplazamiento"). El dueño, con razón: *"no ajuro debe existir FVG
+    para que exista order block... son conceptos distintos"*. Un impulso que
+    rompe estructura sin dejar hueco también tiene su OB en el origen.
+    ⚠️ Sigue exigiendo un movimiento real detrás: una vela contraria sin FVG
+    ni ruptura después NO es un OB, es una vela cualquiera.
+
+    Cada OB lleva `confirma` = la vela que lo confirma (y `por` = 'fvg' o
+    'bos'). ANTES DE ESA VELA EL OB NO EXISTÍA: juzgar una entrada con él
+    sería usar el futuro."""
     out = []
     for g in gaps:
         quiere_alcista = (g['tipo'] == 'alcista')
@@ -183,9 +194,37 @@ def order_blocks(ohlc, gaps):
             opuesta = (_c(v) < _o(v)) if quiere_alcista else (_c(v) > _o(v))
             if opuesta:
                 out.append({'i': j, 'tipo': g['tipo'], 'fvg': g['i'],
+                            'confirma': g['i'], 'por': 'fvg',
                             'techo': max(_o(v), _c(v)), 'suelo': min(_o(v), _c(v))})
                 break
-    return out
+    if k is not None:
+        # 🔑 El OB de una ruptura está en el ORIGEN del tramo que rompió: el
+        #    mínimo (o máximo) entre el giro roto y la vela que lo rompe. Desde
+        #    ahí hacia atrás, la primera vela contraria. Buscar desde la vela
+        #    que rompe cogería un retroceso pequeño a MITAD del impulso.
+        for b in bos_eventos(ohlc, k):
+            i, j0 = b['i'], b['swing']
+            alcista = (b['tipo'] == 'alcista')
+            tramo = range(j0, i + 1)
+            origen = (min(tramo, key=lambda t: _l(ohlc[t])) if alcista
+                      else max(tramo, key=lambda t: _h(ohlc[t])))
+            for j in range(origen, -1, -1):
+                v = ohlc[j]
+                opuesta = (_c(v) < _o(v)) if alcista else (_c(v) > _o(v))
+                if opuesta:
+                    out.append({'i': j, 'tipo': b['tipo'], 'fvg': None,
+                                'confirma': i, 'por': 'bos',
+                                'techo': max(_o(v), _c(v)),
+                                'suelo': min(_o(v), _c(v))})
+                    break
+    # El mismo OB confirmado dos veces es UN OB: se queda la confirmación
+    # más temprana (la que lo hizo existir).
+    mejor = {}
+    for o in out:
+        clave = (o['i'], o['tipo'])
+        if clave not in mejor or o['confirma'] < mejor[clave]['confirma']:
+            mejor[clave] = o
+    return sorted(mejor.values(), key=lambda o: (o['i'], o['tipo']))
 
 
 def _rango_mediano(ohlc):
@@ -318,7 +357,7 @@ TOL_EQ = 0.10
 TOL_REQ = 0.35
 
 
-def obstaculos(ohlc, nivel, lado, ref=None):
+def obstaculos(ohlc, nivel, lado, ref=None, k=None):
     """Qué hay EN MEDIO entre el precio y ese nivel. Es lo que separa LRL de HRL.
 
     🔑 LA DEFINICIÓN QUE SE USA AQUÍ, dicha en voz alta porque es una elección
@@ -355,7 +394,7 @@ def obstaculos(ohlc, nivel, lado, ref=None):
     #    solapados. Es el mismo error que `_sin_repetir` ya cazó en el bloque:
     #    un obstáculo contado dos veces convierte un LRL flojo en un HRL duro.
     vistos = set()
-    for o in order_blocks(sub, g):
+    for o in order_blocks(sub, g, k):
         if o['tipo'] != contra or o['i'] in vistos:
             continue
         if o['suelo'] <= hi and o['techo'] >= lo:
@@ -383,7 +422,7 @@ def _atravesado(ohlc, ob):
     return False
 
 
-def _nivel_liq(ohlc, grupo, lado, sigla, teq, ref):
+def _nivel_liq(ohlc, grupo, lado, sigla, teq, ref, k=None):
     niveles = [n for n, _i in grupo]
     velas = sorted(i for _n, i in grupo)
     dispersion = max(niveles) - min(niveles)
@@ -410,7 +449,7 @@ def _nivel_liq(ohlc, grupo, lado, sigla, teq, ref):
          'estado': 'tomada' if tomada is not None else 'sin tomar',
          'obstaculos': [], 'resistencia': None}
     if tomada is None and velas[-1] <= ref:
-        d['obstaculos'] = obstaculos(ohlc, nivel, lado, ref)
+        d['obstaculos'] = obstaculos(ohlc, nivel, lado, ref, k)
         d['resistencia'] = 'LRL' if not d['obstaculos'] else 'HRL'
     return d
 
@@ -454,11 +493,11 @@ def liquidez(ohlc, k=2, tol_eq=TOL_EQ, tol_req=TOL_REQ, ref=None):
         grupo = []
         for niv, i in pts:
             if grupo and (niv - grupo[0][0]) > treq:
-                out.append(_nivel_liq(ohlc, grupo, lado, sigla, teq, ref))
+                out.append(_nivel_liq(ohlc, grupo, lado, sigla, teq, ref, k))
                 grupo = []
             grupo.append((niv, i))
         if grupo:
-            out.append(_nivel_liq(ohlc, grupo, lado, sigla, teq, ref))
+            out.append(_nivel_liq(ohlc, grupo, lado, sigla, teq, ref, k))
     return sorted(out, key=lambda n: n['i'])
 
 
@@ -1145,6 +1184,23 @@ def probar():
          [x['i'] for x in g])
     caso('el OB es la vela %d' % t['ob_i'], any(x['i'] == t['ob_i'] for x in obs),
          [x['i'] for x in obs])
+
+    # 🔴 (2026-12-06, el dueño): un OB NO necesita FVG detrás — basta una
+    # ruptura de estructura. Impulso que rompe el máximo de la vela 2 SIN
+    # dejar ningún hueco: el OB es la última vela bajista en el ORIGEN (5).
+    print('── order block confirmado por RUPTURA, sin FVG ──')
+    o = [(10, 11, 9, 10.5), (10.5, 12, 10, 11.5), (11.5, 12.5, 11, 12),
+         (12, 12.2, 10.4, 11), (11, 11.5, 10, 10.2), (10.2, 10.5, 9.5, 9.8),
+         (9.8, 11, 9.7, 10.8), (10.8, 12, 10.4, 11.8), (11.8, 13, 10.9, 12.8)]
+    caso('no hay ningún FVG', not fvgs(o), [x['i'] for x in fvgs(o)])
+    caso('solo con FVG no habría OB', not order_blocks(o, fvgs(o)))
+    obr = order_blocks(o, fvgs(o), 2)
+    caso('con la ruptura, el OB alcista es la vela 5 (el origen)',
+         any(x['i'] == 5 and x['tipo'] == 'alcista' for x in obr),
+         [(x['i'], x['tipo']) for x in obr])
+    caso('y dice que lo confirma la ruptura de la vela 8',
+         any(x['i'] == 5 and x['confirma'] == 8 and x['por'] == 'bos'
+             for x in obr), obr)
 
     print('── estado del FVG (lo que pregunta un trader) ──')
     o, t = esc_fvg_respetado()

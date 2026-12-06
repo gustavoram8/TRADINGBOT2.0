@@ -747,8 +747,8 @@ def hechos(ohlc, ref=None, rango=None, nivel=None):
     #    laboratorio lo pone donde va: en "lo que pasó después".
     out['ob'] = _sin_repetir(
         [{'i': o['i'], 'tipo': o['tipo'], 'suelo': o['suelo'],
-          'techo': o['techo'], 'fvg': o['fvg']}
-         for o in sorted(HG.order_blocks(ohlc, g), key=lambda o: o['fvg'])])
+          'techo': o['techo'], 'confirma': o['confirma'], 'por': o['por']}
+         for o in HG.order_blocks(ohlc, g, K_SWING)])
     return out
 
 
@@ -969,9 +969,12 @@ def bloque(velas, hs, escala, minimo=MIN_PRECISION, minimo_mencion=MIN_MENCION):
         a, b = _pre(h['techo'], escala), _pre(h['suelo'], escala)
         rango = '' if a is None else ' entre %s y %s' % (_fmt(b), _fmt(a))
         if fam == 'ob':
-            conf = ('' if h.get('fvg') is None else
-                    ' (lo confirma el desplazamiento que dejó el FVG de la '
-                    'vela %d: antes de esa vela no existía)' % h['fvg'])
+            conf = ('' if h.get('confirma') is None else
+                    ' (lo confirma %s de la vela %d: antes de esa vela no '
+                    'existía)' % ('el desplazamiento que dejó el FVG'
+                                  if h.get('por') == 'fvg' else
+                                  'la ruptura de estructura (BOS)',
+                                  h['confirma']))
             return '%s · order block %s%s%s' % (n, h['tipo'], rango, conf)
         est = ESTADO_TXT[h['estado']]
         if '%s' in est:

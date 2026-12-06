@@ -605,7 +605,9 @@ def _hechos(ohlc):
         s.add(('bos', b['i'], b['tipo']))
     for b in HG.barridas(ohlc):
         s.add(('barrida', b['i'], b['tipo']))
-    for o in HG.order_blocks(ohlc, g):
+    # Misma definición que la cadena (FVG o ruptura, 2026-12-06), con el k
+    # del resto de las familias del banco.
+    for o in HG.order_blocks(ohlc, g, 2):
         s.add(('ob', o['i'], o['tipo']))
     # Familias nuevas (2026-09-06). Se miden igual que las otras: se calculan
     # sobre la verdad y sobre lo medido, y se comparan. No hace falta que el
