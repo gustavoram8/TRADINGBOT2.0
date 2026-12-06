@@ -91,6 +91,26 @@ def fvgs(ohlc):
     return out
 
 
+def _ruptura(ohlc, g, j):
+    """¿La vela `j`, que CERRÓ al otro lado del FVG `g`, lo convirtió en IFVG?
+
+        'ifvg'       la vela siguiente NO volvió: es un IFVG
+        'fakeout'    la vela siguiente volvió a cerrar DENTRO del FVG o del
+                     lado original: la ruptura no valió, el FVG sigue vivo
+        'pendiente'  `j` es la última vela: todavía no se sabe
+
+    🔴 REGLA DEL DUEÑO (2026-12-06): *"defino fakeout a una vela que causa un
+    IFVG pero su siguiente vela termina cerrando de nuevo respetando o
+    devolviéndose dentro de ese FVG… Ya si luego vuelve a cerrar alguna vela
+    fuera de ese FVG, entonces ahora sí hablamos de IFVG."* Se aplica igual a
+    cada intento: una ruptura solo cuenta si la vela de después no la deshace."""
+    if j + 1 >= len(ohlc):
+        return 'pendiente'
+    c = _c(ohlc[j + 1])
+    vuelve = c >= g['suelo'] if g['tipo'] == 'alcista' else c <= g['techo']
+    return 'fakeout' if vuelve else 'ifvg'
+
+
 def invertidos(ohlc, gaps):
     """IFVG — un FVG que el precio ATRAVESÓ por completo y que, a partir de
     ahí, actúa al revés (el alcista pasa a ser resistencia).
@@ -104,8 +124,9 @@ def invertidos(ohlc, gaps):
         for j in range(g['i'] + 1, len(ohlc)):
             roto = (_c(ohlc[j]) < g['suelo'] if g['tipo'] == 'alcista'
                     else _c(ohlc[j]) > g['techo'])
-            if roto:
+            if roto and _ruptura(ohlc, g, j) != 'fakeout':
                 out.append(dict(g, invertido_en=j,
+                                sin_confirmar=(_ruptura(ohlc, g, j) == 'pendiente'),
                                 tipo_nuevo=('bajista' if g['tipo'] == 'alcista'
                                             else 'alcista')))
                 break
@@ -255,7 +276,8 @@ def estado_fvgs(ohlc, gaps=None):
     out = []
     for g in gaps:
         e = dict(g, estado='intacto', tocado_en=None, ce_en=None,
-                 lleno_en=None, invertido_en=None)
+                 lleno_en=None, invertido_en=None, fakeouts=[],
+                 sin_confirmar=False)
         # borde LEJANO: el que el precio tiene que recorrer para llenarlo.
         lejano = g['suelo'] if g['tipo'] == 'alcista' else g['techo']
         for j in range(g['i'] + 1, len(ohlc)):
@@ -272,8 +294,14 @@ def estado_fvgs(ohlc, gaps=None):
             roto = (_c(v) < g['suelo'] if g['tipo'] == 'alcista'
                     else _c(v) > g['techo'])
             if roto:
+                r = _ruptura(ohlc, g, j)
+                if r == 'fakeout':
+                    # El FVG sigue vivo: se anota el intento y se sigue mirando.
+                    e['fakeouts'].append(j)
+                    continue
                 e['invertido_en'] = j
                 e['estado'] = 'invertido'
+                e['sin_confirmar'] = (r == 'pendiente')
                 break
         out.append(e)
     return out
@@ -1260,6 +1288,27 @@ def probar():
     caso('y dice que lo confirma la ruptura de la vela 8',
          any(x['i'] == 5 and x['confirma'] == 8 and x['por'] == 'bos'
              for x in obr), obr)
+
+    print('── IFVG y FAKEOUT (regla del dueño) ──')
+    g = {'i': 1, 'tipo': 'alcista', 'suelo': 10.0, 'techo': 11.0, 'ce': 10.5}
+    pre = [(12, 12.5, 11.5, 12.2), (12.2, 12.4, 11.2, 11.5)]
+    sale = (11.5, 11.6, 9.5, 9.7)            # cierra DEBAJO del FVG alcista
+    vuelve = (9.7, 10.6, 9.6, 10.4)          # la siguiente cierra DENTRO
+    sigue = (9.7, 9.9, 9.0, 9.2)             # la siguiente se queda fuera
+    e = estado_fvgs(pre + [sale, vuelve], [g])[0]
+    caso('rompe y la siguiente vuelve dentro: FAKEOUT, el FVG sigue vivo',
+         e['estado'] != 'invertido' and e['fakeouts'] == [2], e)
+    e = estado_fvgs(pre + [sale, sigue], [g])[0]
+    caso('rompe y la siguiente se queda fuera: IFVG en la 2',
+         e['estado'] == 'invertido' and e['invertido_en'] == 2
+         and not e['sin_confirmar'], e)
+    e = estado_fvgs(pre + [sale, vuelve, sale, sigue], [g])[0]
+    caso('fakeout y luego otra ruptura que SÍ aguanta: IFVG en la 4',
+         e['estado'] == 'invertido' and e['invertido_en'] == 4
+         and e['fakeouts'] == [2], e)
+    e = estado_fvgs(pre + [sale], [g])[0]
+    caso('ruptura en la ÚLTIMA vela: IFVG sin confirmar',
+         e['estado'] == 'invertido' and e['sin_confirmar'], e)
 
     print('── estado del ORDER BLOCK ──')
     ob = {'i': 0, 'tipo': 'bajista', 'suelo': 10.0, 'techo': 11.0, 'confirma': 1}

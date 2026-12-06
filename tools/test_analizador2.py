@@ -129,7 +129,7 @@ def main():
     # palabra por palabra, porque se deriva de un FVG y una vela puede originar
     # dos FVG solapados. Un hecho repetido se lee como confirmación.
     for fam in ('fvg', 'ob', 'bos', 'barrida'):
-        cl = [tuple(sorted(h.items())) for h in r['hechos'][fam]]
+        cl = [repr(sorted(h.items())) for h in r['hechos'][fam]]
         caso('%s sin repetidos' % fam, len(cl) == len(set(cl)),
              '%d de %d' % (len(set(cl)), len(cl)))
 

@@ -666,7 +666,9 @@ def hechos(ohlc, ref=None, rango=None, nivel=None):
         [{'i': f['i'], 'tipo': f['tipo'], 'suelo': f['suelo'],
           'techo': f['techo'], 'estado': f['estado'],
           'tocado_en': f['tocado_en'], 'ce_en': f['ce_en'],
-          'lleno_en': f['lleno_en'], 'invertido_en': f['invertido_en']}
+          'lleno_en': f['lleno_en'], 'invertido_en': f['invertido_en'],
+          'fakeouts': f.get('fakeouts', []),
+          'sin_confirmar': f.get('sin_confirmar', False)}
          for f in HG.estado_fvgs(ohlc, g)])
     # 🔑 QUÉ LIQUIDEZ SE ESCRIBE Y CUÁL NO — y esto es una decisión de fondo,
     #    no un filtro de tamaño. `HG.liquidez` devuelve TODOS los niveles, y en
@@ -773,7 +775,8 @@ ESTADO_TXT = {
     'tocado': 'el precio entró en él pero no llegó al 50%%, en la vela %s',
     'ce': 'el precio llegó a su 50%% (CE) en la vela %s',
     'lleno': 'se rellenó entero en la vela %s',
-    'invertido': 'quedó INVALIDADO: un cierre lo atravesó en la vela %s',
+    'invertido': 'quedó INVALIDADO (IFVG): un cierre lo atravesó en la vela '
+                 '%s y la siguiente no volvió',
 }
 
 
@@ -1003,6 +1006,15 @@ def bloque(velas, hs, escala, minimo=MIN_PRECISION, minimo_mencion=MIN_MENCION):
                          h['ce_en'] if h['estado'] == 'ce' else
                          h['lleno_en'] if h['estado'] == 'lleno' else
                          h['invertido_en'])
+        if h['estado'] == 'invertido' and h.get('sin_confirmar'):
+            est = ('un cierre lo atravesó en la vela %s, que es la ÚLTIMA del '
+                   'gráfico: IFVG SIN CONFIRMAR (falta ver si la siguiente '
+                   'vuelve dentro)' % h['invertido_en'])
+        fk = h.get('fakeouts') or []
+        if fk:
+            est = ('FAKEOUT en la vela %s (cerró al otro lado pero la '
+                   'siguiente volvió a cerrar dentro: no fue IFVG); luego %s'
+                   % (', '.join(str(x) for x in fk), est))
         return '%s · FVG %s%s — %s' % (n, h['tipo'], rango, est)
 
     # 🔴 EN ORDEN CRONOLÓGICO, NO AGRUPADOS POR FAMILIA. Cazado en la primera
