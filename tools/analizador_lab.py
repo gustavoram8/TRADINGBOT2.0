@@ -321,8 +321,8 @@ def _lado_del_trade(direccion):
     return ['WHICH SIDE IS WHICH: the trader was %s, so their TARGET was %s '
             'the entry and their STOP was %s it. Liquidity, levels and zones '
             '%s the entry are on the side of their STOP, not of their target: '
-            'an obstacle (HRL) %s is NOT an obstacle to their target. Only '
-            'what lies %s stood between them and their take profit.'
+            'nothing %s can have stood in the way of their target. Only what '
+            'lies %s stood between them and their take profit.'
             % (d.upper(), obj, stop, stop, stop, obj), '']
 
 
