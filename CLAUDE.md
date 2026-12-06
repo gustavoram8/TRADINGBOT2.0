@@ -710,6 +710,38 @@ son lo que le permite comprobarlo sin fiarse.
 "cerró por encima del order block" sin haberlo comprobado. Es un cambio de prompt, gratis, y
 protege la credibilidad. 🔴 Toca el analizador: no se mueve sin que el dueño lo diga.
 
+## 🔬 LABORATORIO — SESIÓN 2026-12-02/06 (cuenta nueva de Claude; todo en `gallant-volta`)
+> Decisiones del dueño de esta sesión: **NO reabrir.** Detalle en los commits y en los comentarios del código.
+- **Velas por CONTORNO negro** (`AF.por_contorno`, `AF.color_por_contorno`): con tema claro, el
+  contorno y la mecha oscuros mandan sobre el color. Cazado en `mnq_long_ote`: la vela 131 se
+  medía sobre el sombreado ROSA del SL de TradingView (mismo gris que la vela) → **BOS en el aire**;
+  la 124 se enganchaba al recuadro del indicador de FVG; la 120 estiraba su máximo hasta la línea $$.
+  126 velas revisadas a ojo en 2 capturas, todas mejor. Banco: láminas viejas sin cambio; estilo TV
+  (`ESTILO_TV`, nuevo en la fábrica) extenso 89,2→90,6, dirección 94→96.
+- **Captura de MÓVIL** (`mnq_mobile.jpg`, la PRIMERA): eje tapado por la barra de herramientas →
+  `EP.escala_del_eje` (2º intento con recorte ancho y bandas por franjas) + `_numero_en_contexto`
+  ("27,76" junto a "27,800.00" = 27.760, etiqueta cortada). ⚠️ Probado solo con esta captura +
+  autopruebas: el banco no dibuja móviles. El paso automático da 17 donde es 8,74 (`--paso`):
+  **sigue siendo el pendiente nº 1 de la Fase 1.**
+- **Order block = última vela contraria antes de un FVG O de una ruptura de estructura** (decisión
+  del dueño: *"no ajuro debe existir FVG… son conceptos distintos"*). Cada OB dice qué vela lo
+  CONFIRMA y lleva ESTADO como el FVG (intacto/tocado/respetado/atravesado). Banco: OB 77,2→79,8%,
+  estado del OB 73,8%.
+- **Entrada en el nivel de SU fib, al tick** (`--nivel`, o leído de su construcción): antes se
+  ubicaba el CIERRE de la vela de entrada y la IA le dijo "entraste en premium".
+- **Las secciones (1)/(2) del trade se calculan SOLO con las velas hasta la entrada**; `HG.tendencia`
+  corta la serie (el "mirar el futuro" de `H-HG-1`). Banco: tendencia 73,6→76,4, MSS 67,8→70,3.
+- **Regla del dueño:** una zona que el precio NO tocó entre la entrada y la salida no influyó; no
+  se cita como causa. Solo HECHOS (tocó/respetó/rompió), nunca "por eso pasó X".
+- **HRL/LRL = la definición pública de ICT** (lo difícil/fácil de llegar a liquidez SIN TOMAR),
+  verificado en fuentes y aceptado por el dueño (él lo entendía como "máximos ya barridos"; eso ya
+  sale como "tomada en la vela X"). En un trade con `--direccion`, la liquidez del lado del STOP va
+  SIN etiqueta HRL/LRL: la IA la leía como obstáculo hacia el TP aunque se le dijera que no.
+- **Pendientes que salieron:** TP/SL como dato (o leídos de la caja de posición) para dar "lo que
+  había entre tu entrada y tu TP"; leer la fib de la imagen; la redacción de la IA (Fase 3: sigue
+  genérica e ignora hechos relevantes como el OB de la 17 respetado en su vela 32); medir coste y
+  tiempo real con Gemini antes de llevarlo al sitio. Los % de PRECISION no se tocaron (una sola semilla).
+
 ## 📌 PENDIENTES DE ÉL (recordárselos cuando toque, no cada mensaje)
 0. ⚪ **ROTAR LOS SECRETOS — el dueño DECIDIÓ NO HACERLO y asume el riesgo (2026-08-13).** Textual:
    *"si es ese el riesgo yo lo asumo"*. 🔴 **NO volver a sacárselo cada semana**; solo si él
