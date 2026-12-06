@@ -177,6 +177,10 @@ PRECISION = {'bos': 95.9, 'barrida': 86.8, 'fvg': 81.4, 'ob': 73.6,
 # El FVG se imprime CON su estado (intacto / tocado / CE / lleno / invertido),
 # así que la línea vale lo que vale el más flojo de los dos: 81,4 y 74,2.
 PRECISION_ESTADO = 74.2
+# El order block sale CON su estado desde el 2026-12-06 (intacto / tocado /
+# respetado / atravesado). Misma regla: la línea vale lo que el más flojo.
+# Medido en el banco, semilla 7, 72 láminas (ver `banco_cadena`, 'estado_ob').
+PRECISION_ESTADO_OB = 73.8   # banco semilla 7, 72 láminas, 694 OB reales (2026-12-06)
 NOMBRE = {'bos': 'BOS', 'barrida': 'barrida de liquidez',
           'fvg': 'FVG', 'ob': 'order block', 'manip': 'pierna de manipulación',
           'acum': 'acumulación', 'liq': 'liquidez (BSL/SSL, EQH/EQL, LRL/HRL)',
@@ -745,10 +749,15 @@ def hechos(ohlc, ref=None, rango=None, nivel=None):
     #    stop— y la IA escribió que le estorbaba "en el momento de la
     #    entrada". Nombrando la vela que lo confirma, la ventana del
     #    laboratorio lo pone donde va: en "lo que pasó después".
+    # 🔑 Y CON SU ESTADO (2026-12-06), igual que el FVG: intacto / tocado /
+    #    respetado / atravesado, con su vela. Solo hechos, nunca causas.
     out['ob'] = _sin_repetir(
         [{'i': o['i'], 'tipo': o['tipo'], 'suelo': o['suelo'],
-          'techo': o['techo'], 'confirma': o['confirma'], 'por': o['por']}
-         for o in HG.order_blocks(ohlc, g, K_SWING)])
+          'techo': o['techo'], 'confirma': o['confirma'], 'por': o['por'],
+          'estado': o['estado'], 'tocado_en': o['tocado_en'],
+          'respetado_en': o['respetado_en'],
+          'atravesado_en': o['atravesado_en']}
+         for o in HG.estado_obs(ohlc, HG.order_blocks(ohlc, g, K_SWING))])
     return out
 
 
@@ -772,6 +781,8 @@ def precision_de(fam):
     """La tasa de acierto que se le atribuye a la línea de esa familia."""
     if fam == 'fvg':
         return min(PRECISION['fvg'], PRECISION_ESTADO)
+    if fam == 'ob':
+        return min(PRECISION['ob'], PRECISION_ESTADO_OB)
     return PRECISION[fam]
 
 
@@ -975,7 +986,17 @@ def bloque(velas, hs, escala, minimo=MIN_PRECISION, minimo_mencion=MIN_MENCION):
                                   if h.get('por') == 'fvg' else
                                   'la ruptura de estructura (BOS)',
                                   h['confirma']))
-            return '%s · order block %s%s%s' % (n, h['tipo'], rango, conf)
+            est = {'intacto': 'el precio NO ha vuelto a tocarlo',
+                   'tocado': 'el precio entró en él y cerró DENTRO, en la '
+                             'vela %s' % h.get('tocado_en'),
+                   'respetado': 'el precio lo tocó y lo RESPETÓ (la mecha '
+                                'entró, el cuerpo cerró fuera, del lado '
+                                'original) en la vela %s' % h.get('respetado_en'),
+                   'atravesado': 'quedó ATRAVESADO: un cierre al otro lado '
+                                 'en la vela %s' % h.get('atravesado_en'),
+                   }.get(h.get('estado'))
+            return '%s · order block %s%s%s%s' % (
+                n, h['tipo'], rango, conf, '' if est is None else ' — ' + est)
         est = ESTADO_TXT[h['estado']]
         if '%s' in est:
             est = est % (h['tocado_en'] if h['estado'] == 'tocado' else

@@ -279,6 +279,59 @@ def estado_fvgs(ohlc, gaps=None):
     return out
 
 
+def estado_obs(ohlc, obs):
+    """En qué quedó cada ORDER BLOCK. La misma pregunta que `estado_fvgs`,
+    con las mismas reglas: solo HECHOS (se tocó, se respetó, se atravesó),
+    nunca causas.
+
+    🔴 POR QUÉ (2026-12-06, el dueño). El FVG ya decía si lo tocaron, lo
+    llenaron o lo atravesaron; el order block solo decía que EXISTÍA. Por
+    dentro ya se calculaba si un cierre lo había dejado atrás (`_atravesado`,
+    para LRL/HRL), pero nunca se escribía.
+
+        intacto     el precio no volvió a entrar en la zona
+        tocado      una vela entró en la zona y CERRÓ DENTRO de ella
+        respetado   una vela entró en la zona y cerró del lado ORIGINAL (el
+                    rechazo: la mecha entra, el cuerpo no)
+        atravesado  un CIERRE al otro lado de la zona — deja de valer
+
+    ⚠️ Se mira DESDE la vela que lo CONFIRMA (`confirma`), no desde la del OB:
+    antes de la confirmación el OB no existía y lo que hiciera el precio ahí
+    es parte del desplazamiento que lo creó, no una visita.
+    ⚠️ Tocar NO es atravesar: hace falta un CIERRE al otro lado, como en el
+    FVG. Una mecha que perfora y vuelve es un `respetado`."""
+    out = []
+    for o in obs:
+        e = dict(o, estado='intacto', tocado_en=None, respetado_en=None,
+                 atravesado_en=None)
+        desde = o.get('confirma', o['i'])
+        for j in range(desde + 1, len(ohlc)):
+            v = ohlc[j]
+            dentro = _l(v) <= o['techo'] and _h(v) >= o['suelo']
+            if o['tipo'] == 'bajista':      # zona ARRIBA: estorba al subir
+                cruza = _c(v) > o['techo']
+                original = _c(v) < o['suelo']
+            else:                           # alcista: zona ABAJO
+                cruza = _c(v) < o['suelo']
+                original = _c(v) > o['techo']
+            if cruza:
+                e['atravesado_en'] = j
+                e['estado'] = 'atravesado'
+                break
+            if dentro and e['tocado_en'] is None:
+                e['tocado_en'] = j
+                if original:
+                    e['respetado_en'] = j
+                    e['estado'] = 'respetado'
+                else:
+                    e['estado'] = 'tocado'
+            elif dentro and e['respetado_en'] is None and original:
+                e['respetado_en'] = j
+                e['estado'] = 'respetado'
+        out.append(e)
+    return out
+
+
 def piscinas(ohlc, k=2, tol_frac=0.40, min_toques=2):
     """BSL / SSL — liquidez en reposo: máximos (o mínimos) IGUALES.
 
@@ -1201,6 +1254,25 @@ def probar():
     caso('y dice que lo confirma la ruptura de la vela 8',
          any(x['i'] == 5 and x['confirma'] == 8 and x['por'] == 'bos'
              for x in obr), obr)
+
+    print('── estado del ORDER BLOCK ──')
+    ob = {'i': 0, 'tipo': 'bajista', 'suelo': 10.0, 'techo': 11.0, 'confirma': 1}
+    base = [(10.5, 11, 10, 10.2), (10.2, 10.3, 9, 9.1)]
+    caso('sin volver: intacto',
+         estado_obs(base + [(9.1, 9.5, 8.8, 9.2)], [ob])[0]['estado'] == 'intacto')
+    r = estado_obs(base + [(9.2, 10.5, 9.1, 9.6)], [ob])[0]
+    caso('mecha dentro, cierra debajo: respetado en la 2',
+         r['estado'] == 'respetado' and r['respetado_en'] == 2, r)
+    r = estado_obs(base + [(9.2, 10.8, 9.1, 10.4)], [ob])[0]
+    caso('cierra DENTRO: tocado (no respetado aún)',
+         r['estado'] == 'tocado' and r['tocado_en'] == 2, r)
+    r = estado_obs(base + [(9.2, 10.8, 9.1, 10.4), (10.4, 11.6, 10.3, 11.4)],
+                   [ob])[0]
+    caso('un cierre por ENCIMA: atravesado en la 3',
+         r['estado'] == 'atravesado' and r['atravesado_en'] == 3, r)
+    r = estado_obs(base + [(9.2, 11.4, 9.1, 9.7)], [ob])[0]
+    caso('la mecha lo perfora entero pero cierra abajo: respetado, NO atravesado',
+         r['estado'] == 'respetado', r)
 
     print('── estado del FVG (lo que pregunta un trader) ──')
     o, t = esc_fvg_respetado()

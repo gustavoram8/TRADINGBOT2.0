@@ -570,8 +570,8 @@ def _verdad_ohlc(verdad):
 # Eslabón C — los hechos
 # ══════════════════════════════════════════════════════════════════════════
 
-FAMILIAS = ('fvg', 'bos', 'barrida', 'ob', 'estado', 'piscina', 'manip', 'acum',
-            'liq', 'estruct', 'mss')
+FAMILIAS = ('fvg', 'bos', 'barrida', 'ob', 'estado', 'estado_ob', 'piscina',
+            'manip', 'acum', 'liq', 'estruct', 'mss')
 # ⚠️ `liq_lado`, `liq_estado`, `liq_res` y `dol` NO van en FAMILIAS a propósito.
 #    Son VISTAS del mismo hecho, no hechos aparte: metiéndolas en el conjunto
 #    global, cada nivel de liquidez contaría cuatro veces y la cifra de cabecera
@@ -579,6 +579,7 @@ FAMILIAS = ('fvg', 'bos', 'barrida', 'ob', 'estado', 'piscina', 'manip', 'acum',
 #    Se calculan aparte en `probar`, igual que `acum±1` y `acum~`.
 NOMBRES = {'fvg': 'FVG', 'bos': 'BOS', 'barrida': 'barrida de liquidez',
            'ob': 'order block', 'estado': 'estado del FVG',
+           'estado_ob': 'estado del order block',
            'piscina': 'piscina BSL/SSL', 'manip': 'pierna de manipulacion',
            'acum': 'acumulacion', 'acum±1': 'acumulacion (±1 vela)',
            'acum~': 'acumulacion (zona, no puntas)',
@@ -607,8 +608,9 @@ def _hechos(ohlc):
         s.add(('barrida', b['i'], b['tipo']))
     # Misma definición que la cadena (FVG o ruptura, 2026-12-06), con el k
     # del resto de las familias del banco.
-    for o in HG.order_blocks(ohlc, g, 2):
+    for o in HG.estado_obs(ohlc, HG.order_blocks(ohlc, g, 2)):
         s.add(('ob', o['i'], o['tipo']))
+        s.add(('estado_ob', o['i'], o['estado']))
     # Familias nuevas (2026-09-06). Se miden igual que las otras: se calculan
     # sobre la verdad y sobre lo medido, y se comparan. No hace falta que el
     # generador las dibuje a propósito — se DEDUCEN del OHLC, así que su
