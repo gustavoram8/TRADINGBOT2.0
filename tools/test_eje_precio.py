@@ -76,6 +76,31 @@ def main():
              [(1.0, 1.0), (2.0, 5.0), (3.0, 9.0), (4.0, 2.0)])
     caso('22 de 26 sí lo es', E.ajusta(sanas) is not None)
 
+    # 🔴 CAPTURA DE MÓVIL (2026-12-06, `mnq_mobile.jpg`): la barra de
+    # herramientas tapa media columna y "27,760.00" se ve "27,76". Son las
+    # lecturas REALES de Gemini, con su altura.
+    print('── etiquetas cortadas por la barra del móvil ──')
+    crudo = [(211.5, '27,800.00'), (303.5, '27,76'), (391.5, '27,72'),
+             (479.5, '27,68'), (576.0, '27,64'), (638.0, '27,61'),
+             (638.0, '27,60'), (751.0, '27,56'), (832.0, '27,52'),
+             (911.5, '27,48'), (911.5, '27,48'), (1013.5, '27,44'),
+             (1058.0, '27,42'), (1102.5, '27,40'), (1183.5, '27,36'),
+             (1279.5, '27,320.00'), (1346.0, '27,282.75'),
+             (1410.5, '27,270.75'), (1549.0, '27,200.00'),
+             (1631.5, '27,160.00'), (1727.5, '27,120.00')]
+    todas = [l for _y, l in crudo]
+    caso('"27,76" junto a "27,800.00" es 27.760 (cortada), no 27,76',
+         E._numero_en_contexto('27,76', todas) == 27760.0)
+    caso('sin etiquetas completas al lado, "27,76" sigue siendo 27,76',
+         E._numero_en_contexto('27,76', ['27,76', '27,72']) == 27.76)
+    caso('lo mismo en formato europeo: "29.42" junto a "29.560,00"',
+         E._numero_en_contexto('29.42', ['29.560,00', '29.42']) == 29420.0)
+    rm = E.ajusta([(y, E._numero_en_contexto(l, todas)) for y, l in crudo])
+    caso('con ellas, el eje del móvil tiene escala', rm is not None)
+    if rm:
+        caso('y su 0,5 (y=1057) sale en ~27.420 como en su gráfico',
+             abs(rm['precio'](1057) - 27420.0) < 3, rm['precio'](1057))
+
     print()
     print('%d/%d' % (hechos[0] - len(mal), hechos[0]))
     if mal:

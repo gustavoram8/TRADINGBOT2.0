@@ -120,6 +120,32 @@ def _numero(txt):
     return float(ent) if ent else None
 
 
+def _numero_en_contexto(lab, todas):
+    """Como `_numero`, pero sabiendo cómo están escritas las DEMÁS etiquetas
+    del mismo eje.
+
+    🔴 (2026-12-06, `mnq_mobile.jpg`) En el móvil la barra de herramientas de
+    TradingView TAPA la mitad derecha del eje: "27,760.00" se ve "27,76". Leída
+    sola, "27,76" es un decimal (27,76) y el eje sale con dos grupos de
+    números incompatibles — 27.800 y 27,76 — sin consenso. Y el peligro de
+    verdad: el grupo de "27,xx" es coherente ENTRE SÍ, así que en otra captura
+    podía ganar y dar una escala falsa EN SILENCIO.
+    🔑 Si en el mismo eje hay etiquetas COMPLETAS con separador de miles
+    ("27,800.00") y esta usa ese mismo separador seguido de solo dos cifras,
+    es una etiqueta CORTADA: 27,76 → 27.760. El consenso decide después si
+    cuadra (medido: 10 de 21 de acuerdo, antes 0)."""
+    m = re.match(r'^(\d{1,3})([.,])(\d{2})$', lab.strip())
+    if m:
+        miles = set()
+        for t in todas:
+            c = re.match(r'^\d{1,3}([.,])\d{3}([.,])\d{1,2}$', t.strip())
+            if c and c.group(1) != c.group(2):
+                miles.add(c.group(1))
+        if m.group(2) in miles:
+            return float(int(m.group(1)) * 1000 + int(m.group(3)) * 10)
+    return _numero(lab)
+
+
 def _pide():
     return ('En esta imagen hay un eje de precios vertical. Devuelve SOLO un '
             'array JSON con TODAS las etiquetas numéricas del eje, sin '
@@ -302,11 +328,11 @@ def lee(prov, modelo, ruta, escala=3, ancho=False):
                 txt):
             # y del trozo → y de la tira → y de la imagen original
             ym, _xm, yM, _xM, lab = m.groups()
-            precio = _numero(lab)
-            if precio is None:
-                continue
             y = (float(ym) + float(yM)) / 2.0 / 1000.0 * (t1 - t0) + t0
-            brutas.append((y / float(escala), precio))
+            brutas.append((y / float(escala), lab))
+    brutas = [(y, p) for y, p in
+              ((y, _numero_en_contexto(lab, [l for _y, l in brutas]))
+               for y, lab in brutas) if p is not None]
 
     # 🔑 ENGANCHE: cada lectura se lleva a la banda medida más cercana. Si no
     # hay ninguna cerca, la lectura se descarta — es texto que no era del eje.
