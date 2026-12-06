@@ -166,7 +166,26 @@ def bandas_del_eje(a, x0, x1):
     return out
 
 
-def _tira_del_eje(ruta, destino, escala=3):
+def bandas_mejor_franja(a, x0, x1, ancho=60, paso=10):
+    """Las alturas de las etiquetas, buscando la FRANJA de columnas donde
+    mejor se ven: la que da más bandas.
+
+    🔴 POR QUÉ (2026-12-06, `mnq_mobile.jpg`, captura de MÓVIL). La franja fija
+    de la derecha del eje cayó DEBAJO de la barra de herramientas de
+    TradingView, que en el móvil tapa medio eje: salieron 7 "etiquetas" (los
+    iconos) donde hay más de 20, y las lecturas se pegaron todas a dos
+    alturas. Medido: en la franja 744-804 salen las 20 etiquetas reales, a su
+    altura (212 = 27,800 · 1280 = 27,320 · 1549 = 27,200 …); en 878-924, los
+    iconos. Solo se usa en el segundo intento (`escala_del_eje`)."""
+    mejor = []
+    for xa in range(x0, max(x0 + 1, x1 - ancho + 1), paso):
+        b = bandas_del_eje(a, xa, min(x1, xa + ancho))
+        if len(b) > len(mejor):
+            mejor = b
+    return mejor
+
+
+def _tira_del_eje(ruta, destino, escala=3, ancho=False):
     """Recorta SOLO la franja del eje de precios y la amplía.
 
     🔴 DOS RAZONES, las dos aprendidas a golpes:
@@ -204,6 +223,12 @@ def _tira_del_eje(ruta, destino, escala=3):
     # "etiquetas", la mayoría basura del propio gráfico, y la escala se fue.
     # Un eje de precios mide 50-90 px: la tira nunca necesita más de ANCHO_EJE.
     x0 = max(x0 - MARGEN_EJE, W - ANCHO_EJE)
+    # 🔴 SEGUNDO INTENTO (`ancho`): el panel se pasó y el recorte cortó los
+    #    primeros dígitos. En `mnq_mobile.jpg` el panel "acababa" en 880 y las
+    #    etiquetas empiezan en 767: "27,800.00" llegó como "800.00" a TODAS.
+    #    Se recorta la franja entera de ANCHO_EJE, sin fiarse del panel.
+    if ancho:
+        x0 = W - ANCHO_EJE
     x0 = max(0, min(x0, W - 24))
     tira = im.crop((x0, 0, W, H))
     tira = tira.resize((tira.width * escala, tira.height * escala), Image.LANCZOS)
@@ -211,7 +236,26 @@ def _tira_del_eje(ruta, destino, escala=3):
     return x0, H
 
 
-def lee(prov, modelo, ruta, escala=3):
+def escala_del_eje(prov, modelo, ruta):
+    """(escala, etiquetas): primero la lectura de siempre y, SOLO si no hay
+    consenso, un segundo intento con el recorte ancho y las bandas buscadas
+    por franjas. Lo que ya funcionaba (capturas de computadora) no cambia:
+    el segundo intento no se llama si el primero sale bien."""
+    et, _ = lee(prov, modelo, ruta)
+    r = ajusta(et)
+    if r:
+        return r, et
+    et2, _ = lee(prov, modelo, ruta, ancho=True)
+    r2 = ajusta(et2)
+    if r2:
+        print('   eje: el primer recorte no dio consenso; con el recorte '
+              'ancho, %d de %d etiquetas de acuerdo' % (r2['apoyos'],
+                                                        r2['total']))
+        return r2, et2
+    return None, et
+
+
+def lee(prov, modelo, ruta, escala=3, ancho=False):
     """Etiquetas del eje: los dígitos los pone el modelo, la altura los píxeles.
 
     🔴 Y SE MANDA POR TROZOS. Con la tira entera (proporción 7:1) el modelo
@@ -228,13 +272,16 @@ def lee(prov, modelo, ruta, escala=3):
     carpeta = os.path.join(RAIZ, 'out', 'lee_grafico')
     if not os.path.isdir(carpeta):
         os.makedirs(carpeta)
-    destino = os.path.join(carpeta, '_eje.png')
-    x0, H = _tira_del_eje(ruta, destino, escala)
+    destino = os.path.join(carpeta, '_eje%s.png' % ('_ancho' if ancho else ''))
+    x0, H = _tira_del_eje(ruta, destino, escala, ancho=ancho)
 
     a = np.asarray(Image.open(ruta).convert('RGB')).astype(int)
     W = a.shape[1]
     # las bandas se miden SOLO en las columnas del eje, sin el gráfico
-    bandas = bandas_del_eje(a, max(x0, W - int((W - x0) * 0.45)), W)
+    if ancho:
+        bandas = bandas_mejor_franja(a, x0, W)
+    else:
+        bandas = bandas_del_eje(a, max(x0, W - int((W - x0) * 0.45)), W)
     tira = Image.open(destino)
     alto_trozo = int(PROPORCION * tira.width)
     trozos = max(1, int(round(tira.height / float(alto_trozo))))
@@ -243,7 +290,8 @@ def lee(prov, modelo, ruta, escala=3):
     crudo, brutas = [], []
     for k in range(trozos):
         t0, t1 = k * alto_trozo, min(tira.height, (k + 1) * alto_trozo)
-        parte = os.path.join(carpeta, '_eje_%d.png' % k)
+        parte = os.path.join(carpeta, '_eje%s_%d.png'
+                             % ('_ancho' if ancho else '', k))
         tira.crop((0, t0, tira.width, t1)).save(parte)
         txt = ci._pregunta(prov, modelo, ci._clave(prov), parte,
                            pregunta=_pide())
@@ -288,7 +336,8 @@ if __name__ == '__main__':
         if not (a.imagen and a.modelo):
             raise SystemExit('hace falta --etiquetas, o --imagen y --modelo.')
         prov, _, modelo = a.modelo.partition(':')
-        et, crudo = lee(prov, modelo, a.imagen)
+        _r, et = escala_del_eje(prov, modelo, a.imagen)
+        crudo = ''
         print('%d etiquetas leídas' % len(et))
         for y, p in sorted(et):
             print('   y=%7.1f  →  %s' % (y, p))

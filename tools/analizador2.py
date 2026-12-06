@@ -1036,8 +1036,9 @@ def analiza(ruta, prov=None, modelo=None, cajas=None, max_velas=80,
     escala = None
     if prov and modelo:
         try:
-            et, _crudo = EP.lee(prov, modelo, ruta)
-            escala = EP.ajusta(et)
+            # Con segundo intento si el primero no da consenso (capturas de
+            # móvil: ver `EP.escala_del_eje`).
+            escala, et = EP.escala_del_eje(prov, modelo, ruta)
         except SystemExit:
             escala = None
     return {'panel': p, 'velas': velas, 'ohlc': ohlc, 'escala': escala,
