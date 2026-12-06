@@ -302,9 +302,33 @@ def nivel_de_entrada(texto):
     return hallados.pop() if len(hallados) == 1 else None
 
 
+def _lado_del_trade(direccion):
+    """Qué lado del gráfico es el del OBJETIVO y cuál el del STOP.
+
+    🔴 (2026-12-06, `mnq_mobile`, un LONG) El bloque decía "DOL: ARRIBA nada
+    sin tomar; ABAJO 1 nivel con el camino ESTORBADO por 2 zonas (HRL)", y las
+    variantes C y E escribieron que había "resistencia en el camino hacia el
+    objetivo". Esas zonas estaban ABAJO: del lado de su STOP. Es un hecho que
+    el laboratorio YA SABE (la dirección la da el trader), así que se escribe
+    en vez de dejar que el modelo lo deduzca."""
+    d = (direccion or '').strip().lower()
+    if d in ('long', 'buy', 'compra', 'largo', 'alcista'):
+        obj, stop = 'ABOVE', 'BELOW'
+    elif d in ('short', 'sell', 'venta', 'corto', 'bajista'):
+        obj, stop = 'BELOW', 'ABOVE'
+    else:
+        return []
+    return ['WHICH SIDE IS WHICH: the trader was %s, so their TARGET was %s '
+            'the entry and their STOP was %s it. Liquidity, levels and zones '
+            '%s the entry are on the side of their STOP, not of their target: '
+            'an obstacle (HRL) %s is NOT an obstacle to their target. Only '
+            'what lies %s stood between them and their take profit.'
+            % (d.upper(), obj, stop, stop, stop, obj), '']
+
+
 def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
                      entrada=None, salida=None, rango=None, paso=None,
-                     nivel=None):
+                     nivel=None, direccion=None):
     """El bloque de hechos de `analizador2`, en texto plano y SIN PÍXELES.
 
     🔴 LAS COORDENADAS EN PÍXELES HAY QUE QUITARLAS, y por poco se cuelan. El
@@ -438,6 +462,7 @@ def bloque_de_hechos(imagen, columnas, prov=None, modelo=None, completo=False,
             'difference between them decides what you are allowed to '
             'conclude:' % (entrada, '' if salida is None
                            else ' and EXITED on candle %d' % salida), '',
+            ] + _lado_del_trade(direccion) + [
             '(1) WHAT WAS ALREADY ON THE CHART BEFORE THEY ENTERED (candles %d '
             'to %d). This — and ONLY this — is what they could have used to '
             'make the decision. Any criticism of their entry has to come from '
@@ -637,11 +662,11 @@ def main():
         hechos_txt, _r, _marcados = bloque_de_hechos(
             a.imagen, a.columnas, prov, modelo,
             entrada=a.entrada, salida=a.vela_salida, rango=rango,
-            paso=a.paso, nivel=a.nivel)
+            paso=a.paso, nivel=a.nivel, direccion=a.direccion)
         completo_txt, _r2, _m2 = bloque_de_hechos(
             a.imagen, a.columnas, prov, modelo, completo=True,
             entrada=a.entrada, salida=a.vela_salida, rango=rango,
-            paso=a.paso, nivel=a.nivel)
+            paso=a.paso, nivel=a.nivel, direccion=a.direccion)
         tabla_txt = tabla_ohlc(_r)
         # 🔴 SIN EJE, LA PRUEBA NO VALE Y HAY QUE PARAR. Corrió entera el
         #    08-sep con el modelo de Gemini retirado: el bloque salió sin
