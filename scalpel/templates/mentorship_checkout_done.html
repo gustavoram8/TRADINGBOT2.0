@@ -26,10 +26,18 @@
   <main class="stage">
     <div class="chapter mco-chapter">
       <div class="eyebrow"><span data-i18n="mco.eyebrow">Mentorship</span></div>
+      {% if order.payment_method in ('paypal', 'crypto') %}
+      <h2 class="ch-title" data-i18n="mco.waitTitle">Waiting for your payment.</h2>
+      <div class="prose">
+        <p class="lead" data-i18n="mco.waitBody">We haven't received the confirmation yet. If you already paid, this page updates itself in a few seconds. Crypto payments can take a few minutes to confirm on the network.</p>
+      </div>
+      <script>setTimeout(function(){ location.reload(); }, 15000);</script>
+      {% else %}
       <h2 class="ch-title" data-i18n="mco.doneTitle">Selection saved.</h2>
       <div class="prose">
         <p class="lead" data-i18n="mco.doneBody">Your selection is registered. Secure card payment is being enabled — we'll be in touch to complete it.</p>
       </div>
+      {% endif %}
       <div class="mco-summary">
         <span class="mco-label">{{ order.label }}</span>
         <span class="mco-price">${{ '%.2f'|format(order.price) }}</span>

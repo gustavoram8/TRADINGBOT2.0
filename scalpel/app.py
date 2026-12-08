@@ -1412,13 +1412,25 @@ def launch_discount_for(cycle, user=None):
 # charged the wrong amount, and a mentorship purchase can never touch
 # `user.plan` (they go through their own MentorshipOrder + activation path).
 # `kind` groups the SKU; `meetings` = number of 30-min 1-on-1 meetings bundled.
+# 🔴 OFERTA NUEVA (2026-12-08, decisión del dueño y su socio):
+#    · `course`     — clases grabadas (curso), PAGO ÚNICO de $100. Da las clases
+#                     (las de hoy y las que se cuelguen después) + la comunidad.
+#    · `one_on_one` — una mentoría 1/1 de UNA HORA, $100, reservada en un cupo del
+#                     calendario de la semana de 1/1. Da la comunidad DE POR VIDA,
+#                     pero NO las clases.
+#    Los 6 paquetes viejos quedan con `retired`: no se pueden comprar, pero siguen
+#    aquí para que los pedidos que ya existan se sigan leyendo bien.
+#    `needs_slot`: solo se compra eligiendo un cupo (fase 2, calendario).
 MENTORSHIP_SKUS = {
-    'meet_single': {'label': 'Single meeting',        'price': 100.0, 'kind': 'meetings', 'meetings': 1},
-    'meet3':       {'label': '3 meetings / month',    'price': 270.0, 'kind': 'meetings', 'meetings': 3},
-    'meet6':       {'label': '6 meetings / month',    'price': 480.0, 'kind': 'meetings', 'meetings': 6},
-    'library':     {'label': 'Recorded library',      'price': 350.0, 'kind': 'library',  'meetings': 0},
-    'combo3':      {'label': 'Library + 3 meetings',  'price': 533.0, 'kind': 'combo',    'meetings': 3},
-    'combo6':      {'label': 'Library + 6 meetings',  'price': 743.0, 'kind': 'combo',    'meetings': 6},
+    'course':      {'label': 'Recorded course',       'price': 100.0, 'kind': 'library',  'meetings': 0},
+    'one_on_one':  {'label': '1-on-1 session (1 hour)', 'price': 100.0, 'kind': 'meetings', 'meetings': 1,
+                    'needs_slot': True},
+    'meet_single': {'label': 'Single meeting',        'price': 100.0, 'kind': 'meetings', 'meetings': 1, 'retired': True},
+    'meet3':       {'label': '3 meetings / month',    'price': 270.0, 'kind': 'meetings', 'meetings': 3, 'retired': True},
+    'meet6':       {'label': '6 meetings / month',    'price': 480.0, 'kind': 'meetings', 'meetings': 6, 'retired': True},
+    'library':     {'label': 'Recorded library',      'price': 350.0, 'kind': 'library',  'meetings': 0, 'retired': True},
+    'combo3':      {'label': 'Library + 3 meetings',  'price': 533.0, 'kind': 'combo',    'meetings': 3, 'retired': True},
+    'combo6':      {'label': 'Library + 6 meetings',  'price': 743.0, 'kind': 'combo',    'meetings': 6, 'retired': True},
 }
 
 
@@ -1546,6 +1558,16 @@ class MentorshipOrder(db.Model):
     paid_at = db.Column(db.DateTime, nullable=True)
     applied_at = db.Column(db.DateTime, nullable=True)        # fulfilment/notify ran (idempotency)
     note = db.Column(db.String(300), nullable=True)
+    # Rieles PayPal / USDT (2026-12-08): mismos nombres que los otros pedidos,
+    # así los ayudantes compartidos (crear, capturar, reconciliar, avisar)
+    # funcionan sin ramas nuevas.
+    provider_ref = db.Column(db.String(80), nullable=True, index=True)
+    pay_status = db.Column(db.String(24), nullable=True)
+    paid_amount = db.Column(db.Float, nullable=True)
+    pay_currency = db.Column(db.String(20), nullable=True)
+    tx_hash = db.Column(db.String(120), nullable=True)
+    alerted_at = db.Column(db.DateTime, nullable=True)
+    is_test = db.Column(db.Boolean, default=False, nullable=False)
     user = db.relationship('User', backref='mentorship_orders')
 
 
@@ -1771,6 +1793,9 @@ class MentorshipMessage(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=False, index=True)
     body = db.Column(db.String(2000), nullable=False)
     reply_to_id = db.Column(db.Integer, db.ForeignKey('mentorship_message.id'), nullable=True)
+    # Captura adjunta (2026-12-08). Vive en `private_uploads/mentorship/chat`
+    # y se sirve solo a miembros: la comunidad es privada, sus imágenes también.
+    image_path = db.Column(db.String(200), nullable=True)
     pinned = db.Column(db.Boolean, default=False, nullable=False)
     is_deleted = db.Column(db.Boolean, default=False, nullable=False)
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), index=True)
@@ -2806,8 +2831,24 @@ def standard_required(fn):
 
 
 def is_mentorship_member():
-    """Members area access: the mentor/admin, or any user with a PAID mentorship
-    order that includes the Classes Program (library / combo SKUs)."""
+    """Entrada al área de miembros y a la COMUNIDAD privada.
+
+    🔴 Regla del dueño (2026-12-08): la comunidad es UNA sola para los dos
+    productos, y quien haya pagado aunque sea UNA mentoría 1/1 queda dentro
+    DE POR VIDA. Así que basta con cualquier pedido de mentoría pagado, de
+    cualquier tipo — nunca caduca."""
+    if not current_user.is_authenticated:
+        return False
+    if getattr(current_user, 'is_admin', False):
+        return True
+    return MentorshipOrder.query.filter(
+        MentorshipOrder.user_id == current_user.id,
+        MentorshipOrder.status == 'paid').first() is not None
+
+
+def has_course_access():
+    """Las CLASES grabadas: solo quien compró el curso (o un combo viejo).
+    Una 1/1 sola da la comunidad, no las clases."""
     if not current_user.is_authenticated:
         return False
     if getattr(current_user, 'is_admin', False):
@@ -2816,6 +2857,17 @@ def is_mentorship_member():
         MentorshipOrder.user_id == current_user.id,
         MentorshipOrder.status == 'paid',
         MentorshipOrder.kind.in_(('library', 'combo'))).first() is not None
+
+
+def mentorship_course_required(fn):
+    """Como `mentorship_member_required`, y además exige el curso."""
+    @wraps(fn)
+    @mentorship_member_required
+    def wrapper(*args, **kwargs):
+        if not has_course_access():
+            return jsonify({'error': 'course_required'}), 403
+        return fn(*args, **kwargs)
+    return wrapper
 
 
 def mentorship_member_required(fn):
@@ -4523,6 +4575,16 @@ def _activate_mentorship_order(order):
         return False
     order.applied_at = datetime.now(timezone.utc)
     db.session.commit()
+    record_audit_event('mentorship_order_paid', user_id=order.user_id,
+                       detail=f'{order.payment_method} #{order.id} {order.sku} '
+                              f'${order.price:.2f}')
+    u = db.session.get(User, order.user_id)
+    if u:
+        try:
+            send_receipt_email(u.email, order.label or 'Mentorship', order.price,
+                               'ment-%d' % order.id)
+        except Exception:
+            app.logger.exception('receipt email failed for mentorship %s', order.id)
     try:
         send_mentorship_order_email(order)
     except Exception as exc:
@@ -4546,9 +4608,9 @@ def improve_plans():
     (session flag), so the funnel order holds: filter first, then the mentor
     reveal + prices. Admins can always preview directly."""
     _mentorship_gate()
-    is_admin = current_user.is_authenticated and getattr(current_user, 'is_admin', False)
-    if not session.get('improve_applied') and not is_admin:
-        return redirect(url_for('improve_apply'))
+    # 🔑 (2026-12-08, decisión del dueño) El formulario de solicitud ya NO es
+    #    la puerta de los precios: el curso se compra directo. El formulario
+    #    pasa a ser solo para las 1/1 (se pide al reservar un cupo).
     return render_template('improve_plans.html',
                            authed=current_user.is_authenticated)
 
@@ -4692,6 +4754,7 @@ def _ment_msg_dict(m):
         if rm and not rm.is_deleted:
             reply = {'author': rm.user.username if rm.user else '—', 'body': (rm.body or '')[:90]}
     return {'id': m.id, 'body': m.body, 'author': m.user.username if m.user else '—',
+            'image': ('/api/ment/message/%d/image' % m.id) if m.image_path else None,
             'is_mentor': bool(m.user and m.user.is_admin), 'is_mine': m.user_id == current_user.id,
             'pinned': bool(m.pinned), 'reply_to': reply,
             'reactions': counts, 'my_reaction': mine,
@@ -4711,6 +4774,18 @@ def mentorship_area():
 @app.route('/api/ment/summary')
 @mentorship_member_required
 def ment_summary():
+    # Miembro solo de COMUNIDAD (compró una 1/1, no el curso): ve que el curso
+    # existe y cuánto trae, pero ninguna clase, ni enlaces, ni progreso.
+    if not has_course_access():
+        return jsonify({
+            'live': _ment_live_dict(_ment_live_state()),
+            'course_access': False,
+            'folders': [], 'latest': [], 'continue': None,
+            'stats': {'videos': MentorshipVideo.query.count(), 'done': 0,
+                      'new_week': 0, 'minutes': 0,
+                      'modules': MentorshipFolder.query.count()},
+            'last_answer': None, 'is_mentor': False, 'open_questions': None,
+        })
     folders = MentorshipFolder.query.order_by(MentorshipFolder.position, MentorshipFolder.id).all()
     fl = []
     for f in folders:
@@ -4744,6 +4819,7 @@ def ment_summary():
                 .order_by(MentorshipQuestion.answered_at.desc()).first())
     return jsonify({
         'live': _ment_live_dict(_ment_live_state()),
+        'course_access': True,
         'folders': fl,
         'latest': [_ment_video_dict(v) for v in latest],
         'continue': _ment_video_dict(cont) if cont else None,
@@ -4759,7 +4835,7 @@ def ment_summary():
 
 
 @app.route('/api/ment/folder/<int:fid>')
-@mentorship_member_required
+@mentorship_course_required
 def ment_folder(fid):
     f = db.session.get(MentorshipFolder, fid)
     if not f:
@@ -4773,7 +4849,7 @@ def ment_folder(fid):
 
 
 @app.route('/api/ment/video/<int:vid>')
-@mentorship_member_required
+@mentorship_course_required
 def ment_video(vid):
     v = db.session.get(MentorshipVideo, vid)
     if not v:
@@ -4789,7 +4865,7 @@ def ment_video(vid):
 
 
 @app.route('/api/ment/video/<int:vid>/comment', methods=['POST'])
-@mentorship_member_required
+@mentorship_course_required
 def ment_video_comment(vid):
     if not db.session.get(MentorshipVideo, vid):
         return jsonify({'error': 'not_found'}), 404
@@ -4806,7 +4882,7 @@ def ment_video_comment(vid):
 
 
 @app.route('/api/ment/video/<int:vid>/note', methods=['GET', 'POST'])
-@mentorship_member_required
+@mentorship_course_required
 def ment_video_note(vid):
     """The member's private notebook for one class."""
     if not db.session.get(MentorshipVideo, vid):
@@ -4827,7 +4903,7 @@ def ment_video_note(vid):
 
 
 @app.route('/api/ment/attachment/<int:aid>/board')
-@mentorship_member_required
+@mentorship_course_required
 def ment_attachment_board(aid):
     a = db.session.get(MentorshipAttachment, aid)
     if not a or a.kind != 'board':
@@ -4839,7 +4915,7 @@ def ment_attachment_board(aid):
 
 
 @app.route('/api/ment/attachment/<int:aid>/download')
-@mentorship_member_required
+@mentorship_course_required
 def ment_attachment_download(aid):
     """Support files never live under /static: they are served here so a copied
     path is useless to someone who is not a member."""
@@ -4854,7 +4930,7 @@ def ment_attachment_download(aid):
 
 
 @app.route('/api/ment/video/<int:vid>/progress', methods=['POST'])
-@mentorship_member_required
+@mentorship_course_required
 def ment_video_progress(vid):
     if not db.session.get(MentorshipVideo, vid):
         return jsonify({'error': 'not_found'}), 404
@@ -4870,7 +4946,7 @@ def ment_video_progress(vid):
 
 
 @app.route('/api/ment/questions', methods=['GET', 'POST'])
-@mentorship_member_required
+@mentorship_course_required
 def ment_questions():
     if request.method == 'POST':
         body = (request.json.get('body') or '').strip()[:1000] if request.is_json else ''
@@ -4934,9 +5010,12 @@ def ment_channel_post(cid):
         return jsonify({'error': 'not_found'}), 404
     if ch.locked and not current_user.is_admin:
         return jsonify({'error': 'locked'}), 403
-    data = request.json if request.is_json else {}
+    # JSON (solo texto) o multipart (texto + captura opcional).
+    data = request.json if request.is_json else request.form
     body = (data.get('body') or '').strip()[:2000]
-    if len(body) < 1:
+    file = request.files.get('image')
+    has_img = bool(file and file.filename)
+    if len(body) < 1 and not has_img:
         return jsonify({'error': 'too_short'}), 400
     # cheap flood guard: max 20 messages per minute per user
     cutoff = datetime.now(timezone.utc) - timedelta(minutes=1)
@@ -4949,11 +5028,38 @@ def ment_channel_post(cid):
         rm = db.session.get(MentorshipMessage, int(reply_to))
         if not rm or rm.channel_id != cid:
             reply_to = None
+    image_path = None
+    if has_img:
+        # Mismo filtro que el foro (formato, 8 MB, moderación por IA).
+        ok, rel, err, mod_img = save_forum_image(file, private_dir=MENT_CHAT_DIR)
+        if not ok:
+            if err in ('not_chart', 'content'):
+                record_warning(current_user.id,
+                               (mod_img or {}).get('category') or 'image',
+                               (mod_img or {}).get('reason') or 'Image upload blocked',
+                               body[:200])
+            return jsonify({'error': 'image_blocked', 'reason': err}), 422
+        image_path = rel
     m = MentorshipMessage(channel_id=cid, user_id=current_user.id, body=body,
+                          image_path=image_path,
                           reply_to_id=int(reply_to) if reply_to else None)
     db.session.add(m)
     db.session.commit()
     return jsonify({'ok': True, 'message': _ment_msg_dict(m)})
+
+
+MENT_CHAT_DIR = os.path.join(MENT_ATTACH_DIR, 'chat')
+
+
+@app.route('/api/ment/message/<int:mid>/image')
+@mentorship_member_required
+def ment_message_image(mid):
+    """La captura de un mensaje: solo para miembros de la comunidad."""
+    m = db.session.get(MentorshipMessage, mid)
+    if not m or m.is_deleted or not m.image_path:
+        return jsonify({'error': 'not_found'}), 404
+    name = os.path.basename(m.image_path)
+    return send_from_directory(MENT_CHAT_DIR, name, max_age=3600)
 
 
 @app.route('/api/ment/message/<int:mid>/react', methods=['POST'])
@@ -5249,9 +5355,28 @@ def mentorship_checkout_review():
     _mentorship_gate()
     sku = (request.args.get('sku') or '').strip()
     spec = MENTORSHIP_SKUS.get(sku)
-    if not spec:
+    if not _ment_sku_buyable(spec):
         return redirect(url_for('improve_plans'))
-    return render_template('mentorship_checkout.html', sku=sku, spec=spec)
+    return render_template('mentorship_checkout.html', sku=sku, spec=spec,
+                           rails=_ment_rails())
+
+
+def _ment_sku_buyable(spec):
+    """Un paquete viejo (`retired`) o una 1/1 sin cupo (`needs_slot`, se compra
+    desde el calendario) no entran por esta puerta."""
+    return bool(spec) and not spec.get('retired') and not spec.get('needs_slot')
+
+
+def _ment_rails():
+    """Los rieles de cobro que hoy están encendidos, en orden de preferencia."""
+    rails = []
+    if PAYPAL_ENABLED:
+        rails.append('paypal')
+    if CRYPTO_ENABLED:
+        rails.append('crypto')
+    if STRIPE_ENABLED:
+        rails.append('stripe')
+    return rails or ['manual']
 
 
 @app.route('/mentorship/checkout/create', methods=['POST'])
@@ -5265,8 +5390,15 @@ def mentorship_checkout_create():
     _mentorship_gate()
     sku = (request.form.get('sku') or '').strip()
     spec = MENTORSHIP_SKUS.get(sku)
-    if not spec:
+    if not _ment_sku_buyable(spec):
         return redirect(url_for('improve_plans'))
+    rails = _ment_rails()
+    method = (request.form.get('method') or '').strip()
+    if method not in rails:
+        method = rails[0]
+    # El curso se compra UNA vez: ya lo tiene → al área, sin cobrar de nuevo.
+    if spec['kind'] == 'library' and has_course_access():
+        return redirect(url_for('mentorship_area'))
 
     # Purchase-time T&C acceptance (the review page carries a required checkbox;
     # this is the server-side backstop). Send them back to review if missing.
@@ -5278,9 +5410,20 @@ def mentorship_checkout_create():
         user_id=current_user.id, status='pending').first()
     if existing and existing.sku != sku:
         existing.status = 'cancelled'  # replace the stale selection
-    if existing and existing.sku == sku:
+    if existing and existing.sku == sku and not existing.provider_ref:
         order = existing
     else:
+        if existing and existing.sku == sku:
+            # Ya tenía una factura/aprobación abierta en un riel: antes de
+            # soltarla se pregunta si se pagó hace un instante.
+            if existing.payment_method == 'paypal':
+                _paypal_reconcile(existing, 'ment')
+            elif existing.payment_method == 'crypto':
+                _crypto_reconcile(existing, 'mentorship')
+            if existing.status == 'paid':
+                return redirect(url_for('mentorship_checkout_status',
+                                        order_id=existing.id))
+            existing.status = 'cancelled'
         order = MentorshipOrder(
             user_id=current_user.id, sku=sku, kind=spec['kind'],
             label=spec['label'], price=float(spec['price']),
@@ -5290,7 +5433,18 @@ def mentorship_checkout_create():
     record_audit_event('mentorship_order_created', user_id=current_user.id,
                         detail=f'{sku} ${order.price:.2f} (T&C accepted at checkout)')
 
-    if STRIPE_ENABLED and order.price > 0:
+    if method == 'paypal' and order.price > 0:
+        url = _paypal_create_order(order, 'ment')
+        if url:
+            return redirect(url, code=303)
+        app.logger.error('paypal mentorship order create failed (#%s)', order.id)
+    if method == 'crypto' and order.price > 0:
+        url = _crypto_create_invoice(order, kind='mentorship')
+        if url:
+            return redirect(url, code=303)
+        app.logger.error('crypto mentorship invoice failed (#%s)', order.id)
+
+    if method == 'stripe' and STRIPE_ENABLED and order.price > 0:
         try:
             checkout_session = _stripe.checkout.Session.create(
                 mode='payment',
@@ -5321,6 +5475,44 @@ def mentorship_checkout_create():
             app.logger.error('Stripe mentorship session create failed: %s', e)
             # fall through to the manual/pending page
 
+    return render_template('mentorship_checkout_done.html', order=order)
+
+
+@app.route('/mentorship/paypal/return/<int:order_id>')
+@login_required
+def mentorship_paypal_return(order_id):
+    """La vuelta de PayPal: aquí se cobra. El webhook y el barrido de /admin
+    son la red para quien cierra la pestaña antes de llegar."""
+    order = db.session.get(MentorshipOrder, order_id)
+    if not order or order.user_id != current_user.id:
+        abort(404)
+    if order.status != 'paid':
+        try:
+            _paypal_capture(order, 'ment')
+        except Exception as exc:            # never dead-end on the way back
+            app.logger.error('mentorship paypal return failed (#%s): %s', order.id, exc)
+    return redirect(url_for('mentorship_checkout_status', order_id=order.id))
+
+
+@app.route('/mentorship/checkout/status/<int:order_id>')
+@login_required
+def mentorship_checkout_status(order_id):
+    """Dónde quedó una compra de mentoría. Al abrirse pregunta al riel, así
+    un aviso perdido se arregla solo en cuanto el cliente vuelve."""
+    _mentorship_gate()
+    order = db.session.get(MentorshipOrder, order_id)
+    if not order or order.user_id != current_user.id:
+        abort(404)
+    if order.status == 'pending':
+        try:
+            if order.payment_method == 'paypal':
+                _paypal_reconcile(order, 'ment')
+            elif order.payment_method == 'crypto':
+                _crypto_reconcile(order, 'mentorship')
+        except Exception as exc:
+            app.logger.warning('mentorship status reconcile failed (#%s): %s', order.id, exc)
+    if order.status == 'paid':
+        return render_template('mentorship_checkout_success.html', order=order)
     return render_template('mentorship_checkout_done.html', order=order)
 
 
@@ -8609,8 +8801,12 @@ def _crypto_create_invoice(order, kind='plan'):
             'order_id': '%s-%d' % (kind, order.id),
             'order_description': label,
             'ipn_callback_url': abs_url('crypto_webhook'),
-            'success_url': abs_url('checkout_status', order_id=order.id),
-            'cancel_url': abs_url('checkout_status', order_id=order.id),
+            'success_url': (abs_url('mentorship_checkout_status', order_id=order.id)
+                            if kind == 'mentorship' else
+                            abs_url('checkout_status', order_id=order.id)),
+            'cancel_url': (abs_url('mentorship_checkout_status', order_id=order.id)
+                           if kind == 'mentorship' else
+                           abs_url('checkout_status', order_id=order.id)),
         })
     except Exception as exc:
         app.logger.error('crypto invoice create failed (order %s): %s', order.id, exc)
@@ -8635,6 +8831,10 @@ def _avisar_pago(order, kind):
                            order.billing_cycle)
         monto = order.final_price
         tipo = 'Plan'
+    elif hasattr(order, 'sku'):
+        que = order.label
+        monto = order.paid_amount or order.price
+        tipo = 'Mentoría'
     elif hasattr(order, 'slugs'):
         piezas = [_nombre_de_ref(r) for r in order.slug_list()]
         que = ', '.join(piezas)
@@ -8708,6 +8908,9 @@ def send_payment_alert_email(order, kind):
     if hasattr(order, 'plan'):
         item = f'{PLAN_LABELS.get(order.plan, order.plan)} / {order.billing_cycle}'
         amount = order.final_price
+    elif hasattr(order, 'sku'):
+        item = f'Mentoría: {order.label}'
+        amount = order.price
     elif hasattr(order, 'slugs'):
         item = f'Carrito de cosméticos: {order.slugs}'
         amount = order.price
@@ -8837,7 +9040,7 @@ def _avisar_cobro_fallido(sub):
 CRYPTO_PROBLEM_STATES = ('partially_paid', 'failed', 'expired', 'refunded')
 
 
-def _crypto_apply_status(order, info):
+def _crypto_apply_status(order, info, kind='plan'):
     """Fold a processor payload into the order and activate when it is paid.
 
     Called from BOTH the webhook and the reconciliation path, which is why it
@@ -8861,7 +9064,8 @@ def _crypto_apply_status(order, info):
         order.paid_at = datetime.now(timezone.utc)
     db.session.commit()
     if order.status == 'paid':
-        activated = _activate_plan_from_order(order)
+        activated = (_activate_mentorship_order(order) if kind == 'mentorship'
+                     else _activate_plan_from_order(order))
         # Only alert the first time the plan is granted: a repeated notification
         # must not spam the inbox (same idempotency guard as the activation).
         if activated:
@@ -8977,8 +9181,23 @@ def payments_sweep(max_orders=25):
                 recovered += 1
         except Exception as exc:
             app.logger.warning('sweep failed on spdf order %s: %s', o.id, exc)
+    # Mentorías (2026-12-08): la misma red, por su riel (PayPal o USDT).
+    ment_pending = (MentorshipOrder.query
+                    .filter(MentorshipOrder.status == 'pending',
+                            MentorshipOrder.provider_ref.isnot(None),
+                            MentorshipOrder.created_at >= cutoff)
+                    .order_by(MentorshipOrder.created_at.desc())
+                    .limit(max_orders).all())
+    for o in ment_pending:
+        try:
+            ok = (_paypal_reconcile(o, 'ment') if o.payment_method == 'paypal'
+                  else _crypto_reconcile(o, 'mentorship'))
+            if ok:
+                recovered += 1
+        except Exception as exc:
+            app.logger.warning('sweep failed on mentorship order %s: %s', o.id, exc)
     return (len(pending) + len(camo_pending) + len(cosm_pending)
-            + len(spdf_pending)), recovered
+            + len(spdf_pending) + len(ment_pending)), recovered
 
 
 def order_trace(order):
@@ -9122,7 +9341,7 @@ def orders_needing_attention():
     return out
 
 
-def _crypto_reconcile(order):
+def _crypto_reconcile(order, kind='plan'):
     """Ask the processor about an order we believe is still unpaid.
 
     This is the net that catches a lost notification: it runs whenever the buyer
@@ -9139,8 +9358,8 @@ def _crypto_reconcile(order):
     items = data.get('data') if isinstance(data, dict) else None
     for item in (items or []):
         if (item.get('payment_status') or '').lower() in CRYPTO_PAID_STATES:
-            return _crypto_apply_status(order, item)
-        _crypto_apply_status(order, item)      # keep the visible status fresh
+            return _crypto_apply_status(order, item, kind)
+        _crypto_apply_status(order, item, kind)  # keep the visible status fresh
     return False
 
 
@@ -9231,6 +9450,8 @@ def _paypal_create_order(order, kind='plan'):
                 'locale': PAYPAL_LOCALES.get(_email_lang(), 'en-US'),
                 'return_url': (abs_url('camo_paypal_return', order_id=order.id)
                                if kind == 'camo' else
+                               abs_url('mentorship_paypal_return', order_id=order.id)
+                               if kind == 'ment' else
                                abs_url('cosmetics_paypal_return', order_id=order.id)
                                if kind == 'cosm' else
                                abs_url('synapse_pdf_paypal_return', order_id=order.id)
@@ -9238,6 +9459,8 @@ def _paypal_create_order(order, kind='plan'):
                                abs_url('paypal_return', order_id=order.id)),
                 'cancel_url': (abs_url('camos')
                                if kind in ('camo', 'cosm') else
+                               abs_url('improve_plans')
+                               if kind == 'ment' else
                                abs_url('app_view')
                                if kind == 'spdf' else
                                abs_url('checkout_status', order_id=order.id)),
@@ -9303,7 +9526,8 @@ def _paypal_apply_status(order, status, amount=None, capture_id=None, kind='plan
     """
     activate = {'camo': _activate_camo_from_order,
                 'cosm': _activate_cosmetics_from_order,
-                'spdf': _activate_synapse_from_order}.get(
+                'spdf': _activate_synapse_from_order,
+                'ment': _activate_mentorship_order}.get(
                     kind, _activate_plan_from_order)
     if status:
         order.pay_status = status
@@ -11395,6 +11619,8 @@ def paypal_webhook():
         order = db.session.get(CosmeticOrder, oid)
     elif kind == 'spdf':
         order = db.session.get(SynapseOrder, oid)
+    elif kind == 'ment':
+        order = db.session.get(MentorshipOrder, oid)
     else:
         return jsonify({'ok': True, 'ignored': kind})
     if not order:
@@ -11502,12 +11728,9 @@ def crypto_webhook():
 
     if kind == 'mentorship':
         order = db.session.get(MentorshipOrder, oid)
-        if order and (payload.get('payment_status') or '').lower() in CRYPTO_PAID_STATES:
-            if order.status != 'paid':
-                order.status = 'paid'
-                order.paid_at = datetime.now(timezone.utc)
-                db.session.commit()
-            _activate_mentorship_order(order)
+        if not order:
+            return jsonify({'error': 'not_found'}), 404
+        _crypto_apply_status(order, payload, 'mentorship')
         return jsonify({'ok': True})
 
     order = db.session.get(Order, oid)
@@ -13761,7 +13984,7 @@ def _rastro(msg, *args):
     app.logger.warning('🔎 ' + msg, *args)
 
 
-def save_forum_image(file):
+def save_forum_image(file, private_dir=None):
     """Validate + AI-moderate + persist an uploaded chart image.
     Returns (ok, relative_path_or_None, error_code, moderation_dict_or_None).
 
@@ -13800,6 +14023,13 @@ def save_forum_image(file):
         dura = check.get('category') not in ('offtopic', 'ok', '', None)
         return False, None, ('content' if dura else 'not_chart'), check
     ext = {'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/webp': 'webp'}[ct]
+    if private_dir:
+        # Comunidad privada de mentorías: fuera de /static, servida con candado.
+        os.makedirs(private_dir, exist_ok=True)
+        basename = f"{secrets.token_urlsafe(16)}.{ext}"
+        with open(os.path.join(private_dir, basename), 'wb') as f:
+            f.write(data)
+        return True, basename, None, None
     folder = os.path.join(BASE_DIR, 'static', 'uploads', 'forum')
     os.makedirs(folder, exist_ok=True)
     basename = f"{secrets.token_urlsafe(16)}.{ext}"
@@ -18088,6 +18318,15 @@ def _migrate_mentorship_area_columns():
                   ('paid_amount', 'FLOAT'), ('pay_currency', 'VARCHAR(20)'),
                   ('tx_hash', 'VARCHAR(120)'), ('alerted_at', 'TIMESTAMP')],
         'mentorship_live_state': [('watermark_on', 'BOOLEAN')],
+        # Rieles PayPal/USDT para mentorías (2026-12-08). `is_test` lleva
+        # DEFAULT para que las filas viejas no queden en NULL.
+        'mentorship_order': [('provider_ref', 'VARCHAR(80)'),
+                             ('pay_status', 'VARCHAR(24)'), ('paid_amount', 'FLOAT'),
+                             ('pay_currency', 'VARCHAR(20)'),
+                             ('tx_hash', 'VARCHAR(120)'),
+                             ('alerted_at', 'TIMESTAMP'),
+                             ('is_test', 'BOOLEAN DEFAULT FALSE')],
+        'mentorship_message': [('image_path', 'VARCHAR(200)')],
         # 🔴 El PDF de Synapse. HOY la tabla nace completa (create_all la crea
         # entera la primera vez), así que esto no ejecuta nada — está aquí
         # para el día en que alguien le añada una columna al modelo: sin este

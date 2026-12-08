@@ -43,12 +43,11 @@
       <section class="mco2-order">
         <div class="mco2-row mco2-head">
           <span class="mco2-name" data-i18n="{{ {
-            'library':'p6.aName', 'meet3':'p6.t3', 'meet6':'p6.t6',
-            'meet_single':'p6.t1', 'combo3':'p6.combo3', 'combo6':'p6.combo6'
-          }[sku] }}">{{ spec.label }}</span>
+            'course':'p7.aName', 'one_on_one':'p7.bLabel'
+          }.get(sku, 'p7.aName') }}">{{ spec.label }}</span>
           <span class="mco2-cycle">
-            {% if sku == 'meet_single' %}<span data-i18n="mco2.oneTime">one-time payment</span>
-            {% else %}<span data-i18n="p6.perMonth">/ month</span>{% endif %}
+            {% if spec.kind == 'meetings' %}<span data-i18n="p7.perSession">per 1-hour session</span>
+            {% else %}<span data-i18n="mco2.oneTime">one-time payment</span>{% endif %}
           </span>
         </div>
 
@@ -57,20 +56,15 @@
         <div class="mco2-incl-title" data-i18n="mco2.included">What's included</div>
         <ul class="mco2-incl">
           {% if spec.kind == 'library' %}
-          <li><span class="ic">✓</span><span data-i18n="p6.a1">A complete path, from the ground up to trading a real account.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p6.a2">Real trades on video, with every decision broken down.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p6.a3">Real backtests behind each strategy.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p6.a5">A private Tradeable Academy community.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p6.a7">A direct question box to the mentor, plus comments under every class.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p6.a6">24/7 access at your own pace.</span></li>
-          {% elif spec.kind == 'meetings' %}
-          <li><span class="ic">✓</span><span data-i18n="p6.b1">Private 30-minute online meetings, one on one.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p6.b2">Your charts, your decisions, your blind spots — worked through together.</span></li>
-          {% if spec.meetings > 1 %}<li><span class="ic">✓</span><span data-i18n="p6.b3">Monthly packages: the more meetings, the lower the price of each.</span></li>{% endif %}
+          <li><span class="ic">✓</span><span data-i18n="p7.a1">Recorded classes where we break down how we approach the market: our strategy, our mindset and our risk management.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.a2">Real trades on video, with the reasoning behind each decision — shared as education, never as a signal.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.a3">Lifetime access to the classes, including any new class added to this course later.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.a4">Lifetime access to the private Tradeable community.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.a5">Comments under every class and a question box to the mentors.</span></li>
           {% else %}
-          <li><span class="ic">✓</span><span data-i18n="p6.c1">Everything in the library — 25% off.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p6.c2">Plus your chosen meetings package, at its volume price.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p6.b1">Private 30-minute online meetings, one on one.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.b1">A private one-hour online session with one of the mentors.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.b2">Your charts, your trades and your doubts, reviewed together.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.b4">Lifetime access to the private Tradeable community — even with a single session.</span></li>
           {% endif %}
         </ul>
 
@@ -84,6 +78,17 @@
 
       <form method="post" action="/mentorship/checkout/create" class="mco2-payform">
         <input type="hidden" name="sku" value="{{ sku }}" />
+        {% if rails|length > 1 or rails[0] in ('paypal', 'crypto') %}
+        <!-- Cómo paga: los rieles encendidos hoy (PayPal / USDT). -->
+        <div class="mco2-rails">
+          {% for r in rails %}{% if r != 'manual' %}
+          <label class="mco2-rail">
+            <input type="radio" name="method" value="{{ r }}" {% if loop.first %}checked{% endif %} />
+            <span data-i18n="mco2.rail_{{ r }}">{{ {'paypal': 'PayPal or card', 'crypto': 'USDT (crypto)', 'stripe': 'Card'}[r] }}</span>
+          </label>
+          {% endif %}{% endfor %}
+        </div>
+        {% endif %}
         <!-- Purchase-time T&C acceptance: the checkbox is required client-side
              (native validation) AND enforced server-side in checkout/create. -->
         <label class="mco2-terms">

@@ -47,99 +47,39 @@
         <p class="pl-bio" data-i18n="p6.mentorbio">Around six years in the markets. He cut his teeth in Forex and now trades index futures every session — the S&amp;P 500 and the Nasdaq. What he teaches is exactly what he trades, session after session: his own method, nothing borrowed, nothing recycled.</p>
       </section>
 
-      <!-- Plan cards — same design as the landing Standard/Premium cards -->
-      <div class="plans">
-
-        <!-- Program 01 — the library -->
+      <!-- Plan cards (2026-12-08): la oferta nueva tiene DOS productos.
+           01 = curso grabado, pago único. 02 = mentoría 1/1 de una hora, que se
+           reserva eligiendo un cupo en el calendario de la semana de 1/1. -->
+      <div class="plans plans-2">
         <section class="pcard">
-          <div class="pname" data-i18n="p6.aLabel">Program 01 · Pre-recorded classes &amp; live trading</div>
-          <div class="ptag" data-i18n="p6.aTag">Learn on your own time, at your own pace.</div>
-          <div class="pprice"><span class="pcur">$</span><span class="pamt">350</span><span class="pper" data-i18n="p6.perMonth">/ month</span></div>
+          <div class="pname" data-i18n="p7.aLabel">Program 01 · Recorded course</div>
+          <div class="ptag" data-i18n="p7.aTag">Learn on your own time, at your own pace.</div>
+          <div class="pprice"><span class="pcur">$</span><span class="pamt">100</span><span class="pper" data-i18n="p7.once">one-time payment</span></div>
           <div class="pdivider"></div>
           <ul class="pfeat">
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.a1">A complete path, from the ground up to trading a real account: theory, methodologies and trading psychology, step by step.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.a2">Real trades on video, with every decision broken down: what to look at, why the entry, where it goes wrong and how it’s fixed.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.a3">Real backtests behind each strategy — the work, not just the result.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.a4">Occasional live sessions with the community — with an ON-AIR notice inside your members area the moment the mentor goes live.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.a7">A direct line to the mentor: a question box inside the members area with his written answers, plus comments under every class.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.a5">A private Tradeable Academy community — a trading hub on Discord and inside the site to share ideas, ask questions and grow alongside other traders.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.a6">24/7 access at your own pace, with new content added regularly — yours for as long as you’re a member.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a1">Recorded classes where we break down how we approach the market: our strategy, our mindset and our risk management.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a2">Real trades on video, with the reasoning behind each decision — shared as education, never as a signal.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a3">Lifetime access to the classes, including any new class added to this course later.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a4">Lifetime access to the private Tradeable community.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a5">Comments under every class and a question box to the mentors.</span></li>
           </ul>
-          <button type="button" class="buy selectable" data-sku="library" data-name-key="p6.aName" data-price="$350" data-i18n="mcart.choose">Choose</button>
+          <button type="button" class="buy selectable" data-sku="course" data-name-key="p7.aName" data-price="$100" data-i18n="mcart.choose">Choose</button>
         </section>
-
-        <!-- Program 02 — one-to-one online meetings. One card, one TAB per
-             package: the active tab shows that package's own price block. -->
         <section class="pcard">
-          <div class="pname" data-i18n="p6.bLabel">Program 02 · One-to-one online meetings</div>
-          <div class="ptag" data-i18n="p6.bTag">Your charts, live and one on one.</div>
-          <div class="ptabs" role="tablist">
-            <button type="button" class="ptab on" data-pane="meet_single" role="tab"
-                    data-sku="meet_single" data-name-key="p6.t1" data-price="$100" data-i18n="p6.tab1">1 meeting</button>
-            <button type="button" class="ptab" data-pane="meet3" role="tab"
-                    data-sku="meet3" data-name-key="p6.t3" data-price="$270" data-i18n="p6.tab3">3 meetings</button>
-            <button type="button" class="ptab" data-pane="meet6" role="tab"
-                    data-sku="meet6" data-name-key="p6.t6" data-price="$480" data-i18n="p6.tab6">6 meetings</button>
-          </div>
-          <div class="ppane on" data-pane="meet_single">
-            <div class="pprice"><span class="pcur">$</span><span class="pamt">100</span></div>
-            <div class="pqty" data-i18n="p6.q1">One single meeting — paid once, no subscription.</div>
-          </div>
-          <div class="ppane" data-pane="meet3">
-            <div class="pprice"><span class="pcur">$</span><span class="pamt">270</span><span class="pper" data-i18n="p6.perMonth">/ month</span><s class="ptwas">$300</s></div>
-            <div class="pqty" data-i18n="p6.q3">3 meetings every month — $90 each.</div>
-            <div class="pmeta"><span class="ptsave"><span data-i18n="p6.save">You save</span> $30</span></div>
-          </div>
-          <div class="ppane" data-pane="meet6">
-            <div class="pprice"><span class="pcur">$</span><span class="pamt">480</span><span class="pper" data-i18n="p6.perMonth">/ month</span><s class="ptwas">$600</s></div>
-            <div class="pqty" data-i18n="p6.q6">6 meetings every month — $80 each.</div>
-            <div class="pmeta"><span class="ptsave"><span data-i18n="p6.save">You save</span> $120</span></div>
-          </div>
+          <div class="pname" data-i18n="p7.bLabel">Program 02 · 1-on-1 mentoring</div>
+          <div class="ptag" data-i18n="p7.bTag">One hour, one on one, on your own charts.</div>
+          <div class="pprice"><span class="pcur">$</span><span class="pamt">100</span><span class="pper" data-i18n="p7.perSession">per 1-hour session</span></div>
           <div class="pdivider"></div>
           <ul class="pfeat">
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.b1">Private 30-minute online meetings, one on one</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.b2">Your charts, your decisions, your blind spots — worked through together</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.b3">Monthly packages: the more meetings, the lower the price of each</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.b5">Seats are limited — calendar time is finite</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b1">A private one-hour online session with one of the mentors.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b2">Your charts, your trades and your doubts, reviewed together.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b3">Sessions happen during one specific week each month, with limited slots: you pick the day and time on the calendar.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b4">Lifetime access to the private Tradeable community — even with a single session.</span></li>
           </ul>
-          <button type="button" class="buy selectable" data-sku="meet_single" data-name-key="p6.t1" data-price="$100" data-i18n="mcart.choose">Choose</button>
+          <button type="button" class="buy" disabled data-i18n="p7.soon">Calendar coming soon</button>
         </section>
-
-        <!-- Both — featured -->
-        <section class="pcard featured">
-          <div class="badge-pop" data-i18n="p6.mostPopular">Most popular</div>
-          <div class="pname" data-i18n="p6.cLabel">Both programs</div>
-          <div class="ptag" data-i18n="p6.cTag">Both programs together — the full experience.</div>
-          <p class="pnote pnote-top" data-i18n="p6.comboNote">The classes program at 25% off, plus the meetings package you choose.</p>
-          <div class="ptabs" role="tablist">
-            <button type="button" class="ptab on" data-pane="combo3" role="tab"
-                    data-sku="combo3" data-name-key="p6.combo3" data-price="$533" data-i18n="p6.tabc3">Classes + 3</button>
-            <button type="button" class="ptab" data-pane="combo6" role="tab"
-                    data-sku="combo6" data-name-key="p6.combo6" data-price="$743" data-i18n="p6.tabc6">Classes + 6</button>
-          </div>
-          <div class="ppane on" data-pane="combo3">
-            <div class="pprice"><span class="pcur">$</span><span class="pamt">533</span><span class="pper" data-i18n="p6.perMonth">/ month</span><s class="ptwas">$650</s></div>
-            <div class="pqty" data-i18n="p6.qc3">All the classes + 3 meetings every month.</div>
-            <div class="pmeta"><span class="ptsave"><span data-i18n="p6.save">You save</span> $117</span></div>
-          </div>
-          <div class="ppane" data-pane="combo6">
-            <div class="pprice"><span class="pcur">$</span><span class="pamt">743</span><span class="pper" data-i18n="p6.perMonth">/ month</span><s class="ptwas">$950</s></div>
-            <div class="pqty" data-i18n="p6.qc6">All the classes + 6 meetings every month.</div>
-            <div class="pmeta"><span class="ptsave"><span data-i18n="p6.save">You save</span> $207</span></div>
-          </div>
-          <div class="pdivider"></div>
-          <ul class="pfeat">
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.c1">Everything in the classes program — 25% off</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.c2">Plus your chosen meetings package, at its volume price</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p6.c3">Choose 3 or 6 meetings a month</span></li>
-          </ul>
-          <button type="button" class="buy selectable" data-sku="combo3" data-name-key="p6.combo3" data-price="$533" data-i18n="mcart.choose">Choose</button>
-        </section>
-
       </div>
-
-      <p class="reassure" data-i18n="p6.reassure">Applications come first. If your application was approved, this is where your seat gets reserved.</p>
-
+      <p class="reassure" data-i18n="p7.reassure">Educational content based on our own experience. We do not give financial advice, signals or recommendations, and we do not promise results.</p>
       <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div>
     </div>
   </main>

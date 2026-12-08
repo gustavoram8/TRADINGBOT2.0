@@ -102,6 +102,14 @@
     .ma-rx span{font-size:11px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;padding:1px 7px;cursor:pointer}
     .ma-rx span.mine{border-color:var(--gold)}
     .ma-send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+    .ma-lock{max-width:520px;margin:40px auto;text-align:center;padding:26px;border:1px solid var(--line);border-radius:14px}
+    .ma-lock-t{font-weight:700;font-size:17px;margin-bottom:8px}
+    .ma-lock p{opacity:.8;margin:0 0 16px}
+    .ma-imgbtn{cursor:pointer;display:inline-flex;align-items:center}
+    .ma-img-tag{display:none;padding:6px 12px;font-size:12px;opacity:.85}
+    .ma-img-tag.on{display:block}
+    .ma-img-tag.err{color:#e5484d}
+    .ma-msg .bub img{display:block;max-width:100%;max-height:340px;border-radius:8px;margin-top:6px;cursor:zoom-in}
     .ma-reply-tag{display:none;padding:6px 14px;font-size:11.5px;color:var(--gold-bright);border-top:1px solid var(--line)}
     .ma-reply-tag.on{display:block}
     /* questions */
@@ -280,8 +288,10 @@
           <div class="ma-pin" id="ma-pin"></div>
           <div class="ma-msgs" id="ma-msgs"><div class="ma-empty" data-i18n="ma.pickChannel">Pick a channel to start chatting.</div></div>
           <div class="ma-reply-tag" id="ma-reply-tag"></div>
+          <div class="ma-img-tag" id="ma-img-tag"></div>
           <div class="ma-send">
             <span class="ma-emo" id="ma-emo-host"><button type="button" class="ma-emobtn" id="ma-emo-btn">😊</button></span>
+            <label class="ma-emobtn ma-imgbtn" id="ma-img-btn" title="📷"><input type="file" id="ma-img-in" accept="image/png,image/jpeg,image/webp" hidden />📷</label>
             <input class="ma-input" id="ma-msg-in" maxlength="2000" data-i18n-ph="ma.msgPh" placeholder="Write a message…" disabled />
             <button class="ma-btn" id="ma-msg-send" disabled data-i18n="ma.send">Send</button>
           </div>
@@ -713,6 +723,16 @@
       J('/api/ment/summary').then(function(d){
         if(d.error) return;
         state.folders=d.folders||[];
+        // Miembro solo de COMUNIDAD (compró una 1/1): las clases van con candado
+        // y una puerta al curso; la comunidad queda abierta.
+        if(d.course_access===false){
+          var lock='<div class="ma-lock"><div class="ma-lock-t">🔒 '+T('ma.lockT','The recorded course is a separate purchase')+'</div>'
+            +'<p>'+T('ma.lockB','Your 1-on-1 gives you lifetime access to the private community. The recorded classes come with the course.')+'</p>'
+            +'<a class="ma-btn" href="/mentorship/checkout?sku=course">'+T('ma.lockCta','Get the course')+'</a></div>';
+          ['v-home','v-classes'].forEach(function(id){ var v=el(id); if(v) v.innerHTML=lock; });
+          var q=document.querySelector('.ma-tab[data-v=questions]'); if(q) q.style.display='none';
+          return;
+        }
         var lv=el('ma-live');
         if(d.live && d.live.is_live){ lv.classList.add('on');
           el('ma-live-title').textContent=d.live.title||'';
@@ -946,7 +966,8 @@
       return '<div class="'+cls+'" data-mid="'+m.id+'">'
         +'<div class="who"><b>'+esc(m.author)+(m.is_mentor?' · MENTOR':'')+'</b>'+(m.pinned?' 📌':'')+'</div>'
         +(m.reply_to?'<div class="rep">↩ '+esc(m.reply_to.author)+': '+esc(m.reply_to.body)+'</div>':'')
-        +'<div class="bub">'+esc(m.body)+'</div>'
+        +'<div class="bub">'+esc(m.body)
+        +(m.image?'<a href="'+m.image+'" target="_blank" rel="noopener"><img src="'+m.image+'" alt="" loading="lazy"/></a>':'')+'</div>'
         +(rx?'<div class="ma-rx">'+rx+'</div>':'<div class="ma-rx"></div>')
         +'<div class="acts">'
         +'<button data-act="reply">↩</button>'
@@ -976,11 +997,34 @@
     }
     el('ma-msg-send').addEventListener('click',sendMsg);
     el('ma-msg-in').addEventListener('keydown',function(e){ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();} });
+    function imgTag(txt,err){
+      var g=el('ma-img-tag'); g.textContent=txt||''; g.classList.toggle('on',!!txt); g.classList.toggle('err',!!err);
+    }
+    el('ma-img-in').addEventListener('change',function(){
+      var f=this.files[0];
+      if(!f){ imgTag(''); return; }
+      if(f.size>8*1024*1024){ this.value=''; imgTag(T('ma.imgBig','Image too large (max 8 MB).'),true); return; }
+      imgTag('📷 '+f.name);
+    });
     function sendMsg(){
-      var t=el('ma-msg-in').value.trim(); if(!t||!state.channel) return;
-      P('/api/ment/channel/'+state.channel+'/message',{body:t,reply_to:state.replyTo}).then(function(d){
-        if(d.ok){ el('ma-msg-in').value=''; state.replyTo=null; el('ma-reply-tag').classList.remove('on'); fetchMsgs(false); }
-      });
+      var t=el('ma-msg-in').value.trim(); var f=el('ma-img-in').files[0];
+      if((!t&&!f)||!state.channel) return;
+      var done=function(d){
+        if(d.ok){ el('ma-msg-in').value=''; el('ma-img-in').value=''; imgTag('');
+          state.replyTo=null; el('ma-reply-tag').classList.remove('on'); fetchMsgs(false); }
+        else if(d.error==='image_blocked'){
+          imgTag(d.reason==='not_chart'?T('ma.imgNotChart','Only trading-related images (charts, setups) can be shared here.')
+                :d.reason==='format'?T('ma.imgFormat','Use a PNG, JPG or WEBP image.')
+                :T('ma.imgBlocked','This image can\u2019t be shared here.'),true);
+        }
+      };
+      if(!f){ P('/api/ment/channel/'+state.channel+'/message',{body:t,reply_to:state.replyTo}).then(done); return; }
+      var fd=new FormData(); fd.append('body',t); fd.append('image',f);
+      if(state.replyTo) fd.append('reply_to',state.replyTo);
+      imgTag('⏳ '+T('ma.imgUp','Uploading…'));
+      fetch('/api/ment/channel/'+state.channel+'/message',{method:'POST',body:fd})
+        .then(function(r){return r.json();}).then(done)
+        .catch(function(){ imgTag(T('ma.imgBlocked','This image can\u2019t be shared here.'),true); });
     }
     el('ma-msgs').addEventListener('click',function(e){
       var b=e.target.closest('button[data-act]'); var node=e.target.closest('.ma-msg');
