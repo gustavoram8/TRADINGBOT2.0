@@ -262,6 +262,15 @@ INDICATORS_ENABLED = os.environ.get("INDICATORS_ENABLED", "0") in ("1", "true", 
 # the public while we build it: the funnel routes 404 for everyone EXCEPT admins
 # (so we can preview by URL). Flip to True / set MENTORSHIP_ENABLED=1 to open it.
 MENTORSHIP_ENABLED = os.environ.get("MENTORSHIP_ENABLED", "0") in ("1", "true", "True")
+# 🚧 (2026-12-11, pedido del dueño) Dos interruptores, no uno:
+#    · MENTORSHIP_ENABLED     → las mentorías SE VEN en el sitio (cinta, páginas).
+#    · MENTORSHIP_SALES_OPEN  → además se pueden COMPRAR / reservar / enviar la
+#      solicitud. Apagado (por defecto), el público ve todo "en construcción":
+#      los botones de pagar y elegir quedan con candado, y el servidor rechaza
+#      cualquier compra aunque se llame a la URL a mano. El admin no tiene
+#      candado, para poder revisarlo todo. Los términos de la Secc. 20 siguen
+#      ocultos hasta abrir ventas: describen la oferta vieja y se reescriben antes.
+MENTORSHIP_SALES_OPEN = os.environ.get("MENTORSHIP_SALES_OPEN", "0") in ("1", "true", "True")
 
 # Bump this date every time the Terms & Conditions are materially updated.
 # It is stored on each user record at the moment of acceptance so there is
@@ -818,6 +827,8 @@ def inject_feature_flags():
         'scout_enabled': SCOUT_ENABLED,
         'indicators_enabled': INDICATORS_ENABLED,
         'mentorship_enabled': MENTORSHIP_ENABLED,
+        'mentorship_sales_open': MENTORSHIP_SALES_OPEN,
+        'ment_locked': _ment_locked(),
         'preflight_enabled': PREFLIGHT_ENABLED,
         'annual_plans_enabled': ANNUAL_PLANS_ENABLED,
         # La red en la que hay que enviar, para las pantallas de pago.
@@ -4416,6 +4427,17 @@ def store_indicators():
     return render_template('store_indicators.html')
 
 
+def _ment_locked():
+    """¿Esta visita ve las mentorías "en construcción" (sin poder comprar)?"""
+    if MENTORSHIP_SALES_OPEN:
+        return False
+    try:
+        return not (current_user.is_authenticated
+                    and getattr(current_user, 'is_admin', False))
+    except Exception:
+        return True
+
+
 def _mentorship_gate():
     """The mentorship funnel is hidden while under construction: 404 for everyone
     except admins (who can preview by URL). Once MENTORSHIP_ENABLED is on it's
@@ -5353,6 +5375,8 @@ def mentorship_checkout_review():
     the chosen program, what's included, and the total. Price and label come
     from MENTORSHIP_SKUS server-side; the sku only selects which one."""
     _mentorship_gate()
+    if _ment_locked():
+        return redirect(url_for('improve_plans'))
     sku = (request.args.get('sku') or '').strip()
     spec = MENTORSHIP_SKUS.get(sku)
     if not _ment_sku_buyable(spec):
@@ -5388,6 +5412,8 @@ def mentorship_checkout_create():
     with Stripe off (or price 0) it falls through to a manual/pending page.
     This flow NEVER touches `user.plan`."""
     _mentorship_gate()
+    if _ment_locked():
+        return redirect(url_for('improve_plans'))
     sku = (request.form.get('sku') or '').strip()
     spec = MENTORSHIP_SKUS.get(sku)
     if not _ment_sku_buyable(spec):
@@ -5624,6 +5650,8 @@ def _apply_throttle_retry_after(email, ip):
 @app.route('/api/improve/apply', methods=['POST'])
 def improve_apply_submit():
     _mentorship_gate()
+    if _ment_locked():
+        return jsonify({'ok': False, 'error': 'soon'}), 403
     data = request.get_json(silent=True) or {}
 
     def _s(key, maxlen):

@@ -129,7 +129,7 @@
       <li><a href="#s17" data-i18n="terms.toc17">General Provisions</a></li>
       <li><a href="#s18" data-i18n="terms.toc18">Contact</a></li>
       <li><a href="#s19" data-i18n="terms.toc19">Giveaways &amp; Prize Draws</a></li>
-      {% if mentorship_enabled %}<li><a href="#s20" data-i18n="terms.toc20">Mentorship Program — Additional Terms</a></li>{% endif %}
+      {% if mentorship_sales_open %}<li><a href="#s20" data-i18n="terms.toc20">Mentorship Program — Additional Terms</a></li>{% endif %}
     </ol>
   </div>
 
@@ -662,7 +662,7 @@
       bank or payment provider.
     </p>
   </div>
-  {% if mentorship_enabled %}
+  {% if mentorship_sales_open %}
   <!-- Shelved with the mentorship programme. Lives OUTSIDE the translated b7
        body on purpose: the ES/FR/PT strings replace that body wholesale, so a
        clause gated only in the English HTML would leak back in other
@@ -1224,7 +1224,7 @@
     </div>
   </div>
 
-  {% if mentorship_enabled %}
+  {% if mentorship_sales_open %}
   <!-- SECTION 20 — shelved with the programme; the wording is preserved intact so
        flipping MENTORSHIP_ENABLED back on restores it word for word. -->
   <div class="section" id="s20">

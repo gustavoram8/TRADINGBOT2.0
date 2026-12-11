@@ -30,6 +30,7 @@
   </header>
 
   <main class="stage">
+    {% include "_ment_construccion.html" %}
     <div class="chapter" id="apply-chapter">
       <div class="eyebrow"><span class="num">04</span><span data-i18n="p5.eyebrow">How it works</span></div>
 
@@ -226,7 +227,7 @@
 
         <div class="af-error" id="af-error" hidden data-i18n="p5.error">Please complete every field and accept the acknowledgement.</div>
 
-        <button class="cta af-submit" type="submit">
+        <button class="cta af-submit{% if ment_locked %} mlocked{% endif %}" type="submit"{% if ment_locked %} disabled{% endif %}>
           <span data-i18n="p5.cta">Submit application</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>

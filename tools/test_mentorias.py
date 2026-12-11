@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
 os.environ['DATABASE_URL'] = 'sqlite:///' + os.path.join(tempfile.mkdtemp(), 'm.db')
 os.environ.update(PAYPAL_CLIENT_ID='x', PAYPAL_SECRET='y', PAYPAL_ENV='live',
                   PAYPAL_WEBHOOK_ID='wh-test', MENTORSHIP_ENABLED='1',
+                  MENTORSHIP_SALES_OPEN='1',
                   CRYPTO_API_KEY='k', CRYPTO_IPN_SECRET='s3cr3t')
 import app as A  # noqa: E402
 from flask import g  # noqa: E402
@@ -308,6 +309,40 @@ check('un formato raro se rechaza', r.status_code == 422
       and r.get_json().get('reason') == 'format')
 r = c.post('/api/ment/channel/%d/message' % CANAL, json={'body': 'solo texto'})
 check('el texto solo sigue funcionando (JSON)', r.status_code == 200)
+
+# ── 9 · en construcción: se ve todo, no se compra nada ────────────────────
+print('── 9 · ventas cerradas (en construcción)')
+A.MENTORSHIP_SALES_OPEN = False
+z = cliente('curioso')
+r = z.get('/improve/plans')
+h = r.get_data(as_text=True)
+check('el público VE los precios', r.status_code == 200)
+check('con el aviso de "en construcción"', 'mlock.title' in h)
+check('y el botón del curso con candado', 'mlock.btn' in h and 'data-sku="course"' not in h)
+r = z.get('/mentorship/checkout?sku=course')
+check('🔴 el carrito escrito a mano devuelve a precios',
+      r.status_code == 302 and '/improve/plans' in r.headers['Location'])
+with A.app.app_context():
+    antes = A.MentorshipOrder.query.count()
+r = z.post('/mentorship/checkout/create',
+           data={'sku': 'course', 'method': 'paypal', 'terms_ok': '1'})
+with A.app.app_context():
+    despues = A.MentorshipOrder.query.count()
+check('🔴 y crear el pago a mano NO crea pedido ni va a PayPal',
+      r.status_code == 302 and 'paypal' not in r.headers['Location'] and antes == despues)
+r = z.post('/api/improve/apply', json={'name': 'x'})
+check('🔴 la solicitud de 1/1 se rechaza (403 soon)',
+      r.status_code == 403 and r.get_json().get('error') == 'soon')
+check('los términos de mentoría (Secc. 20, oferta vieja) siguen ocultos',
+      'terms.t20' not in z.get('/terms').get_data(as_text=True))
+jefa = cliente('jefa')
+h = jefa.get('/improve/plans').get_data(as_text=True)
+check('el ADMIN ve el botón real y la nota de vista admin',
+      'data-sku="course"' in h and 'mlock.admin' in h and 'mlock.title' not in h)
+check('y puede abrir el carrito', jefa.get('/mentorship/checkout?sku=course').status_code == 200)
+A.MENTORSHIP_SALES_OPEN = True
+check('con ventas abiertas, la Secc. 20 vuelve a los términos',
+      'terms.t20' in z.get('/terms').get_data(as_text=True))
 
 print('\n%d/%d' % (PASS, PASS + FAIL))
 sys.exit(1 if FAIL else 0)

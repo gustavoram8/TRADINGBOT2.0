@@ -452,3 +452,11 @@ h2.ch-title{
   border-radius:12px;cursor:pointer;font-size:14px;transition:border-color .15s}
 .mco2-rail:has(input:checked){border-color:rgba(224,168,61,.75);background:rgba(224,168,61,.08)}
 .mco2-rail input{accent-color:#e0a83d;margin:0}
+
+/* 🚧 Mentorías en construcción */
+.mlock{display:flex;gap:12px;align-items:flex-start;max-width:700px;margin:0 auto 22px;padding:14px 18px;
+  border:1px solid rgba(224,168,61,.55);border-radius:14px;background:rgba(224,168,61,.08);text-align:left;font-size:14px;line-height:1.5}
+.mlock b{display:block;margin-bottom:2px}
+.mlock-ic{font-size:20px;line-height:1.2}
+.mlock-admin{font-size:12px;opacity:.75;justify-content:center;border-style:dashed;padding:8px 14px}
+.buy.mlocked,.af-submit.mlocked{opacity:.55;cursor:not-allowed}

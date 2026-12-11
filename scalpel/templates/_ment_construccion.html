@@ -1,0 +1,13 @@
+{# 🚧 Mentorías en construcción (MENTORSHIP_SALES_OPEN apagado). El público ve
+   el aviso; el admin ve una nota pequeña de que las ventas están cerradas. #}
+{% if not mentorship_sales_open %}
+  {% if ment_locked %}
+  <div class="mlock">
+    <span class="mlock-ic">🚧</span>
+    <div><b data-i18n="mlock.title">Mentorship — under construction</b>
+    <span data-i18n="mlock.body">We are finishing the details. Enrolment and booking will open very soon; in the meantime you can explore the program.</span></div>
+  </div>
+  {% else %}
+  <div class="mlock mlock-admin"><span data-i18n="mlock.admin">Admin view · sales are closed to the public: visitors see this section as “under construction”.</span></div>
+  {% endif %}
+{% endif %}
