@@ -7642,6 +7642,18 @@ def _safe_next(raw=None):
            (request.args.get('next') or request.form.get('next') or '')).strip()
     if not raw.startswith('/') or raw.startswith('//') or '\\' in raw:
         return ''
+    # Solo páginas que se pueden ABRIR (GET). Si la sesión caduca justo al
+    # pulsar un botón de un formulario (p. ej. cambiar un plan en /admin), el
+    # login recibe next=/admin/set-plan, que solo acepta POST: tras entrar, el
+    # navegador acababa en "Method Not Allowed" (le pasó al dueño el 13-dic).
+    from werkzeug.exceptions import MethodNotAllowed, NotFound
+    try:
+        ruta = urllib.parse.urlsplit(raw).path or '/'
+        app.url_map.bind('localhost').match(ruta, method='GET')
+    except (MethodNotAllowed, NotFound):
+        return ''
+    except Exception:            # p. ej. RequestRedirect (/x → /x/): es válida
+        pass
     return raw[:300]
 
 
