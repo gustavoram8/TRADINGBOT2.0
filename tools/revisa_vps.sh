@@ -50,11 +50,11 @@ echo "-- grupo sudo:"; getent group sudo
 echo "-- /etc/passwd modificado: $(date -r /etc/passwd '+%Y-%m-%d %H:%M')"
 
 sec "7. TAREAS PROGRAMADAS"
-echo "-- crontab de root:"; crontab -l 2>/dev/null | grep -v "^#" | grep -v "^$" | cut -c1-160
+echo "-- crontab de root:"; crontab -l 2>/dev/null | grep -v "^#" | grep -v "^$" | sed -E "s/([A-Za-z_]+)=(\"[^\"]*\"|[^ ]+)/\1=(oculto)/g" | cut -c1-160
 for u in $(awk -F: '$7!~/(nologin|false|sync)$/{print $1}' /etc/passwd); do
   [ "$u" = root ] && continue
   c=$(crontab -l -u "$u" 2>/dev/null | grep -v "^#" | grep -v "^$")
-  [ -n "$c" ] && echo "-- crontab de $u:" && echo "$c" | cut -c1-160
+  [ -n "$c" ] && echo "-- crontab de $u:" && echo "$c" | sed -E "s/([A-Za-z_]+)=(\"[^\"]*\"|[^ ]+)/\1=(oculto)/g" | cut -c1-160
 done
 echo "-- /etc/cron.d:"; ls -la --time-style='+%Y-%m-%d' /etc/cron.d 2>/dev/null | tail -n +4
 
