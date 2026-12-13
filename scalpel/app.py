@@ -13453,7 +13453,11 @@ def _assistant_prompt(movil=False):
         precio_pdf=SYNAPSE_PDF_PRICE,
         anuales_on=ANNUAL_PLANS_ENABLED,
         mentoria_on=MENTORSHIP_ENABLED,
-        movil=movil)
+        movil=movil,
+        mentoria_ventas=MENTORSHIP_SALES_OPEN,
+        precio_curso=MENTORSHIP_SKUS['course']['price'],
+        precio_1a1=MENTORSHIP_SKUS['one_on_one']['price'],
+        oferta_pct=LAUNCH_DISCOUNT_PCT)
 
 
 def _assistant_usadas(user_id, horas):

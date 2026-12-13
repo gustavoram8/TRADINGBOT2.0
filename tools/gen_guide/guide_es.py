@@ -179,9 +179,10 @@ ES = {
    'no tienes que llevar tú la cuenta.',
   ],
   'tip': ('Entra en <b>Products → Planes</b> desde la barra lateral para '
-          'compararlos o cambiar de plan. Un plan de pago se paga período a '
-          'período y nunca se renueva solo: no se te cobra nada si tú no decides '
-          'volver a pagar.'),
+          'compararlos o cambiar de plan. Un plan mensual pagado con PayPal se '
+          'renueva solo cada mes hasta que te des de baja en Ajustes; al darte de '
+          'baja conservas el acceso hasta la fecha ya pagada. Los planes pagados '
+          'con USDT no se renuevan.'),
  },
  'account': {
   'd': ('Tu perfil, tu plan, tu rango y cómo se ve y te habla la plataforma. Todo '

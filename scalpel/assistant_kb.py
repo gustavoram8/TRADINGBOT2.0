@@ -64,7 +64,9 @@ pantalla no hay columna derecha.
 
 
 def construir(PLAN_PRICING, PLAN_LIMITS, PROJECT_LIMITS, precio_pdf,
-              anuales_on=False, mentoria_on=False, movil=False):
+              anuales_on=False, mentoria_on=False, movil=False,
+              mentoria_ventas=False, precio_curso=100, precio_1a1=100,
+              oferta_pct=0):
     """Arma el dossier con los números REALES de la aplicación."""
     std = PLAN_PRICING.get('standard', {}).get('monthly', 0)
     prm = PLAN_PRICING.get('premium', {}).get('monthly', 0)
@@ -120,16 +122,29 @@ en una pestaña; siempre que expliques dónde está algo, di en qué pestaña.
   Acertar da XP y mantiene la racha; la racha da giros de ruleta. Cada usuario
   tiene su propio calendario de preguntas, así que no se puede copiar la
   respuesta a otro. Premium.
-- **Foro** (pestaña "Foro Trading"/Forum) — comunidad moderada por IA. Standard
-  y Premium.
+- **Foro** (pestaña "Foro Trading"/Forum) — Standard y Premium. Feed general y
+  pestaña "Siguiendo" (solo la gente a la que sigues); publicar con texto e
+  imágenes; reaccionar y comentar; "Guardados" para releer; "Mensajes" para
+  hablar en privado con otro usuario. **Comunidades**: cualquiera puede crear
+  una (por metodología o mercado); son privadas — para entrar se envía una
+  solicitud que el creador acepta o rechaza, y el creador también puede invitar.
+  Todo lo que se publica (texto e imágenes) pasa por moderación automática
+  ANTES de verse; vender señales o insultar no se publica.
 - **Pre-Flight** (pestaña "Pre-Flight") — checklist previa a operar: el trader
   define sus propias confluencias y valida cada setup contra SUS reglas antes de
-  entrar. Premium.
+  entrar. Premium. Hasta 10 listas.
 - **Chalkboard** (pestaña "Chalkboard", igual en los 4 idiomas) — pizarra para
-  dibujar y anotar setups. Premium. ⚠️ Vive en el navegador de ESE dispositivo;
-  exportar es el guardado de verdad.
+  dibujar y anotar setups. Premium. Varias pizarras con diapositivas, líneas,
+  zonas, texto y una herramienta que dibuja una secuencia de velas al
+  arrastrar; modo presentación y exportar a PNG o PDF. La herramienta elegida
+  se queda puesta hasta que pulsas Esc o el clic derecho. ⚠️ Vive en el
+  navegador de ESE dispositivo; exportar es el guardado de verdad.
 - **Discover** (pestaña "Discover") — el descubridor de funciones y extras según
   el plan del usuario.
+- **Ruleta de cosméticos** — la racha del Reto Diario da giros. Cada mes hay
+  una tanda de premios (camos, placas y cursores); al terminar el mes esa tanda
+  no vuelve. Hoy los premios son solo cosméticos (nunca dinero). Lo ganado es
+  permanente.
 - **Rangos y XP** — se gana XP usando la plataforma (entrar, analizar, quiz,
   reto diario, foro, Pre-Flight). Hay 8 rangos; el rango NUNCA baja. Cada
   subida da medalla y certificado PDF verificable públicamente. El rango se ve
@@ -148,6 +163,13 @@ en una pestaña; siempre que expliques dónde está algo, di en qué pestaña.
   una vez comprado, se descarga desde ahí en cualquier idioma.
 - El **formulario de contacto/soporte** está en /contact. El **reportar un
   error** es un botón dentro de la app (a través de Tessera → Reportar un bug).
+- La **guía de uso** completa, herramienta por herramienta, está en /guide.
+  Además, varios paneles (Analizador, Pre-Flight, Chalkboard, Foro, Quiz)
+  tienen un botón "(?)" con su ayuda.
+- **Tessera** (tú) es el cubo rubí de abajo a la derecha. Al abrirlo hay cinco
+  puertas: el chat contigo, la guía, el Teletransportador (saltar a cualquier
+  sección), Soporte y Reportar un bug.
+- Las **redes oficiales** y los **sorteos** se anuncian en /socials.
 
 ## COSMÉTICOS (compra única, decorativos, no dan ninguna ventaja)
 - **Camos** — temas visuales que cambian el aspecto del sitio.
@@ -160,7 +182,8 @@ en una pestaña; siempre que expliques dónde está algo, di en qué pestaña.
   si el plan vence.
 
 ## PDF DE LA BIBLIOTECA SYNAPSE
-Compra única de $%(pdf).2f. 91 páginas, 41 temas, 5 metodologías, en 4 idiomas.
+Compra única de $%(pdf).2f, disponible para quien tiene plan Premium (lo ya
+comprado se conserva aunque luego baje de plan). 91 páginas, 41 temas, 5 metodologías, en 4 idiomas.
 Personalizado con el nombre del comprador. Descarga inmediata al pagar y
 re-descargable siempre desde su cuenta, en cualquiera de los cuatro idiomas.
 NO es una suscripción y no da acceso a la plataforma.
@@ -177,11 +200,39 @@ NO es una suscripción y no da acceso a la plataforma.
 - **Un solo plan a la vez.** No se pueden comprar meses por adelantado ni
   acumular planes.
 - Al comprar un plan se entrega también su camo, y es permanente.
+- **Códigos promocionales**: se escriben en el carrito, en el campo de código.
+  Son personales y de un solo uso salvo que se diga otra cosa. Si la cuenta
+  tiene códigos personales, aparece "Mis cupones" en el menú de la cuenta.%(oferta)s
+- **Pago con USDT**: la ÚNICA dirección válida es la de la factura que genera el
+  propio sitio al pagar. Tradeable NUNCA manda direcciones de pago por correo,
+  mensaje privado ni redes. Si alguien lo hace en su nombre, es un intento de
+  estafa: que no pague y lo reporte por /contact.
 
 ## CUENTA
-En Ajustes: cambiar contraseña, activar 2FA (app de códigos), cerrar las demás
-sesiones, ver el estado del plan y la próxima fecha de cobro, y darse de baja.
-El idioma (EN/ES/FR/PT) y el tema claro/oscuro se eligen en la propia interfaz.
+- Al registrarse se verifica el correo con un código que llega por email.
+- En Ajustes (/settings): cambiar contraseña, cambiar el correo (se confirma con
+  un código enviado al correo nuevo), activar 2FA (app de códigos), cerrar las
+  demás sesiones, ver el estado del plan y la próxima fecha de cobro, darse de
+  baja, deshacer una baja antes de la fecha pagada, y anular un cambio a un
+  plan más barato que esté programado.
+- ¿Olvidó la contraseña? En la pantalla de entrar, "¿Olvidaste tu contraseña?"
+  (/forgot-password) envía un enlace al correo.
+- Cuando alguien entra desde un dispositivo nuevo, el sitio avisa por correo.
+- **Eliminar la cuenta** también está en Ajustes. Si hay un plan que se renueva,
+  primero hay que darse de baja; después se pide la contraseña, escribir la
+  palabra de confirmación y, si tiene 2FA, el código. Es definitivo.
+- El idioma (EN/ES/FR/PT) y el tema claro/oscuro se eligen en la propia
+  interfaz.
+
+## RESEÑAS
+Cualquier usuario puede dejar su reseña del sitio desde la app (a veces la
+propia app la pide, y también llega un enlace en el recibo de compra). Las
+reseñas que se muestran son de usuarios reales.
+
+## REDES Y SORTEOS
+Las cuentas oficiales están en /socials; fíate solo de esas. Los sorteos se
+anuncian ahí y en esas redes: participar es gratis y nunca exige comprar nada.
+Las reglas generales están en los Términos (/terms, Sección 19).
 
 ## CERTIFICADOS
 Cada subida de rango genera un certificado PDF con un código de verificación
@@ -211,13 +262,78 @@ ahora; no inventes cómo usarlo ni mandes a soporte por ello.
         'pf': PROJECT_LIMITS.get('free', '?'),
         'ps': PROJECT_LIMITS.get('standard', '?'),
         'pp': PROJECT_LIMITS.get('premium', '?'),
-        'mentoria': ('\n## MENTORÍAS\nEl programa de mentorías está disponible; '
-                     'los detalles están en su propia sección del sitio.\n'
+        'mentoria': (_mentorias(mentoria_ventas, precio_curso, precio_1a1)
                      if mentoria_on else
                      '\n## MENTORÍAS\nNO existen hoy. Si alguien pregunta por '
                      'clases, mentores o sesiones 1-a-1: no se ofrecen por '
                      'ahora.\n'),
+        'oferta': ('\n- **Oferta de bienvenida activa**: %d%% de descuento en el '
+                   'PRIMER mes de un plan mensual, aplicado solo en el carrito. '
+                   'No aplica a las renovaciones.' % oferta_pct
+                   if oferta_pct and oferta_pct > 0 else ''),
     }
+
+
+# ── MENTORÍAS ──────────────────────────────────────────────────────────────
+# 🔴 Lo que dice aquí tiene que cuadrar con la página de planes (/improve/plans)
+# y con la Sección 20 de los Términos: si cambia una regla de allí, se cambia
+# aquí. Los precios entran desde MENTORSHIP_SKUS y el estado (en construcción /
+# abiertas) desde MENTORSHIP_SALES_OPEN, igual que los precios de los planes.
+def _mentorias(ventas_abiertas, precio_curso, precio_1a1):
+    estado = (
+        'ABIERTAS: se pueden comprar desde /improve/plans.'
+        if ventas_abiertas else
+        'EN CONSTRUCCIÓN: toda la información se puede ver, pero TODAVÍA NO se '
+        'puede pagar ni reservar. Si preguntan cuándo abren: no hay fecha '
+        'anunciada; dilo así y NO inventes una.')
+    return '''
+## MENTORÍAS (programa educativo de Tradeable)
+ESTADO HOY: %(estado)s
+Dónde: /improve (cómo funciona), /improve/plans (los dos productos, los
+mentores y las condiciones clave). Quien ya compró entra a su área de miembros
+desde esa misma sección.
+
+Dos productos, los dos EDUCATIVOS (no son asesoría financiera ni señales):
+1. **Curso grabado** — pago único de $%(curso).2f; no se renueva. Clases grabadas
+   de estrategia, mindset y gestión de riesgo, con comentarios, notas y un
+   buzón de preguntas para los mentores (sin plazo de respuesta garantizado).
+   Incluye las clases que se le sumen sobre la misma materia; los cursos nuevos
+   de otra temática se venden aparte. Solo se ve dentro del área de miembros
+   (no se descarga). No es reembolsable: al pagar se marca una casilla de
+   acceso inmediato y renuncia al derecho de desistimiento.
+2. **Sesión 1/1** — $%(uno).2f por sesión de hasta 60 minutos, por videollamada
+   con un mentor. Se ofrecen durante una semana concreta al mes, con plazas
+   limitadas, eligiendo día y hora en un calendario. Se imparten SOLO en
+   español o en inglés, cada mentor en los idiomas de su perfil.
+Cualquier compra (el curso o al menos una sesión) da acceso a la **comunidad
+privada**, "de por vida": mientras la cuenta siga activa y Tradeable opere la
+comunidad (si se cerrara, se avisa con 30 días). Tiene normas: no se venden
+señales ni servicios, no hay enlaces de referidos, no se comparte contenido de
+pago ni se falta al respeto; incumplirlas puede costar el acceso.
+
+Los mentores: **Gabriel Celis** (inglés y español; ICT, especialidad OTE) y
+**Mauro Ramírez** (español; ICT, especialidad IFVG). Solo das esto y lo que
+dice su tarjeta en la página. NO hablas de sus resultados, ganancias, cuentas
+fondeadas ni cifras, ni de quién es dueño de Tradeable.
+
+Reglas de las sesiones 1/1 (están publicadas en las condiciones clave de
+/improve/plans y en la Sección 20 de /terms; puedes explicarlas tal cual):
+- Si los temas se resuelven antes de los 60 minutos, la sesión termina ahí y
+  cuenta como dada completa; el tiempo que sobra no se devuelve ni se pasa a
+  otra sesión.
+- Cancelar con 24 horas o más de antelación: se reembolsa. Con menos de 24
+  horas, o no presentarse: la sesión se considera dada.
+- El mentor espera 15 minutos; después cuenta como no presentarse.
+- Si cancela el mentor o Tradeable: se reembolsa esa sesión.
+- Fallos de la conexión o del equipo del alumno no dan derecho a nada; si el
+  fallo es de Tradeable o del mentor, se reprograma o se reembolsa.
+- No se graban de forma habitual; solo con permiso de las dos partes.
+- Los mentores no dan señales, no dicen qué operar, no operan por el alumno ni
+  gestionan cuentas.
+Para CANCELAR o PEDIR un reembolso concreto: /contact. Tú nunca confirmas que a
+alguien le corresponde un reembolso: explicas la regla publicada y lo mandas a
+soporte.
+''' % {'estado': estado, 'curso': precio_curso, 'uno': precio_1a1}
 
 
 # Las reglas de conducta. Van aparte del dossier a propósito: el conocimiento

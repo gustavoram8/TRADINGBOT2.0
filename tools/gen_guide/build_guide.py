@@ -61,7 +61,13 @@ for sec in SECS:
     lis = '\n'.join('      <li data-i18n-html="guide.%s.s%d">%s</li>'
                     % (sec, k + 1, t) for k, t in enumerate(EN[sec]['s']))
     s = s[:a] + '<ol class="steps">\n%s\n    </ol>' % lis + s[b:]
-    # tip justo después del </ol>
+    # tip justo después del </ol> (quitar el anterior: el build debe ser idempotente)
+    while True:
+        j = s.find('<p class="tip" data-i18n-html="guide.%s.tip">' % sec)
+        if j < 0:
+            break
+        k = s.index('</p>', j) + len('</p>')
+        s = s[:s.rfind('\n', 0, j)] + s[k:]
     fin = s.index('</ol>', s.index('id="%s"' % sec)) + len('</ol>')
     s = (s[:fin] + '\n    <p class="tip" data-i18n-html="guide.%s.tip">%s</p>'
          % (sec, EN[sec]['tip']) + s[fin:])

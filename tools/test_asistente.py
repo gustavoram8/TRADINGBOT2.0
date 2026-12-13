@@ -189,7 +189,8 @@ A.client.chat.completions.create = falso_create
 print('── 7 · el panel en /app')
 c2.set_cookie('scalpel_splash_ts', '1')
 html = c2.get('/app').get_data(as_text=True)
-check('el panel de chat existe', 'nx-panel nx-chat' in html)
+# La sala del chat se arma con JS (sala propia #nxc-ov desde 2026-08-07).
+check('la sala de chat existe', 'nxc-ov' in html and '/api/assistant/ask' in html)
 check('la tarjeta ya NO dice "despierta pronto"',
       'Despierta pronto' not in html and 'Awakening soon' not in html)
 check('hay sugerencias en los 4 idiomas',
@@ -197,6 +198,42 @@ check('hay sugerencias en los 4 idiomas',
                               'Que contient Premium ?', 'O que vem no Premium?')))
 check('y el aviso de que no da consejos',
       'No doy opiniones de mercado' in html)
+
+# ── 8 · lo que sabe del sitio (2026-12-13) ────────────────────────────────
+print('── 8 · el dossier sabe lo nuevo')
+_ment, _ventas = A.MENTORSHIP_ENABLED, A.MENTORSHIP_SALES_OPEN
+A.MENTORSHIP_ENABLED, A.MENTORSHIP_SALES_OPEN = True, False
+p = A._assistant_prompt(False)
+check('🔴 mentorías EN CONSTRUCCIÓN: dice que aún no se puede pagar ni reservar',
+      'EN CONSTRUCCIÓN' in p and 'TODAVÍA NO' in p and 'ABIERTAS' not in p)
+check('los precios de mentoría salen del código (MENTORSHIP_SKUS)',
+      '$%.2f' % A.MENTORSHIP_SKUS['course']['price'] in p
+      and '$%.2f' % A.MENTORSHIP_SKUS['one_on_one']['price'] in p)
+check('1/1 solo en español o inglés, hasta 60 minutos, regla de 24 h y 15 min',
+      'SOLO en' in p and '60 minutos' in p and '24 horas' in p and '15 minutos' in p)
+check('🔴 nunca confirma un reembolso: manda a soporte',
+      'nunca confirmas que a' in p)
+check('🔴 no relaciona a los mentores con el dueño ni da cifras',
+      'ni de quién es dueño' in p and 'fondeadas' in p)
+check('🔴 no conoce las páginas ocultas (/creators, /partner)',
+      '/creators' not in p and '/partner' not in p)
+check('sabe del foro: comunidades privadas, mensajes, guardados',
+      'Comunidades' in p and 'Mensajes' in p and 'Guardados' in p)
+check('sabe de /guide, /socials, eliminar cuenta y cambio de correo',
+      '/guide' in p and '/socials' in p and 'Eliminar la cuenta' in p and 'correo nuevo' in p)
+check('aviso anti-estafa de direcciones USDT', 'NUNCA manda direcciones de pago' in p)
+check('sin oferta de bienvenida apagada no la menciona', 'Oferta de bienvenida' not in p)
+A.MENTORSHIP_SALES_OPEN = True
+check('con ventas abiertas lo dice', 'ABIERTAS' in A._assistant_prompt(False))
+A.MENTORSHIP_ENABLED = False
+p = A._assistant_prompt(False)
+check('con el programa apagado: "NO existen hoy" y sin mentores',
+      'NO existen hoy' in p and 'Gabriel' not in p)
+A.MENTORSHIP_ENABLED, A.MENTORSHIP_SALES_OPEN = _ment, _ventas
+_o = A.LAUNCH_DISCOUNT_PCT; A.LAUNCH_DISCOUNT_PCT = 15
+check('con la oferta encendida la explica con su %', '15% de descuento' in A._assistant_prompt(False))
+A.LAUNCH_DISCOUNT_PCT = _o
+check('el dossier sigue siendo corto (<4.500 palabras)', len(A._assistant_prompt(False).split()) < 4500)
 
 print('\nRESULTADO: %d ok, %d fallas' % (PASS, FAIL))
 sys.exit(1 if FAIL else 0)

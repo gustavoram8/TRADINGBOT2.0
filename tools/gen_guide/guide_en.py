@@ -179,8 +179,9 @@ EN = {
    'never have to count them yourself.',
   ],
   'tip': ('Open <b>Products → Plans</b> in the sidebar to compare them or change '
-          'plan. A paid plan is paid period by period and never renews on its '
-          'own: nothing is charged unless you decide to pay again.'),
+          'plan. A monthly plan paid through PayPal renews automatically each '
+          'month until you cancel it in Settings; cancelling keeps your access '
+          'until the date already paid. Plans paid in USDT do not renew.'),
  },
  'account': {
   'd': ('Your profile, your plan, your rank and how the platform looks and speaks '

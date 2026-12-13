@@ -186,9 +186,10 @@ FR = {
    'vous n’avez donc rien à compter.',
   ],
   'tip': ('Ouvrez <b>Products → Offres</b> dans la barre latérale pour les '
-          'comparer ou changer. Une offre payante se règle période par période et '
-          'ne se renouvelle jamais toute seule : rien ne vous est prélevé si vous '
-          'ne décidez pas de payer à nouveau.'),
+          'comparer ou changer. Une offre mensuelle payée via PayPal se renouvelle '
+          'automatiquement chaque mois jusqu’à ce que vous la résiliiez dans les '
+          'Paramètres ; vous gardez l’accès jusqu’à la date déjà payée. Les offres '
+          'payées en USDT ne se renouvellent pas.'),
  },
  'account': {
   'd': ('Votre profil, votre offre, votre rang et la façon dont la plateforme vous '
@@ -391,8 +392,9 @@ PT = {
    'precisa contar.',
   ],
   'tip': ('Abra <b>Products → Planos</b> na barra lateral para comparar ou mudar '
-          'de plano. Um plano pago é pago período a período e nunca se renova '
-          'sozinho: nada é cobrado se você não decidir pagar de novo.'),
+          'de plano. Um plano mensal pago pelo PayPal é renovado automaticamente '
+          'todo mês até você cancelar em Configurações; ao cancelar, o acesso '
+          'continua até a data já paga. Planos pagos em USDT não são renovados.'),
  },
  'account': {
   'd': ('Seu perfil, seu plano, seu rank e como a plataforma aparece e fala com '
