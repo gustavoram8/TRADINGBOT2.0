@@ -38,14 +38,37 @@
 
       <div class="prose">
         <p class="lead" data-i18n="p6.lead">Thanks for telling us where you are. These are the programs — what each includes, and what it costs.</p>
-        <p class="af-note" data-i18n="p6.langNote">All classes, content and one-to-one online meetings are delivered in Spanish and English only.</p>
+        <p class="af-note" data-i18n="p6.langNote">Each 1-on-1 session is delivered in the languages shown on the mentor’s profile. The recorded classes and the rest of the content are delivered in Spanish and English only.</p>
       </div>
 
-      <!-- Mentor reveal. Years of experience (~6) tentative — confirm with owner. -->
-      <section class="pl-mentor">
-        <div class="wlabel" data-i18n="p6.mentorlabel">Your mentor</div>
-        <h3 class="pl-name">Gabriel Celis</h3>
-        <p class="pl-bio" data-i18n="p6.mentorbio">Around six years in the markets. He cut his teeth in Forex and now trades index futures every session — the S&amp;P 500 and the Nasdaq. What he teaches is exactly what he trades, session after session: his own method, nothing borrowed, nothing recycled.</p>
+      <!-- Los mentores (2026-12-11). 🔴 Cada dato de las viñetas tiene que ser
+           CIERTO y COMPROBABLE (se guardan los certificados de fondeo): una
+           presentación de un instructor es publicidad, y lo que diga se le
+           puede exigir. Nada de sumar tamaños de cuentas en una cifra grande. -->
+      <section class="pl-mentors">
+        <div class="wlabel" data-i18n="p8.label">Your mentors</div>
+        <div class="mentors">
+          <article class="mcard">
+            <h3 class="pl-name">Gabriel Celis</h3>
+            <div class="mlangs"><svg class="flag" viewBox="0 0 38 20" aria-label="US"><rect width="38" height="20" fill="#fff"/><rect y="0.000" width="38" height="1.538" fill="#b22234"/><rect y="3.076" width="38" height="1.538" fill="#b22234"/><rect y="6.152" width="38" height="1.538" fill="#b22234"/><rect y="9.228" width="38" height="1.538" fill="#b22234"/><rect y="12.304" width="38" height="1.538" fill="#b22234"/><rect y="15.380" width="38" height="1.538" fill="#b22234"/><rect y="18.456" width="38" height="1.538" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/></svg><svg class="flag" viewBox="0 0 30 20" aria-label="ES"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span data-i18n="p8.gLang">English · Spanish</span></div>
+            <div class="mspec" data-i18n="p8.gSpec">ICT · OTE (Optimal Trade Entry)</div>
+            <ul class="mfeat">
+            <li><span data-i18n="p8.g1">Around six years in the markets.</span></li>
+            <li><span data-i18n="p8.g2">Started in Forex; today trades index futures (S&amp;P 500 and Nasdaq).</span></li>
+            <li><span data-i18n="p8.g3">Teaches the 1-on-1 sessions in English and Spanish.</span></li>
+            </ul>
+          </article>
+          <article class="mcard">
+            <h3 class="pl-name">Mauro Ramírez</h3>
+            <div class="mlangs"><svg class="flag" viewBox="0 0 30 20" aria-label="ES"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span data-i18n="p8.mLang">Spanish</span></div>
+            <div class="mspec" data-i18n="p8.mSpec">ICT · IFVG (Inversion Fair Value Gaps)</div>
+            <ul class="mfeat">
+            <li><span data-i18n="p8.m1">Specialised in the Inversion Fair Value Gap (IFVG) within the ICT methodology.</span></li>
+            <li><span data-i18n="p8.m2">Teaches the 1-on-1 sessions in Spanish.</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="mnote" data-i18n="p8.note">The profiles above describe each instructor’s personal background and are provided for presentation purposes only. They do not represent or guarantee any future result, whether of the instructors or of the students.</p>
       </section>
 
       <!-- Plan cards (2026-12-08): la oferta nueva tiene DOS productos.
@@ -60,7 +83,7 @@
           <ul class="pfeat">
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a1">Recorded classes where we break down how we approach the market: our strategy, our mindset and our risk management.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a2">Real trades on video, with the reasoning behind each decision, presented for strictly educational purposes.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a3">Lifetime access to the classes, including any new class added to this course later.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a3">Lifetime access to this course, including the classes we add to it on the same subject matter. New courses or programmes on a different subject are not included and may be sold separately.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a4">Lifetime access to the private Tradeable community.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a5">Comments under every class and a question box to the mentors.</span></li>
           </ul>
@@ -84,6 +107,19 @@
           <button type="button" class="buy" disabled data-i18n="p7.soon">Calendar coming soon</button>
         </section>
       </div>
+      <section class="pl-conds">
+        <h3 data-i18n="p9.title">Key conditions — please read before purchasing</h3>
+        <ul>
+          <li data-i18n-html="p9.c1"><b>Recorded course.</b> Access is personal and non-transferable, and the content is available for viewing on the platform only. Downloading, recording, reproducing or sharing it is not permitted.</li>
+          <li data-i18n-html="p9.c2"><b>Course scope.</b> The payment covers this course and the classes added to it on the same subject matter. New courses or programmes on a different subject are independent products and may be sold separately.</li>
+          <li data-i18n-html="p9.c3"><b>Length of a 1-on-1 session.</b> Each session lasts up to 60 minutes. If the topics raised are covered sooner, the session ends at that point and is deemed delivered in full: the unused time is neither refunded nor carried over to another session, and the mentor is under no obligation to extend it.</li>
+          <li data-i18n-html="p9.c4"><b>Absence or late arrival.</b> If you do not attend a booked session, it is deemed delivered. If you join late, the session still ends at its originally scheduled time.</li>
+          <li data-i18n-html="p9.c5"><b>Cancellation by the mentor.</b> If a mentor is unable to hold a session, you may choose a new date or a full refund of that session.</li>
+          <li data-i18n-html="p9.c6"><b>Community.</b> Access is granted for life, subject to the community rules. Breaching them may result in the withdrawal of access without refund.</li>
+          <li data-i18n-html="p9.c7"><b>No promise of results.</b> Sessions and classes are educational. Neither Tradeable nor the mentors guarantee any result, profit, or the passing of any evaluation.</li>
+        </ul>
+        <p class="pl-more"><span data-i18n="p9.more">These conditions summarise the Terms and Conditions, which govern in the event of any discrepancy.</span> <a href="/terms" target="_blank" rel="noopener" data-i18n="p9.link">Read the Terms and Conditions</a></p>
+      </section>
       <p class="reassure" data-i18n="p7.reassure">The Mentorship Program is exclusively educational in nature. Its content reflects the instructors’ personal experience in the markets and does not constitute financial, investment or trading advice, a personalized recommendation, or a trading signal. No result is promised or guaranteed. Trading involves a substantial risk of loss.</p>
       <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div>
     </div>

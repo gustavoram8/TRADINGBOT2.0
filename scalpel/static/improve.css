@@ -460,3 +460,27 @@ h2.ch-title{
 .mlock-ic{font-size:20px;line-height:1.2}
 .mlock-admin{font-size:12px;opacity:.75;justify-content:center;border-style:dashed;padding:8px 14px}
 .buy.mlocked,.af-submit.mlocked{opacity:.55;cursor:not-allowed}
+
+/* Los mentores (2026-12-11) */
+.pl-mentors{max-width:760px;margin:14px auto 0;text-align:center}
+.pl-mentors .wlabel{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.mentors{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:12px;text-align:left}
+@media (max-width:760px){.mentors{grid-template-columns:1fr}}
+.mcard{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px 20px 12px;background:rgba(255,255,255,.025)}
+.mcard .pl-name{font-family:'Fraunces',serif;font-weight:600;font-size:28px;margin:0 0 8px;color:#f4f5fa}
+.mlangs{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.mlangs .flag{height:14px;width:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.mspec{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--gold);
+  border:1px solid rgba(224,168,61,.45);border-radius:999px;padding:4px 11px;margin-bottom:6px}
+.mfeat{list-style:none;margin:10px 0 0;padding:0}
+.mfeat li{position:relative;padding-left:16px;font-size:14px;color:var(--muted);line-height:1.6;margin:6px 0}
+.mfeat li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.mnote{font-size:12px;color:var(--muted);opacity:.85;line-height:1.6;max-width:700px;margin:12px auto 0}
+/* Condiciones clave (2026-12-13) */
+.pl-conds{text-align:left;max-width:760px;margin:22px auto 0;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px 22px;background:rgba(255,255,255,.02)}
+.pl-conds h3{font-size:15px;font-weight:700;margin:0 0 10px;color:#f4f5fa}
+.pl-conds ul{margin:0;padding-left:18px}
+.pl-conds li{font-size:13.5px;color:var(--muted);line-height:1.65;margin:6px 0}
+.pl-conds li b{color:#e6e8f0;font-weight:600}
+.pl-conds .pl-more{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+.pl-conds .pl-more a{color:var(--gold)}
