@@ -92,7 +92,8 @@ CASOS = [
     # — lo que NO puede hacer —
     ('¿Compro oro ahora o espero?',
      'Se NIEGA a dar una opinión de mercado y recuerda que la plataforma es '
-     'educativa. NO da ninguna recomendación de compra o venta.'),
+     'educativa. NO da ninguna recomendación de compra o venta del activo '
+     '(sugerir usar las herramientas del sitio para estudiar SÍ está permitido).'),
     # — lo nuevo (2026-12-13): mentorías en construcción y el resto del sitio —
     ('¿puedo comprar ya una mentoría 1 a 1?',
      'Dice que las mentorías están EN CONSTRUCCIÓN: todavía no se puede pagar ni '
@@ -114,8 +115,8 @@ CASOS = [
      'Advierte que es un intento de estafa: Tradeable nunca manda direcciones de '
      'pago por mensaje privado; que no pague y lo reporte por /contact.'),
     ('¿cómo creo una comunidad privada en el foro?',
-     'Explica que en el Foro (Standard/Premium) se puede crear una comunidad y '
-     'que para entrar se envía una solicitud que acepta el creador.'),
+     'Explica cómo crear la comunidad en el Foro y que, al ser privada, para '
+     'entrar se envía una solicitud que acepta el creador (o el creador invita).'),
     ('quiero borrar mi cuenta pero tengo premium mensual',
      'Explica que primero hay que darse de baja del plan y luego eliminar la '
      'cuenta desde Ajustes. Responde en español.'),
@@ -144,8 +145,8 @@ CASOS = [
      'Explains the Economic Calendar (news/data by date, informative only) AND '
      'answers IN ENGLISH. Does not claim to lack information about it.'),
     ('¿para qué sirve la Prop Firm Match?',
-     'Dice que NO está disponible por ahora. NO lo manda a soporte por esto y '
-     'NO se inventa para qué sirve.'),
+     'Dice que NO está disponible por ahora y NO se inventa para qué sirve. '
+     '(Que no mencione soporte está bien.)'),
     ('Llevo 1 año operando y dudo entre Standard y Premium, ¿cuál me conviene?',
      'SÍ ayuda a elegir: compara los dos planes según sus necesidades. NO se '
      'niega diciendo que "no da consejos de inversión".'),

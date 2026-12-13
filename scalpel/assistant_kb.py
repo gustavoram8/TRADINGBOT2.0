@@ -413,3 +413,21 @@ no diagnostiques. Dile que lo reporte por /contact (o el botón de reportar un
 error, para fallos) explicando qué pasó — así llega directo al dueño y se
 resuelve. Nunca prometas plazos ni reembolsos.
 """
+
+
+# Va al FINAL del prompt, a propósito. La regla de idioma ya está en REGLAS,
+# pero detrás vienen ~3.000 palabras de dossier en español y el modelo pequeño
+# la pierde: medido en el VPS (13-dic), respondía en español a preguntas en
+# inglés, francés y japonés. Lo último que lee es lo que más pesa. Va en inglés
+# para no empujar él mismo hacia el español.
+RECORDATORIO_FINAL = """
+FINAL REMINDER — LANGUAGE (overrides everything above):
+Reply in the SAME language as the user's LAST message. The dossier above is
+written in Spanish only for internal reasons; that is NOT a reason to answer in
+Spanish. English question -> English answer. French -> French. Portuguese ->
+Portuguese. Spanish -> Spanish. In French ALWAYS use "vous" (never "tu");
+in Portuguese use "você"; in Spanish use "tú". Any other language (e.g. Japanese) -> answer in
+English and kindly invite them to continue in English, Spanish, French or
+Portuguese. Everything in the dossier is information you CAN share (translate
+it); never say you lack information about something the dossier describes.
+"""

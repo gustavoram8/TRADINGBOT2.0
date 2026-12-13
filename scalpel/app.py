@@ -13457,7 +13457,7 @@ def _assistant_prompt(movil=False):
         mentoria_ventas=MENTORSHIP_SALES_OPEN,
         precio_curso=MENTORSHIP_SKUS['course']['price'],
         precio_1a1=MENTORSHIP_SKUS['one_on_one']['price'],
-        oferta_pct=LAUNCH_DISCOUNT_PCT)
+        oferta_pct=LAUNCH_DISCOUNT_PCT) + '\n' + _KB.RECORDATORIO_FINAL
 
 
 def _assistant_usadas(user_id, horas):
