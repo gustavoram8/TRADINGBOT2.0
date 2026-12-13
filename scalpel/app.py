@@ -7304,6 +7304,13 @@ def contact():
                     ('Dice', message[:160] + ('…' if len(message) > 160 else '')),
                     ('IP', ip),
                     ('Correo enviado', 'sí' if sent else 'NO (revisar SMTP)')])
+        elif total_1h == CONTACT_WA_HORA:
+            # Justo al pasar el tope suena UNA vez más, para que el dueño
+            # sepa que hay mensajes que ya no le van a sonar.
+            avisar('soporte', 'Muchos mensajes de soporte',
+                   [('Última hora', 'más de %d' % CONTACT_WA_HORA),
+                    ('Qué pasa', 'los siguientes llegan solo por correo '
+                                 'durante esta hora; no se pierde ninguno')])
         # La IP va al final del detail entre corchetes: es lo que cuenta el
         # límite anti-spam de arriba en su LIKE.
         record_audit_event('email_contact',
