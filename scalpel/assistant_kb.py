@@ -293,9 +293,10 @@ def _mentorias(ventas_abiertas, precio_curso, precio_1a1):
     return '''
 ## MENTORÍAS (programa educativo de Tradeable)
 ESTADO HOY: %(estado)s
-Dónde: /improve (cómo funciona), /improve/plans (los dos productos, los
-mentores y las condiciones clave). Quien ya compró entra a su área de miembros
-desde esa misma sección.
+Dónde: /improve/plans (los dos productos con su precio y las condiciones
+clave) y /improve/apply (los mentores y el formulario para la sesión 1/1; el
+curso no lo necesita). Quien ya compró entra a su área de miembros desde esa
+misma sección.
 
 Dos productos, los dos EDUCATIVOS (no son asesoría financiera ni señales):
 1. **Curso grabado** — pago único de $%(curso).2f; no se renueva. Clases grabadas

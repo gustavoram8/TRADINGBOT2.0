@@ -24,7 +24,7 @@
         <button type="button" data-lang="fr">FR</button>
         <button type="button" data-lang="pt">PT</button>
       </div>
-      <a class="close" href="/improve/inside" data-i18n="nav.back">← Back</a>
+      <a class="close" href="/improve/plans" data-i18n="nav.back">← Back</a>
       <a class="close app-home" href="/app" data-i18n="nav.backApp">← Back to app</a>
     </div>
   </header>
@@ -32,49 +32,52 @@
   <main class="stage">
     {% include "_ment_construccion.html" %}
     <div class="chapter" id="apply-chapter">
-      <div class="eyebrow"><span class="num">04</span><span data-i18n="p5.eyebrow">How it works</span></div>
+      <!-- 2026-12-13: 2ª página del programa — los mentores y la solicitud.
+           Los precios y las condiciones viven en la 1ª (/improve/plans). -->
+      <div class="eyebrow"><span data-i18n="p11.eyebrow">The mentors</span></div>
+      <h2 class="ch-title" data-i18n-html="p11.title">Who <span class="accent">teaches.</span></h2>
 
-      <h2 class="ch-title" data-i18n-html="p5.title">The full picture — <span class="accent">before you decide.</span></h2>
-
-      <div class="prose">
-        <p class="lead" data-i18n="p5.lead">No surprises and no fine print: how each program works and how each one is paid.</p>
-      </div>
-
-      <!-- Program 01 — recorded library -->
-      <section class="hw">
-        <div class="wlabel" data-i18n="p5.prog1label">Program 01 · On your own time</div>
-        <h3 data-i18n="p5.prog1title">Recorded course</h3>
-        <p data-i18n="p5.prog1body">A private course of recorded classes in which the instructors break down how they approach the market: their strategy, their mindset and their risk management, together with real trades analysed from start to finish for strictly educational purposes. Watch, pause and review each class whenever you need to.</p>
-        <div class="hw-pay">
-          <span class="hw-pay-label" data-i18n="p5.payLabel">How it's paid</span>
-          <p data-i18n="p5.prog1pay">A single one-time payment of $100, with no automatic renewal. It grants lifetime access to this course — including the classes we later add to it on the same subject matter — and to the private Tradeable community. Any new, independent course or programme on a different subject is not included and may be offered for a separate fee.</p>
+      <!-- Los mentores (2026-12-11). 🔴 Cada dato de las viñetas tiene que ser
+           CIERTO y COMPROBABLE (se guardan los certificados de fondeo): una
+           presentación de un instructor es publicidad, y lo que diga se le
+           puede exigir. Nada de sumar tamaños de cuentas en una cifra grande. -->
+      <section class="pl-mentors">
+        <div class="mentors">
+          <article class="mcard">
+            <h3 class="pl-name">Gabriel Celis</h3>
+            <div class="mlangs"><svg class="flag" viewBox="0 0 38 20" aria-label="US"><rect width="38" height="20" fill="#fff"/><rect y="0.000" width="38" height="1.538" fill="#b22234"/><rect y="3.076" width="38" height="1.538" fill="#b22234"/><rect y="6.152" width="38" height="1.538" fill="#b22234"/><rect y="9.228" width="38" height="1.538" fill="#b22234"/><rect y="12.304" width="38" height="1.538" fill="#b22234"/><rect y="15.380" width="38" height="1.538" fill="#b22234"/><rect y="18.456" width="38" height="1.538" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/></svg><svg class="flag" viewBox="0 0 30 20" aria-label="ES"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span data-i18n="p8.gLang">English · Spanish</span></div>
+            <div class="mspec" data-i18n="p8.gSpec">ICT · OTE (Optimal Trade Entry)</div>
+            <ul class="mfeat">
+            <li><span data-i18n="p8.g1">Five years in the markets.</span></li>
+            <li><span data-i18n="p8.g2">Started in Forex; today trades the Nasdaq and the S&amp;P 500.</span></li>
+            <li><span data-i18n="p8.g3">Teaches the 1-on-1 sessions in English and Spanish.</span></li>
+            </ul>
+          </article>
+          <article class="mcard">
+            <h3 class="pl-name">Mauro Ramírez</h3>
+            <div class="mlangs"><svg class="flag" viewBox="0 0 30 20" aria-label="ES"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span data-i18n="p8.mLang">Spanish</span></div>
+            <div class="mspec" data-i18n="p8.mSpec">ICT · IFVG (Inversion Fair Value Gaps)</div>
+            <ul class="mfeat">
+            <li><span data-i18n="p8.m1">A year and a half in the markets.</span></li>
+            <li><span data-i18n="p8.m2">Trades the Nasdaq and the S&amp;P 500.</span></li>
+            <li><span data-i18n="p8.m3">Teaches the 1-on-1 sessions in Spanish.</span></li>
+            </ul>
+          </article>
         </div>
+        <p class="mnote" data-i18n="p8.note">The profiles above describe each instructor’s personal background and are provided for presentation purposes only. They do not represent or guarantee any future result, whether of the instructors or of the students.</p>
       </section>
 
-      <!-- Program 02 — one-to-one calls -->
-      <section class="hw">
-        <div class="wlabel" data-i18n="p5.prog2label">Program 02 · Up close</div>
-        <h3 data-i18n="p5.prog2title">1-on-1 mentoring</h3>
-        <p data-i18n="p5.prog2body">Private one-hour online sessions, one on one with one of the instructors. You bring your charts, your trades and your doubts; the time is devoted to reviewing your own trading, not to generic theory.</p>
-        <div class="hw-pay">
-          <span class="hw-pay-label" data-i18n="p5.payLabel">How it's paid</span>
-          <p data-i18n="p5.prog2pay">$100 per one-hour session, paid individually. Sessions take place during one specific week each month, with a limited number of slots: you choose the day and time on the calendar. A single session grants lifetime access to the private Tradeable community.</p>
-        </div>
+      {% if enviada %}
+      <section class="hw af-done">
+        <h3 data-i18n="p11.doneTitle">Application received.</h3>
+        <p data-i18n="p11.doneBody">We review every application personally and will reply by email.</p>
+        <p><a class="pl-next-b" href="/improve/plans"><span data-i18n="p11.doneBack">Back to the programs</span> →</a></p>
       </section>
-
-      <!-- The mentor — deliberately unnamed until after the filter -->
-      <section class="hw">
-        <div class="wlabel" data-i18n="p5.mentorlabel">Who's behind it</div>
-        <h3 data-i18n="p5.mentortitle">Working traders — not content creators.</h3>
-        <p data-i18n="p5.mentorbody">The instructors are active in the markets and teach exclusively from their own personal experience. No borrowed strategies and no recycled content: what is taught is what they actually apply.</p>
-      </section>
-
-      <!-- The application -->
+      {% else %}
       <section class="hw">
         <div class="wlabel" data-i18n="p5.formlabel">The application</div>
         <h3 data-i18n="p5.formtitle">Tell us where you are.</h3>
-        <p data-i18n="p5.formlead">Seats are few and attention is expensive. A short application keeps the room serious — answer honestly, and you'll get an honest answer back.</p>
-        <p class="af-note" data-i18n="p5.langNote">All classes, content and one-to-one online meetings are delivered in Spanish and English only.</p>
+        <p data-i18n="p11.formLead">If you are interested in a 1-on-1 session, this form helps us prepare it for your level. The recorded course does not need it: it is purchased directly.</p>
       </section>
 
       <form class="af" id="apply-form" novalidate>
@@ -233,8 +236,8 @@
         </button>
         <p class="reassure" data-i18n="p5.reassure">Applications are reviewed personally. If it's not a fit, you'll hear that too — no hard feelings.</p>
       </form>
+      {% endif %}
 
-      <div class="dots"><i></i><i></i><i></i><i class="on"></i></div>
     </div>
   </main>
 
@@ -373,7 +376,7 @@
           .catch(function(){ return {ok:false}; })
           .then(function(res){
             if (res.ok){
-              window.location.href = res.next || '/improve/plans';
+              window.location.href = res.next || '/improve/apply?enviada=1';
               return;
             }
             btn.disabled = false;

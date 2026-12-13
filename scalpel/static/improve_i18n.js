@@ -8,6 +8,19 @@
 (function () {
   var T = {
     en: {
+      "p10.eyebrow": "Tradeable mentoring",
+      "p10.title": "Knowing what to do is not the same as <span class=\"accent\">doing it.</span>",
+      "p10.lead": "Two ways to work on that gap with active traders: at your own pace, or one on one on your own charts.",
+      "p10.metTitle": "Who teaches?",
+      "p10.metBtn": "Meet the mentors",
+      "p7.a6": "Non-refundable payment: access to the course is immediate.",
+      "p7.b6": "Cancel at least 24 hours in advance and the session is refunded.",
+      "p11.eyebrow": "The mentors",
+      "p11.title": "Who <span class=\"accent\">teaches.</span>",
+      "p11.formLead": "If you are interested in a 1-on-1 session, this form helps us prepare it for your level. The recorded course does not need it: it is purchased directly.",
+      "p11.doneTitle": "Application received.",
+      "p11.doneBody": "We review every application personally and will reply by email.",
+      "p11.doneBack": "Back to the programs",
       "p7.b5": "Sessions are delivered only in Spanish or English — in the language shown on the profile of the mentor you book.", "p9.lang": "<b>Languages.</b> 1-on-1 sessions are delivered only in Spanish or English, in the language shown on the profile of the mentor you book. The language of a session is not grounds for a refund. The course and the community are in Spanish and/or English.", "p9.life": "<b>What “lifetime” means.</b> Access lasts for as long as your account remains active and Tradeable operates the course or the community. If either is permanently discontinued, you will be notified at least 30 days in advance.", 
       "mco2.waiver": "I request immediate access to the course and acknowledge that, once access is granted, I lose any right of withdrawal and the payment is non-refundable, to the extent permitted by applicable law.",
       "p9.title": "Key conditions — please read before purchasing", "p9.course": "<b>Recorded course.</b> Access is personal and non-transferable, and the content is available for viewing on the platform only. Downloading, recording, reproducing or sharing it is not permitted.", "p9.scope": "<b>Course scope.</b> The payment covers this course and the classes added to it on the same subject matter. Tradeable determines which content constitutes a new course or programme on a different subject; such products are independent and may be sold separately. Content already included in your purchase is never withdrawn in order to be sold again.", "p9.refund": "<b>Course payment.</b> Because access is granted immediately upon payment, the course payment is non-refundable, to the extent permitted by applicable law. Please review the description of the course content before purchasing.", "p9.length": "<b>Length of a 1-on-1 session.</b> Each session lasts up to 60 minutes. If the topics raised are covered sooner, the session ends at that point and is deemed delivered in full: the unused time is neither refunded nor carried over to another session, and the mentor is under no obligation to extend it.", "p9.cancel": "<b>Cancellation by the student.</b> If you cancel at least 24 hours before the scheduled start, the amount paid for the session is refunded in full. If you cancel later, or do not attend without notice, the session is deemed delivered; Tradeable may, at its sole discretion and on an exceptional basis, grant a refund.", "p9.late": "<b>Late arrival.</b> The mentor will wait up to 15 minutes. After that, the session is treated as a non-attendance without notice. If you join within those 15 minutes, the session still ends at its scheduled time.", "p9.mcancel": "<b>Cancellation by the mentor.</b> If a mentor cancels a session, the amount paid for it is refunded in full.", "p9.tech": "<b>Technical issues.</b> Problems with your own connection or equipment give rise to neither a refund nor an extension. If the issue is attributable to Tradeable or to the mentor, Tradeable will refund or reschedule the session.", "p9.sess": "<b>Nature of the sessions.</b> Mentors teach from their own experience. They do not provide signals, recommend specific trades, trade on your behalf or manage accounts, and they may end a session if any of these is insisted upon.", "p9.rec": "<b>Recording.</b> Tradeable does not record sessions as standard and will do so only with your prior consent. You may not record a session without the mentor’s consent.", "p9.comm": "<b>Community.</b> Access is granted for life, subject to the community rules. Breaching them may result in the withdrawal of access without refund.", "p9.dispute": "<b>Payment disputes.</b> Opening a chargeback or payment dispute suspends access to all purchased benefits until the matter is resolved.", "p9.noprom": "<b>No promise of results.</b> Sessions and classes are educational. Neither Tradeable nor the mentors guarantee any result, profit, or the passing of any evaluation.", "p9.more": "These conditions summarise the Terms and Conditions, which govern in the event of any discrepancy.", "p9.link": "Read the Terms and Conditions", 
@@ -22,58 +35,37 @@
       'nav.back': '← Back',
       'legal': 'Educational content only. Nothing here is financial advice, a recommendation, a signal, or a guarantee of results. Trading involves substantial risk of loss. Any progress depends entirely on your own effort, decisions and circumstances.',
       // Page 1 — intro
-      'p1.eyebrowA': 'Beyond the tools',
-      'p1.eyebrowB': 'A different path',
-      'p1.title': 'Find new ways to <span class="accent">improve</span>.',
-      'p1.sub': "Most traders hit a ceiling that more screen time won't break. When studying on your own stops moving the needle, there's another way to keep growing — quieter, closer, and built for the part nobody really teaches.",
-      'p1.cta': 'Keep going',
-      'p1.reassure': 'Takes two minutes. No pressure, no commitment.',
+      
+      
+      
       // Page 2 — mindset
-      'p2.eyebrow': 'The part nobody teaches',
-      'p2.title': 'You can know everything — <span class="accent">and still freeze.</span>',
-      'p2.lead': 'Trading is two skills wearing one name. The first — structure, levels, timing — you can study. The second can’t be taught from a slide.',
-      'p2.p1': 'Patience while a trade breathes. Taking the loss without flinching. Not chasing, not revenging, not abandoning the plan the moment it gets uncomfortable. That second skill is the <strong>mind</strong> — and almost nobody teaches it, so most traders leave it to chance.',
-      'p2.p2': 'Then they wonder why they know exactly what to do… and do the opposite when it’s live. The hardest part is that you usually can’t see your own blind spot. The one thing self-study can never give you is someone who already walked through it — and can see it for you.',
-      'p2.cta': 'There’s more',
+      
+      
+      
       // Page 3 — the gap
-      'p3.eyebrow': 'The gap',
-      'p3.title': 'The distance between <span class="accent">knowing and doing.</span>',
-      'p3.lead': 'That gap is where most progress quietly dies.',
-      'p3.p1': 'Not because you lack information — you’re drowning in it. Information was never the bottleneck. Turning it into calm, repeatable decisions is. And that translation is exactly what you can’t get from one more video, one more book, one more indicator.',
-      'p3.p2': 'Closing that gap alone can cost you <strong>years</strong> of expensive trial and error. Or it can take far less — with someone who can see what you can’t, point at the one thing holding you back, and shorten the road to understanding.',
-      'p3.p3': 'That’s the idea behind what comes next. A quieter way to learn — closer to how it actually clicks.',
-      'p3.cta': 'Show me',
+      
+      
+      
+      
       // Page 4 — inside
-      'p4.eyebrow': 'A different way to learn',
-      'p4.title': 'Two ways to <span class="accent">go deeper.</span>',
-      'p4.lead': 'No theory dumps. No noise. Just a closer look at how someone who lives in the markets actually thinks — and the option to bring your own thinking into the room.',
-      'p4.way1label': 'On your own time',
-      'p4.way1title': 'Recorded walkthroughs',
-      'p4.way1body': 'A growing collection of classes and live trading sessions that takes real analysis apart from start to finish — the read, the reasoning, the mistakes, the why. Watch, pause, and revisit whenever it clicks.',
-      'p4.way2label': 'Up close',
-      'p4.way2title': 'One-to-one time',
-      'p4.way2body': 'Direct, private time with someone who’s in the markets every day. Bring your own charts, your own decisions, your own blind spots — and work through them together.',
-      'p4.closing': 'No signals. No one telling you what to buy or sell. Just a guide — for your understanding, your discipline, and your craft.',
-      'p4.cta': 'See if it’s for you',
+      
+      
+      
+      
+      
+      
       // Page 5 — how it works + the filter (application)
-      'p5.eyebrow': 'How it works',
-      'p5.title': 'The full picture — <span class="accent">before you decide.</span>',
-      'p5.lead': "No surprises and no fine print: how each program works and how each one is paid.",
-      'p5.prog1label': 'Program 01 · On your own time',
-      'p5.prog1title': "Recorded course",
-      'p5.prog1body': "A private course of recorded classes in which the instructors break down how they approach the market: their strategy, their mindset and their risk management, together with real trades analysed from start to finish for strictly educational purposes. Watch, pause and review each class whenever you need to.",
-      'p5.payLabel': 'How it’s paid',
-      "p5.prog1pay": "A single one-time payment of $100, with no automatic renewal. It grants lifetime access to this course — including the classes we later add to it on the same subject matter — and to the private Tradeable community. Any new, independent course or programme on a different subject is not included and may be offered for a separate fee.",
-      'p5.prog2label': 'Program 02 · One on one',
-      'p5.prog2title': "1-on-1 mentoring",
-      'p5.prog2body': "Private one-hour online sessions, one on one with one of the instructors. You bring your charts, your trades and your doubts; the time is devoted to reviewing your own trading, not to generic theory.",
-      'p5.prog2pay': "$100 per one-hour session, paid individually. Sessions take place during one specific week each month, with a limited number of slots: you choose the day and time on the calendar. A single session grants lifetime access to the private Tradeable community.",
-      'p5.mentorlabel': 'Who’s behind it',
-      'p5.mentortitle': "Working traders — not content creators.",
-      'p5.mentorbody': "The instructors are active in the markets and teach exclusively from their own personal experience. No borrowed strategies and no recycled content: what is taught is what they actually apply.",
+      
+      
+      
+      
+      
+      
+      
+      
       'p5.formlabel': 'The application',
       'p5.formtitle': 'Tell us where you are.',
-      'p5.formlead': 'Seats are few and attention is expensive. A short application keeps the room serious — answer honestly, and you’ll get an honest answer back.',
+      
       'p5.fprog': 'What are you interested in?',
       'p5.progRec': "Recorded course",
       'p5.progCalls': "1-on-1 mentoring",
@@ -91,7 +83,7 @@
       'p5.sitLive': 'Live, small size',
       'p5.sitFunded': 'Funded / prop account',
       'p5.sitInc': 'Live but inconsistent',
-      "p5.langNote": "Each 1-on-1 session is delivered in the languages shown on the mentor’s profile. The recorded classes and the rest of the content are delivered in Spanish and English only.",
+      
       'p5.fgoals': 'What do you want to achieve? (pick all that apply)',
       'p5.g1': 'Study with real structure',
       'p5.g2': 'Fix recurring mistakes',
@@ -115,7 +107,7 @@
       'p5.fage': 'Age range',
       'p5.fclang': 'Language for classes & meetings',
       'p5.fclangCalls': 'Language for one-to-one meetings',
-      'p5.fclangRec': 'Language for pre-recorded classes',
+      "p5.fclangRec": "Language for the recorded course",
       'p5.clBoth': 'Both',
       'p5.fslot': 'Best time of day for meetings',
       'p5.sl1': 'Morning',
@@ -136,56 +128,31 @@
       'p5.cta': 'Submit application',
       'p5.reassure': 'Applications are reviewed personally. If it’s not a fit, you’ll hear that too — no hard feelings.',
       // Page 6 — the offer (/improve/plans)
-      'p6.eyebrow': 'The offer',
-      'p6.title': 'Choose your <span class="accent">room.</span>',
-      'p6.lead': 'You’ve told us where you are. This is what each door opens — and what it costs to walk through it.',
-      "p6.langNote": "Each 1-on-1 session is delivered in the languages shown on the mentor’s profile. The recorded classes and the rest of the content are delivered in Spanish and English only.",
-      'p6.mentorlabel': 'Your mentor',
-      'p6.mentorbio': 'Around six years in the markets. He cut his teeth in Forex and now trades index futures every session — the S&P 500 and the Nasdaq. What he teaches is exactly what he trades, session after session: his own method, nothing borrowed, nothing recycled.',
-      'p6.mostPopular': 'Most popular',
-      'p6.aTag': 'Learn on your own time, at your own pace.',
-      'p6.bTag': 'Your charts, live and one on one.',
-      'p6.cTag': 'Both programs together — the full experience.',
-      'p6.from': 'From',
-      'p6.bothNote': 'The classes program ($350/mo) plus your chosen meetings package.',
-      'p6.aLabel': 'Program 01 · Pre-recorded classes & live trading',
-      'p6.a1': 'A complete path, from the ground up to trading a real account: theory, methodologies and trading psychology, step by step.',
-      'p6.a2': 'Real trades on video, with every decision broken down: what to look at, why the entry, where it goes wrong and how it’s fixed.',
-      'p6.a3': 'Real backtests behind each strategy — the work, not just the result.',
-      'p6.a4': 'Occasional live sessions with the community — with an ON-AIR notice inside your members area the moment the mentor goes live.',
-      'p6.a5': 'A private Tradeable Academy community — a trading hub on Discord and inside the site to share ideas, ask questions and grow alongside other traders.',
-      'p6.a7': 'A direct line to the mentor: a question box inside the members area with his written answers, plus comments under every class.',
-      'p6.a6': '24/7 access at your own pace, with new content added regularly — yours for as long as you’re a member.',
-      'p6.perMonth': '/ month',
-      'p6.bLabel': 'Program 02 · One-to-one online meetings',
-      'p6.b1': 'Private 30-minute online meetings, one on one',
-      'p6.b2': 'Your charts, your decisions, your blind spots — worked through together',
-      'p6.b3': 'Monthly packages: the more meetings, the lower the price of each',
-      'p6.b4': 'Single meetings available when you need one',
-      'p6.b5': 'Seats are limited — calendar time is finite',
-      'p6.t3': '3 meetings / month',
-      'p6.t6': '6 meetings / month',
-      'p6.t1': 'Single meeting',
-      'p6.tab3': '3 meetings',
-      'p6.tab6': '6 meetings',
-      'p6.tab1': '1 meeting',
-      'p6.q1': 'One single meeting — paid once, no subscription.',
-      'p6.q3': '3 meetings every month — $90 each.',
-      'p6.q6': '6 meetings every month — $80 each.',
-      'p6.qc3': 'All the classes + 3 meetings every month.',
-      'p6.qc6': 'All the classes + 6 meetings every month.',
-      'p6.tabc3': 'Classes + 3',
-      'p6.tabc6': 'Classes + 6',
-      'p6.each': 'ea.',
-      'p6.cLabel': 'Both programs',
-      'p6.c1': 'Everything in the classes program — 25% off',
-      'p6.c2': 'Plus your chosen meetings package, at its volume price',
-      'p6.c3': 'Choose 3 or 6 meetings a month',
-      'p6.comboNote': 'The classes program at 25% off, plus the meetings package you choose.',
-      'p6.combo3': 'Classes + 3 meetings',
-      'p6.combo6': 'Classes + 6 meetings',
-      'p6.save': 'You save',
-      'p6.aName': 'Pre-recorded classes & live trading',
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       'mcart.selected': 'Selected',
       'mcart.pay': 'Go to checkout',
       'mcart.login': 'Log in to pay',
@@ -272,10 +239,22 @@
       'ma.noVideos': 'No videos yet — the first classes are on their way.',
       'ma.noModules': 'Modules will appear here.',
       'ma.noChannels': 'The mentor hasn’t opened channels yet.',
-      'p6.cta': 'Request your seat',
-      'p6.reassure': 'Applications come first. If your application was approved, this is where your seat gets reserved.'
-    },
+      
+      },
     es: {
+      "p10.eyebrow": "Mentorías Tradeable",
+      "p10.title": "Saber qué hacer no es lo mismo que <span class=\"accent\">hacerlo.</span>",
+      "p10.lead": "Dos formas de trabajar esa diferencia con traders en activo: a tu ritmo, o uno a uno sobre tus propios gráficos.",
+      "p10.metTitle": "¿Quién enseña?",
+      "p10.metBtn": "Conoce a los mentores",
+      "p7.a6": "Pago no reembolsable: el acceso al curso es inmediato.",
+      "p7.b6": "Si cancelas con al menos 24 horas de antelación, se te reembolsa la sesión.",
+      "p11.eyebrow": "Los mentores",
+      "p11.title": "Quién <span class=\"accent\">enseña.</span>",
+      "p11.formLead": "Si te interesa una sesión 1/1, este formulario nos ayuda a prepararla según tu nivel. El curso grabado no lo necesita: se compra directamente.",
+      "p11.doneTitle": "Solicitud recibida.",
+      "p11.doneBody": "Revisamos cada solicitud personalmente y te responderemos por correo.",
+      "p11.doneBack": "Volver a los programas",
       "p7.b5": "Las sesiones se imparten únicamente en español o en inglés, en el idioma que figura en el perfil del mentor que reserves.", "p9.lang": "<b>Idiomas.</b> Las sesiones 1/1 se imparten únicamente en español o en inglés, en el idioma que figura en el perfil del mentor que reserves. El idioma de una sesión no es motivo de reembolso. El curso y la comunidad están en español y/o inglés.", "p9.life": "<b>Qué significa «de por vida».</b> El acceso dura mientras tu cuenta siga activa y Tradeable opere el curso o la comunidad. Si alguno se discontinúa de forma definitiva, se te avisará con al menos 30 días de antelación.", 
       "mco2.waiver": "Solicito el acceso inmediato al curso y reconozco que, una vez concedido el acceso, pierdo el derecho de desistimiento y el pago no es reembolsable, en la medida en que lo permita la ley aplicable.",
       "p9.title": "Condiciones clave — léelas antes de comprar", "p9.course": "<b>Curso grabado.</b> El acceso es personal e intransferible, y el contenido solo puede visualizarse dentro de la plataforma. No está permitido descargarlo, grabarlo, reproducirlo ni compartirlo.", "p9.scope": "<b>Alcance del curso.</b> El pago cubre este curso y las clases que se le sumen sobre la misma materia. Tradeable determina qué contenido constituye un curso o programa nuevo de temática distinta; dichos productos son independientes y pueden venderse por separado. El contenido ya incluido en tu compra nunca se retira para volver a venderse.", "p9.refund": "<b>Pago del curso.</b> Dado que el acceso se concede de inmediato al pagar, el pago del curso no es reembolsable, en la medida en que lo permita la ley aplicable. Revisa la descripción del contenido del curso antes de comprarlo.", "p9.length": "<b>Duración de la sesión 1/1.</b> Cada sesión dura hasta 60 minutos. Si los temas planteados se resuelven antes, la sesión concluye en ese momento y se considera prestada en su totalidad: el tiempo no utilizado no se reembolsa ni se traslada a otra sesión, y el mentor no está obligado a prolongarla.", "p9.cancel": "<b>Cancelación por parte del alumno.</b> Si cancelas con al menos 24 horas de antelación al inicio previsto, se te reembolsa íntegramente el importe de la sesión. Si cancelas después, o no asistes sin aviso, la sesión se considera prestada; Tradeable podrá, a su exclusiva discreción y con carácter excepcional, conceder un reembolso.", "p9.late": "<b>Retraso.</b> El mentor esperará hasta 15 minutos. Transcurridos estos, la sesión se tratará como una inasistencia sin aviso. Si te conectas dentro de esos 15 minutos, la sesión termina igualmente a la hora prevista.", "p9.mcancel": "<b>Cancelación por parte del mentor.</b> Si un mentor cancela una sesión, se reembolsa íntegramente el importe pagado por ella.", "p9.tech": "<b>Fallos técnicos.</b> Los problemas de tu propia conexión o de tus equipos no dan derecho a reembolso ni a prolongación. Si el fallo es imputable a Tradeable o al mentor, Tradeable reembolsará o reprogramará la sesión.", "p9.sess": "<b>Naturaleza de las sesiones.</b> Los mentores enseñan a partir de su propia experiencia. No facilitan señales, no recomiendan operaciones concretas, no operan por cuenta del alumno ni gestionan cuentas, y podrán dar por terminada la sesión si se insiste en cualquiera de estos puntos.", "p9.rec": "<b>Grabación.</b> Tradeable no graba las sesiones de forma habitual y solo lo hará con tu consentimiento previo. No puedes grabar una sesión sin el consentimiento del mentor.", "p9.comm": "<b>Comunidad.</b> El acceso es de por vida, sujeto a las normas de la comunidad. Su incumplimiento puede conllevar la retirada del acceso sin reembolso.", "p9.dispute": "<b>Disputas de pago.</b> La apertura de un contracargo o de una disputa de pago suspende el acceso a todos los beneficios adquiridos hasta que se resuelva.", "p9.noprom": "<b>Sin promesa de resultados.</b> Las sesiones y las clases son educativas. Ni Tradeable ni los mentores garantizan resultado, ganancia ni la superación de evaluación alguna.", "p9.more": "Estas condiciones resumen los Términos y Condiciones, que prevalecen en caso de discrepancia.", "p9.link": "Leer los Términos y Condiciones", 
@@ -289,55 +268,33 @@
       'nav.backApp': '← Volver a la app',
       'nav.back': '← Atrás',
       'legal': 'Solo contenido educativo. Nada aquí es asesoría financiera, una recomendación, una señal ni una garantía de resultados. Operar implica un riesgo sustancial de pérdida. Cualquier progreso depende enteramente de tu propio esfuerzo, decisiones y circunstancias.',
-      'p1.eyebrowA': 'Más allá de las herramientas',
-      'p1.eyebrowB': 'Un camino distinto',
-      'p1.title': 'Encuentra nuevas formas de <span class="accent">mejorar</span>.',
-      'p1.sub': 'La mayoría de los traders llega a un techo que más horas de pantalla no rompen. Cuando estudiar por tu cuenta deja de marcar la diferencia, hay otra forma de seguir creciendo — más silenciosa, más cercana, y pensada para la parte que casi nadie enseña.',
-      'p1.cta': 'Seguir',
-      'p1.reassure': 'Toma dos minutos. Sin presión, sin compromiso.',
-      'p2.eyebrow': 'La parte que nadie enseña',
-      'p2.title': 'Puedes saberlo todo — <span class="accent">y aun así congelarte.</span>',
-      'p2.lead': 'Operar son dos habilidades con un solo nombre. La primera — estructura, niveles, timing — se puede estudiar. La segunda no se enseña con una diapositiva.',
-      'p2.p1': 'Paciencia mientras un trade respira. Tomar la pérdida sin titubear. No perseguir, no buscar revancha, no abandonar el plan apenas se pone incómodo. Esa segunda habilidad es la <strong>mente</strong> — y casi nadie la enseña, así que la mayoría la deja al azar.',
-      'p2.p2': 'Y luego se preguntan por qué saben exactamente qué hacer… y hacen lo contrario en vivo. Lo más difícil es que casi nunca puedes ver tu propio punto ciego. Lo único que el autoestudio jamás te dará es alguien que ya pasó por ahí — y que puede verlo por ti.',
-      'p2.cta': 'Hay más',
-      'p3.eyebrow': 'La brecha',
-      'p3.title': 'La distancia entre <span class="accent">saber y hacer.</span>',
-      'p3.lead': 'Esa brecha es donde la mayoría del progreso muere en silencio.',
-      'p3.p1': 'No porque te falte información — te estás ahogando en ella. La información nunca fue el cuello de botella. Convertirla en decisiones calmadas y repetibles, sí. Y esa traducción es justo lo que no consigues con un video más, un libro más, un indicador más.',
-      'p3.p2': 'Cerrar esa brecha solo puede costarte <strong>años</strong> de ensayo y error costoso. O puede tomar mucho menos — con alguien que ve lo que tú no, que señala lo único que te frena, y que acorta el camino al entendimiento.',
-      'p3.p3': 'Esa es la idea detrás de lo que viene. Una forma más silenciosa de aprender — más cerca de cómo realmente hace clic.',
-      'p3.cta': 'Muéstrame',
-      'p4.eyebrow': 'Una forma distinta de aprender',
-      'p4.title': 'Dos formas de <span class="accent">ir más profundo.</span>',
-      'p4.lead': 'Sin atiborrarte de teoría. Sin ruido. Solo una mirada más cercana a cómo piensa de verdad alguien que vive en los mercados — y la opción de traer tu propio criterio a la mesa.',
-      'p4.way1label': 'A tu propio ritmo',
-      'p4.way1title': 'Análisis grabados',
-      'p4.way1body': 'Un catálogo en crecimiento de clases y operativas en vivo que desarma el análisis real de principio a fin: la lectura, el razonamiento, los errores, el porqué. Míralo, páusalo y repásalo cuando lo necesites.',
-      'p4.way2label': 'De cerca',
-      'p4.way2title': 'Tiempo uno a uno',
-      'p4.way2body': 'Tiempo directo y privado con alguien que está en los mercados todos los días. Trae tus propios gráficos, tus propias decisiones, tus propios puntos ciegos — y trabájenlos juntos.',
-      'p4.closing': 'Sin señales. Nadie diciéndote qué comprar o vender. Solo una guía — para tu entendimiento, tu disciplina y tu oficio.',
-      'p4.cta': 'Ve si es para ti',
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       // Página 5 — cómo funciona + el filtro (aplicación)
-      'p5.eyebrow': 'Cómo funciona',
-      'p5.title': 'El panorama completo — <span class="accent">antes de decidir.</span>',
-      'p5.lead': "Sin sorpresas y sin letra pequeña: así funciona cada programa y así se paga cada uno.",
-      'p5.prog1label': 'Programa 01 · A tu ritmo',
-      'p5.prog1title': "Curso grabado",
-      'p5.prog1body': "Un curso privado de clases grabadas en el que los instructores desglosan cómo abordan el mercado: su estrategia, su mindset y su gestión de riesgo, junto con trades reales analizados de principio a fin con fines estrictamente educativos. Míralo, páusalo y repásalo cuando lo necesites.",
-      'p5.payLabel': 'Cómo se paga',
-      "p5.prog1pay": "Un pago único de $100, sin renovación automática. Otorga acceso de por vida a este curso —incluidas las clases que más adelante le sumemos sobre la misma materia— y a la comunidad privada de Tradeable. Cualquier curso o programa nuevo e independiente, de temática distinta, no está incluido y podrá ofrecerse por un precio aparte.",
-      'p5.prog2label': 'Programa 02 · Uno a uno',
-      'p5.prog2title': "Mentoría 1/1",
-      'p5.prog2body': "Sesiones online privadas de una hora, uno a uno con uno de los instructores. Llevas tus gráficos, tus trades y tus dudas; el tiempo se dedica a revisar tu propio trading, no a teoría genérica.",
-      'p5.prog2pay': "$100 por sesión de una hora, pagada de forma individual. Las sesiones se realizan durante una semana específica de cada mes, con cupos limitados: tú eliges el día y la hora en el calendario. Una sola sesión otorga acceso de por vida a la comunidad privada de Tradeable.",
-      'p5.mentorlabel': 'Quién está detrás',
-      'p5.mentortitle': "Traders en activo, no creadores de contenido.",
-      'p5.mentorbody': "Los instructores operan en los mercados y enseñan exclusivamente desde su propia experiencia personal. Sin estrategias prestadas ni contenido reciclado: lo que se enseña es lo que efectivamente aplican.",
+      
+      
+      
+      
+      
+      
+      
+      
       'p5.formlabel': 'La solicitud',
       'p5.formtitle': 'Cuéntanos dónde estás.',
-      'p5.formlead': 'Los cupos son limitados. Este formulario corto nos ayuda a conocerte como trader: respóndelo con honestidad y recibirás una respuesta igual de honesta.',
+      
       'p5.fprog': '¿Qué te interesa?',
       'p5.progRec': "Curso grabado",
       'p5.progCalls': "Mentoría 1/1",
@@ -355,7 +312,7 @@
       'p5.sitLive': 'En real, tamaño pequeño',
       'p5.sitFunded': 'Cuenta de fondeo / prop',
       'p5.sitInc': 'En real pero inconsistente',
-      "p5.langNote": "Cada sesión 1/1 se imparte en los idiomas que figuran en el perfil del mentor. Las clases grabadas y el resto del contenido se imparten únicamente en español e inglés.",
+      
       'p5.fgoals': '¿Qué quieres lograr? (elige todas las que apliquen)',
       'p5.g1': 'Estudiar con estructura real',
       'p5.g2': 'Corregir errores recurrentes',
@@ -379,7 +336,7 @@
       'p5.fage': 'Rango de edad',
       'p5.fclang': 'Idioma para las clases y reuniones',
       'p5.fclangCalls': 'Idioma para las reuniones uno a uno',
-      'p5.fclangRec': 'Idioma para clases pregrabadas',
+      "p5.fclangRec": "Idioma para el curso grabado",
       'p5.clBoth': 'Ambos',
       'p5.fslot': 'Mejor franja horaria para las reuniones',
       'p5.sl1': 'Mañana',
@@ -400,56 +357,31 @@
       'p5.cta': 'Enviar solicitud',
       'p5.reassure': 'Cada solicitud se revisa personalmente. Si no encaja, también te lo diremos — sin rodeos.',
       // Página 6 — la oferta (/improve/plans)
-      'p6.eyebrow': 'La oferta',
-      'p6.title': 'Elige tu <span class="accent">programa.</span>',
-      'p6.lead': 'Gracias por contarnos dónde estás. Estos son los programas disponibles: qué incluye cada uno y cuánto cuesta.',
-      "p6.langNote": "Cada sesión 1/1 se imparte en los idiomas que figuran en el perfil del mentor. Las clases grabadas y el resto del contenido se imparten únicamente en español e inglés.",
-      'p6.mentorlabel': 'Tu mentor',
-      'p6.mentorbio': 'Unos seis años en los mercados. Se formó en Forex y hoy opera futuros de índices —S&P 500 y Nasdaq— sesión tras sesión. Lo que enseña es exactamente lo que opera cada día: método propio, nada reciclado.',
-      'p6.mostPopular': 'Más elegido',
-      'p6.aTag': 'Aprende a tu ritmo, cuando tú quieras.',
-      'p6.bTag': 'Tus gráficos, en vivo y uno a uno.',
-      'p6.cTag': 'Los dos programas juntos — la experiencia completa.',
-      'p6.from': 'Desde',
-      'p6.bothNote': 'El programa de clases ($350/mes) más el paquete de reuniones que elijas.',
-      'p6.aLabel': 'Programa 01 · Clases pregrabadas y operativas en vivo',
-      'p6.a1': 'Un camino completo, de cero a operativa real: teoría, metodologías y psicotrading, paso a paso.',
-      'p6.a2': 'Operativas reales grabadas, con cada decisión desglosada: qué mirar, por qué se entra, en qué se falla y cómo se corrige.',
-      'p6.a3': 'Backtests reales detrás de cada estrategia: el trabajo, no solo el resultado.',
-      'p6.a4': 'Sesiones en vivo ocasionales con la comunidad — con aviso ON-AIR dentro de tu área de miembros en cuanto el mentor sale en vivo.',
-      'p6.a5': 'Una comunidad privada de Tradeable Academy: un hub de trading en Discord y dentro del sitio para compartir ideas, resolver dudas y crecer junto a otros traders.',
-      'p6.a7': 'Línea directa con el mentor: un buzón de preguntas dentro del área de miembros con sus respuestas por escrito, más comentarios debajo de cada clase.',
-      'p6.a6': 'Acceso 24/7 a tu ritmo, con material nuevo que se suma con frecuencia — es tuyo mientras seas miembro.',
-      'p6.perMonth': '/ mes',
-      'p6.bLabel': 'Programa 02 · Reuniones online uno a uno',
-      'p6.b1': 'Reuniones privadas de 30 minutos, online y uno a uno',
-      'p6.b2': 'Tus gráficos, tus decisiones, tus puntos ciegos — trabajados juntos',
-      'p6.b3': 'Paquetes mensuales: mientras más reuniones, más barata te queda cada una',
-      'p6.b4': 'Reuniones sueltas disponibles cuando las necesites',
-      'p6.b5': 'Cupos limitados — el tiempo de agenda es finito',
-      'p6.t3': '3 reuniones / mes',
-      'p6.t6': '6 reuniones / mes',
-      'p6.t1': 'Reunión suelta',
-      'p6.tab3': '3 reuniones',
-      'p6.tab6': '6 reuniones',
-      'p6.tab1': '1 reunión',
-      'p6.q1': 'Una sola reunión — pago único, sin suscripción.',
-      'p6.q3': '3 reuniones cada mes — $90 cada una.',
-      'p6.q6': '6 reuniones cada mes — $80 cada una.',
-      'p6.qc3': 'Todas las clases + 3 reuniones cada mes.',
-      'p6.qc6': 'Todas las clases + 6 reuniones cada mes.',
-      'p6.tabc3': 'Clases + 3',
-      'p6.tabc6': 'Clases + 6',
-      'p6.each': 'c/u',
-      'p6.cLabel': 'Ambos programas',
-      'p6.c1': 'Todo el programa de clases — con 25% de descuento',
-      'p6.c2': 'Más el paquete de reuniones que elijas, a su precio con descuento',
-      'p6.c3': 'Elige 3 o 6 reuniones al mes',
-      'p6.comboNote': 'El programa de clases con 25% de descuento, más el paquete de reuniones que elijas.',
-      'p6.combo3': 'Clases + 3 reuniones',
-      'p6.combo6': 'Clases + 6 reuniones',
-      'p6.save': 'Ahorras',
-      'p6.aName': 'Clases pregrabadas y operativas en vivo',
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       'mcart.selected': 'Seleccionado',
       'mcart.pay': 'Ir a pagar',
       'mcart.login': 'Inicia sesión para pagar',
@@ -536,10 +468,22 @@
       'ma.noVideos': 'Aún no hay videos — las primeras clases vienen en camino.',
       'ma.noModules': 'Los módulos aparecerán aquí.',
       'ma.noChannels': 'El mentor aún no ha abierto canales.',
-      'p6.cta': 'Solicita tu cupo',
-      'p6.reassure': 'Primero la solicitud. Si la tuya fue aprobada, aquí es donde reservas tu cupo.'
-    },
+      
+      },
     fr: {
+      "p10.eyebrow": "Mentorat Tradeable",
+      "p10.title": "Savoir quoi faire, ce n’est pas la même chose que <span class=\"accent\">le faire.</span>",
+      "p10.lead": "Deux façons de travailler cet écart avec des traders en activité : à votre rythme, ou en tête-à-tête sur vos propres graphiques.",
+      "p10.metTitle": "Qui enseigne ?",
+      "p10.metBtn": "Découvrez les mentors",
+      "p7.a6": "Paiement non remboursable : l’accès au cours est immédiat.",
+      "p7.b6": "Si vous annulez au moins 24 heures à l’avance, la séance vous est remboursée.",
+      "p11.eyebrow": "Les mentors",
+      "p11.title": "Qui <span class=\"accent\">enseigne.</span>",
+      "p11.formLead": "Si une séance 1-à-1 vous intéresse, ce formulaire nous aide à la préparer selon votre niveau. Le cours enregistré n’en a pas besoin : il s’achète directement.",
+      "p11.doneTitle": "Candidature reçue.",
+      "p11.doneBody": "Nous examinons chaque candidature personnellement et vous répondrons par e-mail.",
+      "p11.doneBack": "Retour aux programmes",
       "p7.b5": "Les séances sont dispensées uniquement en espagnol ou en anglais, dans la langue indiquée sur le profil du mentor réservé.", "p9.lang": "<b>Langues.</b> Les séances 1-à-1 sont dispensées uniquement en espagnol ou en anglais, dans la langue indiquée sur le profil du mentor réservé. La langue d’une séance ne constitue pas un motif de remboursement. Le cours et la communauté sont en espagnol et/ou en anglais.", "p9.life": "<b>Ce que signifie « à vie ».</b> L’accès dure tant que votre compte reste actif et que Tradeable exploite le cours ou la communauté. Si l’un d’eux est définitivement arrêté, vous en serez informé au moins 30 jours à l’avance.", 
       "mco2.waiver": "Je demande l’accès immédiat au cours et je reconnais qu’une fois l’accès accordé, je perds mon droit de rétractation et le paiement n’est pas remboursable, dans la mesure permise par la loi applicable.",
       "p9.title": "Conditions essentielles — à lire avant tout achat", "p9.course": "<b>Cours enregistré.</b> L’accès est personnel et incessible, et le contenu n’est consultable que sur la plateforme. Il est interdit de le télécharger, de l’enregistrer, de le reproduire ou de le partager.", "p9.scope": "<b>Portée du cours.</b> Le paiement couvre ce cours et les leçons qui y sont ajoutées sur le même sujet. Tradeable détermine quel contenu constitue un nouveau cours ou programme portant sur un autre sujet ; ces produits sont indépendants et peuvent être vendus séparément. Le contenu déjà inclus dans votre achat n’est jamais retiré pour être revendu.", "p9.refund": "<b>Paiement du cours.</b> L’accès étant accordé dès le paiement, le paiement du cours n’est pas remboursable, dans la mesure permise par la loi applicable. Consultez la description du contenu du cours avant tout achat.", "p9.length": "<b>Durée d’une séance 1-à-1.</b> Chaque séance dure jusqu’à 60 minutes. Si les sujets abordés sont traités plus tôt, la séance prend fin à ce moment et est réputée entièrement fournie : le temps non utilisé n’est ni remboursé ni reporté sur une autre séance, et le mentor n’est pas tenu de la prolonger.", "p9.cancel": "<b>Annulation par l’élève.</b> Si vous annulez au moins 24 heures avant le début prévu, le montant de la séance vous est intégralement remboursé. Si vous annulez plus tard, ou ne vous présentez pas sans prévenir, la séance est réputée fournie ; Tradeable peut, à sa seule discrétion et à titre exceptionnel, accorder un remboursement.", "p9.late": "<b>Retard.</b> Le mentor attendra jusqu’à 15 minutes. Passé ce délai, la séance est traitée comme une absence sans préavis. Si vous vous connectez dans ces 15 minutes, la séance se termine tout de même à l’heure prévue.", "p9.mcancel": "<b>Annulation par le mentor.</b> Si un mentor annule une séance, le montant payé pour celle-ci est intégralement remboursé.", "p9.tech": "<b>Problèmes techniques.</b> Les problèmes liés à votre propre connexion ou à votre équipement ne donnent droit ni à un remboursement ni à une prolongation. Si le problème est imputable à Tradeable ou au mentor, Tradeable remboursera ou reprogrammera la séance.", "p9.sess": "<b>Nature des séances.</b> Les mentors enseignent à partir de leur propre expérience. Ils ne fournissent pas de signaux, ne recommandent pas d’opérations précises, n’opèrent pas pour le compte de l’élève et ne gèrent pas de comptes, et ils peuvent mettre fin à la séance si l’un de ces points est exigé avec insistance.", "p9.rec": "<b>Enregistrement.</b> Tradeable n’enregistre pas les séances de manière habituelle et ne le fera qu’avec votre consentement préalable. Vous ne pouvez pas enregistrer une séance sans le consentement du mentor.", "p9.comm": "<b>Communauté.</b> L’accès est accordé à vie, sous réserve des règles de la communauté. Leur non-respect peut entraîner le retrait de l’accès sans remboursement.", "p9.dispute": "<b>Litiges de paiement.</b> L’ouverture d’une rétrofacturation ou d’un litige de paiement suspend l’accès à tous les avantages achetés jusqu’à sa résolution.", "p9.noprom": "<b>Aucune promesse de résultat.</b> Les séances et les cours sont éducatifs. Ni Tradeable ni les mentors ne garantissent un résultat, un gain ou la réussite d’une évaluation.", "p9.more": "Ces conditions résument les Conditions générales, qui prévalent en cas de divergence.", "p9.link": "Lire les Conditions générales", 
@@ -553,55 +497,33 @@
       'nav.backApp': '← Retour à l’app',
       'nav.back': '← Retour',
       'legal': 'Contenu éducatif uniquement. Rien ici n’est un conseil financier, une recommandation, un signal ou une garantie de résultats. Le trading comporte un risque substantiel de perte. Tout progrès dépend entièrement de vos propres efforts, décisions et circonstances.',
-      'p1.eyebrowA': 'Au-delà des outils',
-      'p1.eyebrowB': 'Une autre voie',
-      'p1.title': 'Trouve de nouvelles façons de <span class="accent">progresser</span>.',
-      'p1.sub': 'La plupart des traders atteignent un plafond que plus de temps d’écran ne brisera pas. Quand étudier seul ne fait plus la différence, il existe une autre façon de continuer à progresser — plus discrète, plus proche, et conçue pour la partie que presque personne n’enseigne.',
-      'p1.cta': 'Continuer',
-      'p1.reassure': 'Ça prend deux minutes. Sans pression, sans engagement.',
-      'p2.eyebrow': 'La partie que personne n’enseigne',
-      'p2.title': 'Tu peux tout savoir — <span class="accent">et figer quand même.</span>',
-      'p2.lead': 'Le trading, ce sont deux compétences sous un seul nom. La première — structure, niveaux, timing — s’étudie. La seconde ne s’enseigne pas sur une diapositive.',
-      'p2.p1': 'La patience pendant qu’un trade respire. Encaisser la perte sans broncher. Ne pas courir après, ne pas chercher la revanche, ne pas abandonner le plan dès que ça devient inconfortable. Cette seconde compétence, c’est le <strong>mental</strong> — et presque personne ne l’enseigne, alors la plupart le laissent au hasard.',
-      'p2.p2': 'Puis ils se demandent pourquoi ils savent exactement quoi faire… et font l’inverse en direct. Le plus dur, c’est qu’on ne voit presque jamais son propre angle mort. La seule chose que l’auto-apprentissage ne donnera jamais, c’est quelqu’un qui est déjà passé par là — et qui peut le voir pour toi.',
-      'p2.cta': 'Il y a plus',
-      'p3.eyebrow': 'L’écart',
-      'p3.title': 'La distance entre <span class="accent">savoir et faire.</span>',
-      'p3.lead': 'C’est dans cet écart que la plupart des progrès meurent en silence.',
-      'p3.p1': 'Pas par manque d’information — tu t’y noies. L’information n’a jamais été le goulot d’étranglement. La transformer en décisions calmes et reproductibles, si. Et cette traduction, c’est exactement ce qu’une vidéo de plus, un livre de plus, un indicateur de plus ne te donneront pas.',
-      'p3.p2': 'Combler cet écart seul peut te coûter <strong>des années</strong> d’essais et d’erreurs coûteux. Ou cela peut prendre bien moins — avec quelqu’un qui voit ce que tu ne vois pas, qui pointe la seule chose qui te freine, et qui raccourcit le chemin vers la compréhension.',
-      'p3.p3': 'C’est l’idée derrière ce qui suit. Une façon plus discrète d’apprendre — plus proche de la manière dont ça fait vraiment tilt.',
-      'p3.cta': 'Montre-moi',
-      'p4.eyebrow': 'Une autre façon d’apprendre',
-      'p4.title': 'Deux façons d’<span class="accent">aller plus loin.</span>',
-      'p4.lead': 'Pas de déversement de théorie. Pas de bruit. Juste un regard plus proche sur la façon dont pense vraiment quelqu’un qui vit dans les marchés — et la possibilité d’amener ta propre réflexion dans la pièce.',
-      'p4.way1label': 'À ton rythme',
-      'p4.way1title': 'Analyses enregistrées',
-      'p4.way1body': 'Un catalogue grandissant de cours et de sessions de trading en direct qui décortique de vraies analyses du début à la fin — la lecture, le raisonnement, les erreurs, le pourquoi. Regarde, mets en pause, et reviens quand ça fait tilt.',
-      'p4.way2label': 'De près',
-      'p4.way2title': 'Du temps en tête-à-tête',
-      'p4.way2body': 'Du temps direct et privé avec quelqu’un qui est sur les marchés chaque jour. Apporte tes propres graphiques, tes propres décisions, tes propres angles morts — et travaillez-les ensemble.',
-      'p4.closing': 'Pas de signaux. Personne pour te dire quoi acheter ou vendre. Juste un guide — pour ta compréhension, ta discipline et ton art.',
-      'p4.cta': 'Vois si c’est pour toi',
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       // Page 5 — comment ça marche + le filtre (candidature)
-      'p5.eyebrow': 'Comment ça marche',
-      'p5.title': 'La vue d’ensemble — <span class="accent">avant de décider.</span>',
-      'p5.lead': "Pas de surprises ni de petits caractères : voici comment fonctionne chaque programme et comment il se paie.",
-      'p5.prog1label': 'Programme 01 · À ton rythme',
-      'p5.prog1title': "Cours enregistré",
-      'p5.prog1body': "Un cours privé de leçons enregistrées dans lequel les instructeurs détaillent leur façon d’aborder le marché : leur stratégie, leur mindset et leur gestion du risque, ainsi que des trades réels analysés de bout en bout à des fins strictement éducatives. Regarde, mets en pause et revois chaque leçon quand tu en as besoin.",
-      'p5.payLabel': 'Comment ça se paie',
-      "p5.prog1pay": "Un paiement unique de 100 $, sans renouvellement automatique. Il donne un accès à vie à ce cours — y compris les leçons que nous y ajouterons plus tard sur le même sujet — et à la communauté privée Tradeable. Tout nouveau cours ou programme indépendant, portant sur un autre sujet, n’est pas inclus et pourra être proposé à un prix distinct.",
-      'p5.prog2label': 'Programme 02 · En tête-à-tête',
-      'p5.prog2title': "Mentorat 1-à-1",
-      'p5.prog2body': "Des séances en ligne privées d’une heure, en tête-à-tête avec l’un des instructeurs. Tu apportes tes graphiques, tes trades et tes doutes ; le temps est consacré à l’examen de ton propre trading, pas à de la théorie générale.",
-      'p5.prog2pay': "100 $ par séance d’une heure, payée à l’unité. Les séances ont lieu pendant une semaine précise chaque mois, avec un nombre de places limité : tu choisis le jour et l’heure dans le calendrier. Une seule séance donne un accès à vie à la communauté privée Tradeable.",
-      'p5.mentorlabel': 'Qui est derrière',
-      'p5.mentortitle': "Des traders en activité — pas des créateurs de contenu.",
-      'p5.mentorbody': "Les instructeurs sont actifs sur les marchés et enseignent exclusivement à partir de leur propre expérience personnelle. Pas de stratégies empruntées ni de contenu recyclé : ce qui est enseigné, c’est ce qu’ils appliquent réellement.",
+      
+      
+      
+      
+      
+      
+      
+      
       'p5.formlabel': 'La candidature',
       'p5.formtitle': 'Dis-nous où tu en es.',
-      'p5.formlead': 'Les places sont rares et l’attention coûte cher. Une courte candidature garde la salle sérieuse — réponds honnêtement, et tu recevras une réponse honnête en retour.',
+      
       'p5.fprog': 'Qu’est-ce qui t’intéresse ?',
       'p5.progRec': "Cours enregistré",
       'p5.progCalls': "Mentorat 1-à-1",
@@ -619,7 +541,7 @@
       'p5.sitLive': 'En réel, petite taille',
       'p5.sitFunded': 'Compte financé / prop',
       'p5.sitInc': 'En réel mais irrégulier',
-      "p5.langNote": "Chaque séance 1-à-1 est dispensée dans les langues indiquées sur le profil du mentor. Les cours enregistrés et le reste du contenu sont dispensés uniquement en espagnol et en anglais.",
+      
       'p5.fgoals': 'Que veux-tu accomplir ? (coche tout ce qui s’applique)',
       'p5.g1': 'Étudier avec une vraie structure',
       'p5.g2': 'Corriger les erreurs récurrentes',
@@ -643,7 +565,7 @@
       'p5.fage': 'Tranche d’âge',
       'p5.fclang': 'Langue des cours et des réunions',
       'p5.fclangCalls': 'Langue des réunions en tête-à-tête',
-      'p5.fclangRec': 'Langue des cours préenregistrés',
+      "p5.fclangRec": "Langue du cours enregistré",
       'p5.clBoth': 'Les deux',
       'p5.fslot': 'Meilleur moment pour les réunions',
       'p5.sl1': 'Matin',
@@ -664,56 +586,31 @@
       'p5.cta': 'Envoyer ma candidature',
       'p5.reassure': 'Chaque candidature est lue personnellement. Si ce n’est pas le bon fit, on te le dira aussi — sans rancune.',
       // Page 6 — l’offre (/improve/plans)
-      'p6.eyebrow': 'L’offre',
-      'p6.title': 'Choisis ton <span class="accent">programme.</span>',
-      'p6.lead': 'Merci de nous avoir dit où tu en es. Voici les programmes disponibles : ce que chacun comprend, et son prix.',
-      "p6.langNote": "Chaque séance 1-à-1 est dispensée dans les langues indiquées sur le profil du mentor. Les cours enregistrés et le reste du contenu sont dispensés uniquement en espagnol et en anglais.",
-      'p6.mentorlabel': 'Ton mentor',
-      'p6.mentorbio': 'Environ six ans sur les marchés. Il a fait ses armes en Forex et trade aujourd’hui les futures d’indices à chaque séance — le S&P 500 et le Nasdaq. Ce qu’il enseigne est exactement ce qu’il trade, séance après séance : sa propre méthode, rien d’emprunté, rien de recyclé.',
-      'p6.mostPopular': 'Le plus choisi',
-      'p6.aTag': 'Apprends à ton rythme, quand tu veux.',
-      'p6.bTag': 'Tes graphiques, en direct et en tête-à-tête.',
-      'p6.cTag': 'Les deux programmes réunis — l’expérience complète.',
-      'p6.from': 'À partir de',
-      'p6.bothNote': 'Le programme de cours (350 $/mois) plus le forfait de réunions que tu choisis.',
-      'p6.aLabel': 'Programme 01 · Cours préenregistrés et trading en direct',
-      'p6.a1': 'Un parcours complet, des bases jusqu’à trader en compte réel : théorie, méthodologies et psychologie de trading, pas à pas.',
-      'p6.a2': 'De vraies opérations filmées, chaque décision décortiquée : quoi regarder, pourquoi l’entrée, où ça dérape et comment on corrige.',
-      'p6.a3': 'De vrais backtests derrière chaque stratégie : le travail, pas seulement le résultat.',
-      'p6.a4': 'Des sessions en direct occasionnelles avec la communauté — avec une alerte ON AIR dans ton espace membres dès que le mentor passe en live.',
-      'p6.a5': 'Une communauté privée Tradeable Academy : un hub de trading sur Discord et à l’intérieur du site pour partager des idées, poser tes questions et progresser aux côtés d’autres traders.',
-      'p6.a7': 'Une ligne directe avec le mentor : une boîte à questions dans l’espace membres avec ses réponses écrites, plus des commentaires sous chaque cours.',
-      'p6.a6': 'Accès 24/7 à ton rythme, avec du nouveau contenu ajouté régulièrement — à toi tant que tu es membre.',
-      'p6.perMonth': '/ mois',
-      'p6.bLabel': 'Programme 02 · Réunions en ligne en tête-à-tête',
-      'p6.b1': 'Des réunions privées de 30 minutes, en ligne et en tête-à-tête',
-      'p6.b2': 'Tes graphiques, tes décisions, tes angles morts — travaillés ensemble',
-      'p6.b3': 'Des forfaits mensuels : plus il y a de réunions, moins chacune coûte cher',
-      'p6.b4': 'Des réunions à l’unité quand tu en as besoin',
-      'p6.b5': 'Places limitées — le temps de calendrier est fini',
-      'p6.t3': '3 réunions / mois',
-      'p6.t6': '6 réunions / mois',
-      'p6.t1': 'Réunion à l’unité',
-      'p6.tab3': '3 réunions',
-      'p6.tab6': '6 réunions',
-      'p6.tab1': '1 réunion',
-      'p6.q1': 'Une seule réunion — paiement unique, sans abonnement.',
-      'p6.q3': '3 réunions chaque mois — 90 $ chacune.',
-      'p6.q6': '6 réunions chaque mois — 80 $ chacune.',
-      'p6.qc3': 'Tous les cours + 3 réunions chaque mois.',
-      'p6.qc6': 'Tous les cours + 6 réunions chaque mois.',
-      'p6.tabc3': 'Cours + 3',
-      'p6.tabc6': 'Cours + 6',
-      'p6.each': 'chacune',
-      'p6.cLabel': 'Les deux programmes',
-      'p6.c1': 'Tout le programme de cours — à -25 %',
-      'p6.c2': 'Plus le forfait de réunions que tu choisis, à son tarif dégressif',
-      'p6.c3': 'Choisis 3 ou 6 réunions par mois',
-      'p6.comboNote': 'Le programme de cours à -25 %, plus le forfait de réunions que tu choisis.',
-      'p6.combo3': 'Cours + 3 réunions',
-      'p6.combo6': 'Cours + 6 réunions',
-      'p6.save': 'Tu économises',
-      'p6.aName': 'Cours préenregistrés et trading en direct',
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       'mcart.selected': 'Sélectionné',
       'mcart.pay': 'Aller au paiement',
       'mcart.login': 'Connecte-toi pour payer',
@@ -800,10 +697,22 @@
       'ma.noVideos': 'Pas encore de vidéos — les premiers cours arrivent.',
       'ma.noModules': 'Les modules apparaîtront ici.',
       'ma.noChannels': 'Le mentor n’a pas encore ouvert de canaux.',
-      'p6.cta': 'Demande ta place',
-      'p6.reassure': 'La candidature passe d’abord. Si ta candidature a été approuvée, c’est ici que ta place se réserve.'
-    },
+      
+      },
     pt: {
+      "p10.eyebrow": "Mentorias Tradeable",
+      "p10.title": "Saber o que fazer não é o mesmo que <span class=\"accent\">fazer.</span>",
+      "p10.lead": "Duas formas de trabalhar essa diferença com traders em atividade: no seu ritmo, ou individualmente sobre os seus próprios gráficos.",
+      "p10.metTitle": "Quem ensina?",
+      "p10.metBtn": "Conheça os mentores",
+      "p7.a6": "Pagamento não reembolsável: o acesso ao curso é imediato.",
+      "p7.b6": "Se você cancelar com pelo menos 24 horas de antecedência, a sessão é reembolsada.",
+      "p11.eyebrow": "Os mentores",
+      "p11.title": "Quem <span class=\"accent\">ensina.</span>",
+      "p11.formLead": "Se você tem interesse em uma sessão 1/1, este formulário nos ajuda a prepará-la de acordo com o seu nível. O curso gravado não precisa dele: é comprado diretamente.",
+      "p11.doneTitle": "Inscrição recebida.",
+      "p11.doneBody": "Analisamos cada inscrição pessoalmente e responderemos por e-mail.",
+      "p11.doneBack": "Voltar aos programas",
       "p7.b5": "As sessões são ministradas somente em espanhol ou em inglês, no idioma indicado no perfil do mentor que você reservar.", "p9.lang": "<b>Idiomas.</b> As sessões 1 a 1 são ministradas somente em espanhol ou em inglês, no idioma indicado no perfil do mentor que você reservar. O idioma de uma sessão não é motivo de reembolso. O curso e a comunidade estão em espanhol e/ou inglês.", "p9.life": "<b>O que significa «vitalício».</b> O acesso dura enquanto sua conta permanecer ativa e a Tradeable operar o curso ou a comunidade. Se algum deles for descontinuado definitivamente, você será avisado com pelo menos 30 dias de antecedência.", 
       "mco2.waiver": "Solicito o acesso imediato ao curso e reconheço que, uma vez concedido o acesso, perco o direito de arrependimento e o pagamento não é reembolsável, na medida permitida pela lei aplicável.",
       "p9.title": "Condições essenciais — leia antes de comprar", "p9.course": "<b>Curso gravado.</b> O acesso é pessoal e intransferível, e o conteúdo só pode ser visto dentro da plataforma. Não é permitido baixá-lo, gravá-lo, reproduzi-lo nem compartilhá-lo.", "p9.scope": "<b>Alcance do curso.</b> O pagamento cobre este curso e as aulas adicionadas a ele sobre o mesmo tema. A Tradeable determina qual conteúdo constitui um curso ou programa novo de outro tema; esses produtos são independentes e podem ser vendidos separadamente. O conteúdo já incluído na sua compra nunca é retirado para ser vendido novamente.", "p9.refund": "<b>Pagamento do curso.</b> Como o acesso é concedido imediatamente após o pagamento, o pagamento do curso não é reembolsável, na medida permitida pela lei aplicável. Revise a descrição do conteúdo do curso antes de comprar.", "p9.length": "<b>Duração da sessão 1 a 1.</b> Cada sessão dura até 60 minutos. Se os temas levantados forem resolvidos antes, a sessão termina nesse momento e é considerada prestada integralmente: o tempo não utilizado não é reembolsado nem transferido para outra sessão, e o mentor não é obrigado a prolongá-la.", "p9.cancel": "<b>Cancelamento pelo aluno.</b> Se você cancelar com pelo menos 24 horas de antecedência do início previsto, o valor da sessão é reembolsado integralmente. Se cancelar depois, ou não comparecer sem aviso, a sessão é considerada prestada; a Tradeable poderá, a seu exclusivo critério e em caráter excepcional, conceder um reembolso.", "p9.late": "<b>Atraso.</b> O mentor aguardará até 15 minutos. Depois disso, a sessão será tratada como ausência sem aviso. Se você entrar dentro desses 15 minutos, a sessão termina mesmo assim no horário previsto.", "p9.mcancel": "<b>Cancelamento pelo mentor.</b> Se um mentor cancelar uma sessão, o valor pago por ela é reembolsado integralmente.", "p9.tech": "<b>Falhas técnicas.</b> Problemas da sua própria conexão ou equipamento não dão direito a reembolso nem a prorrogação. Se a falha for atribuível à Tradeable ou ao mentor, a Tradeable reembolsará ou reagendará a sessão.", "p9.sess": "<b>Natureza das sessões.</b> Os mentores ensinam a partir da própria experiência. Não fornecem sinais, não recomendam operações específicas, não operam em nome do aluno nem administram contas, e podem encerrar a sessão se houver insistência em qualquer um desses pontos.", "p9.rec": "<b>Gravação.</b> A Tradeable não grava as sessões de forma habitual e só o fará com o seu consentimento prévio. Você não pode gravar uma sessão sem o consentimento do mentor.", "p9.comm": "<b>Comunidade.</b> O acesso é vitalício, sujeito às regras da comunidade. O descumprimento pode levar à retirada do acesso sem reembolso.", "p9.dispute": "<b>Disputas de pagamento.</b> A abertura de um estorno ou de uma disputa de pagamento suspende o acesso a todos os benefícios adquiridos até que seja resolvida.", "p9.noprom": "<b>Sem promessa de resultados.</b> As sessões e as aulas são educativas. Nem a Tradeable nem os mentores garantem resultado, lucro ou aprovação em qualquer avaliação.", "p9.more": "Estas condições resumem os Termos e Condições, que prevalecem em caso de divergência.", "p9.link": "Ler os Termos e Condições", 
@@ -817,55 +726,33 @@
       'nav.backApp': '← Voltar ao app',
       'nav.back': '← Voltar',
       'legal': 'Apenas conteúdo educativo. Nada aqui é aconselhamento financeiro, uma recomendação, um sinal ou uma garantia de resultados. Operar envolve risco substancial de perda. Qualquer progresso depende inteiramente do seu próprio esforço, decisões e circunstâncias.',
-      'p1.eyebrowA': 'Além das ferramentas',
-      'p1.eyebrowB': 'Um caminho diferente',
-      'p1.title': 'Encontre novas formas de <span class="accent">evoluir</span>.',
-      'p1.sub': 'A maioria dos traders atinge um teto que mais tempo de tela não quebra. Quando estudar por conta própria deixa de fazer diferença, existe outra forma de continuar crescendo — mais silenciosa, mais próxima, e feita para a parte que quase ninguém ensina.',
-      'p1.cta': 'Continuar',
-      'p1.reassure': 'Leva dois minutos. Sem pressão, sem compromisso.',
-      'p2.eyebrow': 'A parte que ninguém ensina',
-      'p2.title': 'Você pode saber tudo — <span class="accent">e ainda assim travar.</span>',
-      'p2.lead': 'Operar são duas habilidades com um só nome. A primeira — estrutura, níveis, timing — dá para estudar. A segunda não se ensina num slide.',
-      'p2.p1': 'Paciência enquanto um trade respira. Aceitar a perda sem vacilar. Não correr atrás, não buscar revanche, não abandonar o plano assim que fica desconfortável. Essa segunda habilidade é a <strong>mente</strong> — e quase ninguém a ensina, então a maioria deixa ao acaso.',
-      'p2.p2': 'Aí se perguntam por que sabem exatamente o que fazer… e fazem o oposto ao vivo. O mais difícil é que quase nunca dá para ver o próprio ponto cego. A única coisa que o autoestudo nunca vai te dar é alguém que já passou por isso — e que consegue vê-lo por você.',
-      'p2.cta': 'Tem mais',
-      'p3.eyebrow': 'A lacuna',
-      'p3.title': 'A distância entre <span class="accent">saber e fazer.</span>',
-      'p3.lead': 'É nessa lacuna que a maior parte do progresso morre em silêncio.',
-      'p3.p1': 'Não por falta de informação — você está se afogando nela. A informação nunca foi o gargalo. Transformá-la em decisões calmas e repetíveis, sim. E essa tradução é justamente o que mais um vídeo, mais um livro, mais um indicador não te dão.',
-      'p3.p2': 'Fechar essa lacuna sozinho pode te custar <strong>anos</strong> de tentativa e erro caros. Ou pode levar muito menos — com alguém que vê o que você não vê, que aponta a única coisa que te trava, e que encurta o caminho até o entendimento.',
-      'p3.p3': 'Essa é a ideia por trás do que vem a seguir. Uma forma mais silenciosa de aprender — mais perto de como a ficha realmente cai.',
-      'p3.cta': 'Mostre-me',
-      'p4.eyebrow': 'Uma forma diferente de aprender',
-      'p4.title': 'Duas formas de <span class="accent">ir mais fundo.</span>',
-      'p4.lead': 'Sem despejos de teoria. Sem ruído. Apenas um olhar mais próximo de como realmente pensa alguém que vive nos mercados — e a opção de trazer o seu próprio pensamento para a sala.',
-      'p4.way1label': 'No seu próprio ritmo',
-      'p4.way1title': 'Análises gravadas',
-      'p4.way1body': 'Um catálogo crescente de aulas e operações ao vivo que desmonta análises reais do início ao fim — a leitura, o raciocínio, os erros, o porquê. Assista, pause e revise quando a ficha cair.',
-      'p4.way2label': 'De perto',
-      'p4.way2title': 'Tempo um a um',
-      'p4.way2body': 'Tempo direto e privado com alguém que está nos mercados todos os dias. Traga seus próprios gráficos, suas próprias decisões, seus próprios pontos cegos — e resolvam juntos.',
-      'p4.closing': 'Sem sinais. Ninguém te dizendo o que comprar ou vender. Apenas um guia — para o seu entendimento, a sua disciplina e o seu ofício.',
-      'p4.cta': 'Veja se é para você',
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       // Página 5 — como funciona + o filtro (inscrição)
-      'p5.eyebrow': 'Como funciona',
-      'p5.title': 'O quadro completo — <span class="accent">antes de decidir.</span>',
-      'p5.lead': "Sem surpresas e sem letras miúdas: é assim que cada programa funciona e assim que cada um é pago.",
-      'p5.prog1label': 'Programa 01 · No seu ritmo',
-      'p5.prog1title': "Curso gravado",
-      'p5.prog1body': "Um curso privado de aulas gravadas em que os instrutores detalham como abordam o mercado: sua estratégia, seu mindset e sua gestão de risco, junto com trades reais analisados do início ao fim com fins estritamente educativos. Assista, pause e revise cada aula quando precisar.",
-      'p5.payLabel': 'Como é pago',
-      "p5.prog1pay": "Um pagamento único de US$ 100, sem renovação automática. Dá acesso vitalício a este curso — incluindo as aulas que adicionarmos depois sobre o mesmo tema — e à comunidade privada da Tradeable. Qualquer curso ou programa novo e independente, de outro tema, não está incluído e poderá ser oferecido por um preço à parte.",
-      'p5.prog2label': 'Programa 02 · Um a um',
-      'p5.prog2title': "Mentoria 1 a 1",
-      'p5.prog2body': "Sessões online privadas de uma hora, um a um com um dos instrutores. Você traz seus gráficos, seus trades e suas dúvidas; o tempo é dedicado a revisar o seu próprio trading, não a teoria genérica.",
-      'p5.prog2pay': "US$ 100 por sessão de uma hora, paga individualmente. As sessões acontecem durante uma semana específica de cada mês, com vagas limitadas: você escolhe o dia e a hora no calendário. Uma única sessão dá acesso vitalício à comunidade privada da Tradeable.",
-      'p5.mentorlabel': 'Quem está por trás',
-      'p5.mentortitle': "Traders em atividade — não criadores de conteúdo.",
-      'p5.mentorbody': "Os instrutores atuam nos mercados e ensinam exclusivamente a partir da sua própria experiência pessoal. Sem estratégias emprestadas nem conteúdo reciclado: o que se ensina é o que eles de fato aplicam.",
+      
+      
+      
+      
+      
+      
+      
+      
       'p5.formlabel': 'A inscrição',
       'p5.formtitle': 'Conte onde você está.',
-      'p5.formlead': 'As vagas são poucas e a atenção custa caro. Uma inscrição curta mantém a sala séria — responda com honestidade, e você receberá uma resposta honesta de volta.',
+      
       'p5.fprog': 'O que interessa a você?',
       'p5.progRec': "Curso gravado",
       'p5.progCalls': "Mentoria 1 a 1",
@@ -883,7 +770,7 @@
       'p5.sitLive': 'Em conta real, tamanho pequeno',
       'p5.sitFunded': 'Conta de mesa / prop',
       'p5.sitInc': 'Em real, mas inconsistente',
-      "p5.langNote": "Cada sessão 1 a 1 é ministrada nos idiomas indicados no perfil do mentor. As aulas gravadas e o restante do conteúdo são ministrados apenas em espanhol e inglês.",
+      
       'p5.fgoals': 'O que você quer alcançar? (marque todas que se apliquem)',
       'p5.g1': 'Estudar com estrutura de verdade',
       'p5.g2': 'Corrigir erros recorrentes',
@@ -907,7 +794,7 @@
       'p5.fage': 'Faixa etária',
       'p5.fclang': 'Idioma das aulas e reuniões',
       'p5.fclangCalls': 'Idioma das reuniões um a um',
-      'p5.fclangRec': 'Idioma das aulas pré-gravadas',
+      "p5.fclangRec": "Idioma do curso gravado",
       'p5.clBoth': 'Os dois',
       'p5.fslot': 'Melhor horário para as reuniões',
       'p5.sl1': 'Manhã',
@@ -928,56 +815,31 @@
       'p5.cta': 'Enviar inscrição',
       'p5.reassure': 'As inscrições são lidas pessoalmente. Se não for o encaixe certo, você também vai ouvir isso — sem ressentimentos.',
       // Página 6 — a oferta (/improve/plans)
-      'p6.eyebrow': 'A oferta',
-      'p6.title': 'Escolha o seu <span class="accent">programa.</span>',
-      'p6.lead': 'Obrigado por contar onde você está. Estes são os programas disponíveis: o que cada um inclui e quanto custa.',
-      "p6.langNote": "Cada sessão 1 a 1 é ministrada nos idiomas indicados no perfil do mentor. As aulas gravadas e o restante do conteúdo são ministrados apenas em espanhol e inglês.",
-      'p6.mentorlabel': 'Seu mentor',
-      'p6.mentorbio': 'Cerca de seis anos nos mercados. Ele se formou no Forex e hoje opera futuros de índices em cada sessão — o S&P 500 e o Nasdaq. O que ele ensina é exatamente o que opera, sessão após sessão: método próprio, nada emprestado, nada reciclado.',
-      'p6.mostPopular': 'Mais escolhido',
-      'p6.aTag': 'Aprenda no seu ritmo, no seu tempo.',
-      'p6.bTag': 'Seus gráficos, ao vivo e um a um.',
-      'p6.cTag': 'Os dois programas juntos — a experiência completa.',
-      'p6.from': 'A partir de',
-      'p6.bothNote': 'O programa de aulas (US$ 350/mês) mais o pacote de reuniões que você escolher.',
-      'p6.aLabel': 'Programa 01 · Aulas gravadas e operações ao vivo',
-      'p6.a1': 'Um caminho completo, do zero até operar em conta real: teoria, metodologias e psicotrading, passo a passo.',
-      'p6.a2': 'Operações reais gravadas, com cada decisão destrinchada: o que observar, por que se entra, onde erra e como se corrige.',
-      'p6.a3': 'Backtests reais por trás de cada estratégia: o trabalho, não só o resultado.',
-      'p6.a4': 'Sessões ao vivo ocasionais com a comunidade — com aviso ON AIR dentro da sua área de membros assim que o mentor entra ao vivo.',
-      'p6.a5': 'Uma comunidade privada da Tradeable Academy: um hub de trading no Discord e dentro do site para compartilhar ideias, tirar dúvidas e crescer ao lado de outros traders.',
-      'p6.a7': 'Uma linha direta com o mentor: uma caixa de perguntas dentro da área de membros com as respostas dele por escrito, além de comentários embaixo de cada aula.',
-      'p6.a6': 'Acesso 24/7 no seu ritmo, com conteúdo novo adicionado com frequência — seu enquanto você for membro.',
-      'p6.perMonth': '/ mês',
-      'p6.bLabel': 'Programa 02 · Reuniões online um a um',
-      'p6.b1': 'Reuniões privadas de 30 minutos, online e um a um',
-      'p6.b2': 'Seus gráficos, suas decisões, seus pontos cegos — trabalhados juntos',
-      'p6.b3': 'Pacotes mensais: quanto mais reuniões, mais barata fica cada uma',
-      'p6.b4': 'Reuniões avulsas disponíveis quando você precisar',
-      'p6.b5': 'Vagas limitadas — o tempo de agenda é finito',
-      'p6.t3': '3 reuniões / mês',
-      'p6.t6': '6 reuniões / mês',
-      'p6.t1': 'Reunião avulsa',
-      'p6.tab3': '3 reuniões',
-      'p6.tab6': '6 reuniões',
-      'p6.tab1': '1 reunião',
-      'p6.q1': 'Uma única reunião — pagamento único, sem assinatura.',
-      'p6.q3': '3 reuniões todo mês — US$ 90 cada.',
-      'p6.q6': '6 reuniões todo mês — US$ 80 cada.',
-      'p6.qc3': 'Todas as aulas + 3 reuniões todo mês.',
-      'p6.qc6': 'Todas as aulas + 6 reuniões todo mês.',
-      'p6.tabc3': 'Aulas + 3',
-      'p6.tabc6': 'Aulas + 6',
-      'p6.each': 'cada',
-      'p6.cLabel': 'Os dois programas',
-      'p6.c1': 'Todo o programa de aulas — com 25% de desconto',
-      'p6.c2': 'Mais o pacote de reuniões que você escolher, no seu preço com desconto',
-      'p6.c3': 'Escolha 3 ou 6 reuniões por mês',
-      'p6.comboNote': 'O programa de aulas com 25% de desconto, mais o pacote de reuniões que você escolher.',
-      'p6.combo3': 'Aulas + 3 reuniões',
-      'p6.combo6': 'Aulas + 6 reuniões',
-      'p6.save': 'Você economiza',
-      'p6.aName': 'Aulas gravadas e operações ao vivo',
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
       'mcart.selected': 'Selecionado',
       'mcart.pay': 'Ir para o pagamento',
       'mcart.login': 'Entre para pagar',
@@ -1064,8 +926,8 @@
       'ma.noVideos': 'Ainda não há vídeos — as primeiras aulas estão a caminho.',
       'ma.noModules': 'Os módulos aparecerão aqui.',
       'ma.noChannels': 'O mentor ainda não abriu canais.',
-      'p6.cta': 'Solicite a sua vaga',
-      'p6.reassure': 'A inscrição vem primeiro. Se a sua inscrição foi aprovada, é aqui que a sua vaga é reservada.'
+      
+      
     }
   };
 

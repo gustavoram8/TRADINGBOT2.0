@@ -4470,28 +4470,16 @@ def _mentorship_gate():
 
 
 # ── Mentorship funnel ("Find New Ways to Improve") — step 1: the hook ──
+# 2026-12-13 (decisión del dueño): las 4 páginas de introducción se quitaron
+# del camino — para ver un precio había que pasar 6 páginas. Las direcciones
+# viejas siguen vivas y llevan a la oferta, así ningún enlace se rompe.
 @app.route('/improve')
+@app.route('/improve/mindset')
+@app.route('/improve/gap')
+@app.route('/improve/inside')
 def improve_intro():
     _mentorship_gate()
-    return render_template('improve.html')
-
-
-@app.route('/improve/mindset')
-def improve_mindset():
-    _mentorship_gate()
-    return render_template('improve_mindset.html')
-
-
-@app.route('/improve/gap')
-def improve_gap():
-    _mentorship_gate()
-    return render_template('improve_gap.html')
-
-
-@app.route('/improve/inside')
-def improve_inside():
-    _mentorship_gate()
-    return render_template('improve_inside.html')
+    return redirect(url_for('improve_plans'))
 
 
 # ── Mentorship funnel — step 5: how it works + "The Great Filter" (application) ──
@@ -4641,7 +4629,8 @@ def improve_apply():
     prefill_username = (current_user.username or '') if current_user.is_authenticated else ''
     return render_template('improve_apply.html',
                            prefill_email=prefill_email,
-                           prefill_username=prefill_username, prefill_name='')
+                           prefill_username=prefill_username, prefill_name='',
+                           enviada=request.args.get('enviada') == '1')
 
 
 @app.route('/improve/plans')
@@ -5779,7 +5768,7 @@ def improve_apply_submit():
         app.logger.warning('mentorship application email raised: %s', exc)
     # Unlocks /improve/plans (the offer) for this visitor — filter first, then prices.
     session['improve_applied'] = True
-    return jsonify({'ok': True, 'next': url_for('improve_plans')})
+    return jsonify({'ok': True, 'next': url_for('improve_apply', enviada=1)})
 
 
 def _current_giveaway():

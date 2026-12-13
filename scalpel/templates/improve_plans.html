@@ -24,7 +24,6 @@
         <button type="button" data-lang="fr">FR</button>
         <button type="button" data-lang="pt">PT</button>
       </div>
-      <a class="close" href="/improve/apply" data-i18n="nav.back">← Back</a>
       <a class="close app-home" href="/app" data-i18n="nav.backApp">← Back to app</a>
     </div>
   </header>
@@ -32,45 +31,17 @@
   <main class="stage">
     {% include "_ment_construccion.html" %}
     <div class="chapter plans-chapter">
-      <div class="eyebrow"><span class="num">05</span><span data-i18n="p6.eyebrow">The offer</span></div>
+      <!-- 2026-12-13 (decisión del dueño): el embudo de 6 páginas se volvió DOS.
+           Esta es la 1ª: gancho de dos líneas y los precios en la primera
+           pantalla. Los mentores y el formulario viven en la 2ª (/improve/apply). -->
+      <div class="eyebrow"><span data-i18n="p10.eyebrow">Tradeable mentoring</span></div>
 
-      <h2 class="ch-title" data-i18n-html="p6.title">Choose your <span class="accent">program.</span></h2>
+      <h2 class="ch-title" data-i18n-html="p10.title">Knowing what to do is not the same as <span class="accent">doing it.</span></h2>
 
       <div class="prose">
-        <p class="lead" data-i18n="p6.lead">Thanks for telling us where you are. These are the programs — what each includes, and what it costs.</p>
-        <p class="af-note" data-i18n="p6.langNote">Each 1-on-1 session is delivered in the languages shown on the mentor’s profile. The recorded classes and the rest of the content are delivered in Spanish and English only.</p>
+        <p class="lead" data-i18n="p10.lead">Two ways to work on that gap with active traders: at your own pace, or one on one on your own charts.</p>
       </div>
 
-      <!-- Los mentores (2026-12-11). 🔴 Cada dato de las viñetas tiene que ser
-           CIERTO y COMPROBABLE (se guardan los certificados de fondeo): una
-           presentación de un instructor es publicidad, y lo que diga se le
-           puede exigir. Nada de sumar tamaños de cuentas en una cifra grande. -->
-      <section class="pl-mentors">
-        <div class="wlabel" data-i18n="p8.label">Your mentors</div>
-        <div class="mentors">
-          <article class="mcard">
-            <h3 class="pl-name">Gabriel Celis</h3>
-            <div class="mlangs"><svg class="flag" viewBox="0 0 38 20" aria-label="US"><rect width="38" height="20" fill="#fff"/><rect y="0.000" width="38" height="1.538" fill="#b22234"/><rect y="3.076" width="38" height="1.538" fill="#b22234"/><rect y="6.152" width="38" height="1.538" fill="#b22234"/><rect y="9.228" width="38" height="1.538" fill="#b22234"/><rect y="12.304" width="38" height="1.538" fill="#b22234"/><rect y="15.380" width="38" height="1.538" fill="#b22234"/><rect y="18.456" width="38" height="1.538" fill="#b22234"/><rect width="15.2" height="10.77" fill="#3c3b6e"/></svg><svg class="flag" viewBox="0 0 30 20" aria-label="ES"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span data-i18n="p8.gLang">English · Spanish</span></div>
-            <div class="mspec" data-i18n="p8.gSpec">ICT · OTE (Optimal Trade Entry)</div>
-            <ul class="mfeat">
-            <li><span data-i18n="p8.g1">Five years in the markets.</span></li>
-            <li><span data-i18n="p8.g2">Started in Forex; today trades the Nasdaq and the S&amp;P 500.</span></li>
-            <li><span data-i18n="p8.g3">Teaches the 1-on-1 sessions in English and Spanish.</span></li>
-            </ul>
-          </article>
-          <article class="mcard">
-            <h3 class="pl-name">Mauro Ramírez</h3>
-            <div class="mlangs"><svg class="flag" viewBox="0 0 30 20" aria-label="ES"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span data-i18n="p8.mLang">Spanish</span></div>
-            <div class="mspec" data-i18n="p8.mSpec">ICT · IFVG (Inversion Fair Value Gaps)</div>
-            <ul class="mfeat">
-            <li><span data-i18n="p8.m1">A year and a half in the markets.</span></li>
-            <li><span data-i18n="p8.m2">Trades the Nasdaq and the S&amp;P 500.</span></li>
-            <li><span data-i18n="p8.m3">Teaches the 1-on-1 sessions in Spanish.</span></li>
-            </ul>
-          </article>
-        </div>
-        <p class="mnote" data-i18n="p8.note">The profiles above describe each instructor’s personal background and are provided for presentation purposes only. They do not represent or guarantee any future result, whether of the instructors or of the students.</p>
-      </section>
 
       <!-- Plan cards (2026-12-08): la oferta nueva tiene DOS productos.
            01 = curso grabado, pago único. 02 = mentoría 1/1 de una hora, que se
@@ -87,6 +58,7 @@
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a3">Lifetime access to this course, including the classes we add to it on the same subject matter. New courses or programmes on a different subject are not included and may be sold separately.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a4">Lifetime access to the private Tradeable community.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a5">Comments under every class and a question box to the mentors.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a6">Non-refundable payment: access to the course is immediate.</span></li>
           </ul>
           {% if ment_locked %}
           <button type="button" class="buy mlocked" disabled data-i18n="mlock.btn">🔒 Under construction</button>
@@ -105,12 +77,18 @@
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b3">Sessions happen during one specific week each month, with limited slots: you pick the day and time on the calendar.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b4">Lifetime access to the private Tradeable community — even with a single session.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b5">Sessions are delivered only in Spanish or English — in the language shown on the profile of the mentor you book.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b6">Cancel at least 24 hours in advance and the session is refunded.</span></li>
           </ul>
           <button type="button" class="buy" disabled data-i18n="p7.soon">Calendar coming soon</button>
         </section>
       </div>
-      <section class="pl-conds">
-        <h3 data-i18n="p9.title">Key conditions — please read before purchasing</h3>
+      <a class="pl-next" href="/improve/apply">
+        <span class="pl-next-t" data-i18n="p10.metTitle">Who teaches?</span>
+        <span class="pl-next-b"><span data-i18n="p10.metBtn">Meet the mentors</span> →</span>
+      </a>
+
+      <details class="pl-conds">
+        <summary data-i18n="p9.title">Key conditions — please read before purchasing</summary>
         <ul>
           <li data-i18n-html="p9.course"><b>Recorded course.</b> Access is personal and non-transferable, and the content is available for viewing on the platform only. Downloading, recording, reproducing or sharing it is not permitted.</li>
           <li data-i18n-html="p9.scope"><b>Course scope.</b> The payment covers this course and the classes added to it on the same subject matter. Tradeable determines which content constitutes a new course or programme on a different subject; such products are independent and may be sold separately. Content already included in your purchase is never withdrawn in order to be sold again.</li>
@@ -129,9 +107,8 @@
           <li data-i18n-html="p9.noprom"><b>No promise of results.</b> Sessions and classes are educational. Neither Tradeable nor the mentors guarantee any result, profit, or the passing of any evaluation.</li>
         </ul>
         <p class="pl-more"><span data-i18n="p9.more">These conditions summarise the Terms and Conditions, which govern in the event of any discrepancy.</span> <a href="/terms" target="_blank" rel="noopener" data-i18n="p9.link">Read the Terms and Conditions</a></p>
-      </section>
+      </details>
       <p class="reassure" data-i18n="p7.reassure">The Mentorship Program is exclusively educational in nature. Its content reflects the instructors’ personal experience in the markets and does not constitute financial, investment or trading advice, a personalized recommendation, or a trading signal. No result is promised or guaranteed. Trading involves a substantial risk of loss.</p>
-      <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div>
     </div>
   </main>
 

@@ -132,6 +132,38 @@ check('el carrito del curso abre, con PayPal y USDT para elegir',
       r.status_code == 200 and 'value="paypal"' in r.get_data(as_text=True)
       and 'value="crypto"' in r.get_data(as_text=True))
 
+# ── 1b · el programa en DOS páginas (2026-12-13, decisión del dueño) ───────
+print('── 1b · dos páginas')
+for viejo in ('/improve', '/improve/mindset', '/improve/gap', '/improve/inside'):
+    r = c.get(viejo)
+    check('%s lleva directo a la oferta' % viejo,
+          r.status_code == 302 and r.headers['Location'].endswith('/improve/plans'))
+check('la oferta: gancho nuevo, sin "gracias por contarnos" ni nota de idioma vieja',
+      'p10.title' in html and 'p6.lead' not in html and 'p6.langNote' not in html)
+check('los PRECIOS van antes que el enlace a los mentores',
+      html.index('class="pamt"') < html.index('href="/improve/apply"'))
+check('los mentores ya NO están en la oferta, solo el enlace',
+      'Gabriel Celis' not in html and 'p10.metBtn' in html)
+check('a la vista en las tarjetas: curso no reembolsable y 1/1 con 24 h',
+      'p7.a6' in html and 'p7.b6' in html)
+check('las condiciones siguen en la página, plegadas, con enlace a los T&C',
+      '<details class="pl-conds">' in html and 'p9.cancel' in html and 'href="/terms"' in html)
+h2 = c.get('/improve/apply').get_data(as_text=True)
+check('la 2ª página: mentores + formulario',
+      'Gabriel Celis' in h2 and 'Mauro Ramírez' in h2 and 'id="apply-form"' in h2)
+check('y sin repetir los programas ni el "panorama completo"',
+      'p5.prog1pay' not in h2 and 'p5.title' not in h2 and 'p5.langNote' not in h2)
+h3 = c.get('/improve/apply?enviada=1').get_data(as_text=True)
+check('tras enviar: confirmación y sin formulario',
+      'p11.doneTitle' in h3 and 'id="apply-form"' not in h3)
+_js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scalpel',
+                        'static', 'improve_i18n.js'), encoding='utf-8').read()
+import re as _re  # noqa: E402
+_pub = ' '.join(v for k, v in _re.findall(r"""['"]((?:p\d+|mco2?|mcart|mlock)\.[A-Za-z0-9_]+)['"]\s*:\s*['"]([^'"]*)""", _js))
+check('🔴 en las páginas públicas, ni rastro de mensualidad, $350 ni operativas en vivo',
+      _pub and not any(x in _pub for x in ('$350', '/ mes', '/ month', 'operativas en vivo',
+                                           'live trading', 'trading en direct', 'ao vivo')))
+
 # ── 2 · sin compra no hay nada ────────────────────────────────────────────
 print('── 2 · sin compra, puertas cerradas')
 r = c.get('/mentorship/area')
