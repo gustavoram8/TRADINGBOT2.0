@@ -7612,6 +7612,23 @@ def _safe_next(raw=None):
     return raw[:300]
 
 
+# 🔴 Freno a la fuerza bruta (13-dic: un atacante creó ~280 cuentas en una
+# tarde y probó el login y el código de verificación sin ningún límite). Se
+# cuenta POR CUENTA, no por IP: detrás de Cloudflare la IP no es de fiar, y
+# lo que hay que proteger es la cuenta. Los fallos viven en AuditEvent.
+LOGIN_FAIL_MAX = int(os.environ.get('LOGIN_FAIL_MAX', '10'))
+VERIFY_FAIL_MAX = 5
+RESEND_MAX_HOUR = 5
+FRENO_VENTANA = timedelta(minutes=15)
+
+
+def _fallos_recientes(tipo, user_id, ventana=FRENO_VENTANA):
+    desde = datetime.now(timezone.utc) - ventana
+    return AuditEvent.query.filter(AuditEvent.event_type == tipo,
+                                   AuditEvent.user_id == user_id,
+                                   AuditEvent.created_at >= desde).count()
+
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:
@@ -7627,6 +7644,10 @@ def login():
         remember = bool(request.form.get('remember'))
         user = (User.query.filter_by(email=identifier.lower()).first()
                 or User.query.filter_by(username=identifier).first())
+        # Cuenta con demasiados fallos recientes: ni se mira la contraseña
+        # (si se mirara, el bloqueo le diría al atacante cuándo acertó).
+        if user and _fallos_recientes('login_fail', user.id) >= LOGIN_FAIL_MAX:
+            return render_template('login.html', error='locked', next=destino)
         if user and user.check_password(password):
             # Banned accounts can never log in (admins are exempt).
             if user.is_banned and not user.is_admin:
@@ -7676,6 +7697,9 @@ def login():
             login_user(user, remember=remember)
             return _register_device_and_alert(
                 user, redirect(destino or url_for('welcome')))
+        if user:
+            record_audit_event('login_fail', user_id=user.id,
+                               detail='[%s]' % _client_ip(), success=False)
         return render_template('login.html', error='invalid', next=destino)
 
     return render_template('login.html', reset=request.args.get('reset'), next=destino,
@@ -8120,6 +8144,16 @@ def verify_email():
         if not user.verification_code or not expires or datetime.now(timezone.utc) > expires:
             return render_template('verify_email.html', email=user.email, error='expired')
         if code != user.verification_code:
+            record_audit_event('verify_fail', user_id=user.id,
+                               detail='[%s]' % _client_ip(), success=False)
+            if _fallos_recientes('verify_fail', user.id) >= VERIFY_FAIL_MAX:
+                # El código queda quemado: con 5 intentos por código, adivinar
+                # uno de un millón deja de ser una opción.
+                user.verification_code = None
+                user.verification_expires = None
+                db.session.commit()
+                return render_template('verify_email.html', email=user.email,
+                                       error='locked')
             return render_template('verify_email.html', email=user.email, error='invalid')
         # Success — activate and log in.
         user.email_verified = True
@@ -8147,6 +8181,15 @@ def resend_code():
         return redirect(url_for('login'))
     user = db.session.get(User, uid)
     if user and not user.email_verified:
+        hace_1h = datetime.now(timezone.utc) - timedelta(hours=1)
+        reenvios = AuditEvent.query.filter(
+            AuditEvent.event_type == 'email_verification',
+            AuditEvent.user_id == user.id,
+            AuditEvent.detail.like('%(resend)'),
+            AuditEvent.created_at >= hace_1h).count()
+        if reenvios >= RESEND_MAX_HOUR:
+            return render_template('verify_email.html', email=user.email,
+                                   error='too_many')
         code = _new_verification_code()
         user.verification_code = code
         user.verification_expires = datetime.now(timezone.utc) + timedelta(minutes=15)

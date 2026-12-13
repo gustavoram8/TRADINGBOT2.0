@@ -33,6 +33,10 @@
     {% endif %}
     {% if error == 'invalid' %}
       <div class="alert alert-error" data-i18n="ve.errInvalid">That code is incorrect. Please try again.</div>
+    {% elif error == 'locked' %}
+      <div class="alert alert-error" data-i18n="ve.errLocked">Too many incorrect codes. For your security this code no longer works — tap “Resend code” for a new one.</div>
+    {% elif error == 'too_many' %}
+      <div class="alert alert-error" data-i18n="ve.errTooMany">You've requested too many codes. Please wait an hour and try again.</div>
     {% elif error == 'expired' %}
       <div class="alert alert-error" data-i18n="ve.errExpired">That code expired. Tap “Resend code” for a new one.</div>
     {% endif %}
