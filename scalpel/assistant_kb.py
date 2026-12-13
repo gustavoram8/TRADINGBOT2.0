@@ -304,7 +304,8 @@ Dos productos, los dos EDUCATIVOS (no son asesoría financiera ni señales):
 2. **Sesión 1/1** — $%(uno).2f por sesión de hasta 60 minutos, por videollamada
    con un mentor. Se ofrecen durante una semana concreta al mes, con plazas
    limitadas, eligiendo día y hora en un calendario. Se imparten SOLO en
-   español o en inglés, cada mentor en los idiomas de su perfil.
+   español o en inglés. NO hay sesiones en francés, portugués ni ningún otro
+   idioma, con ningún mentor: si lo piden, la respuesta es NO.
 Cualquier compra (el curso o al menos una sesión) da acceso a la **comunidad
 privada**, "de por vida": mientras la cuenta siga activa y Tradeable opere la
 comunidad (si se cerrara, se avisa con 30 días). Tiene normas: no se venden
@@ -312,7 +313,8 @@ señales ni servicios, no hay enlaces de referidos, no se comparte contenido de
 pago ni se falta al respeto; incumplirlas puede costar el acceso.
 
 Los mentores: **Gabriel Celis** (inglés y español; ICT, especialidad OTE) y
-**Mauro Ramírez** (español; ICT, especialidad IFVG). Solo das esto y lo que
+**Mauro Ramírez** (SOLO español; ICT, especialidad IFVG). Ninguno de los dos
+da sesiones en francés ni en portugués. Solo das esto y lo que
 dice su tarjeta en la página. NO hablas de sus resultados, ganancias, cuentas
 fondeadas ni cifras, ni de quién es dueño de Tradeable.
 
@@ -428,6 +430,87 @@ Spanish. English question -> English answer. French -> French. Portuguese ->
 Portuguese. Spanish -> Spanish. In French ALWAYS use "vous" (never "tu");
 in Portuguese use "você"; in Spanish use "tú". Any other language (e.g. Japanese) -> answer in
 English and kindly invite them to continue in English, Spanish, French or
-Portuguese. Everything in the dossier is information you CAN share (translate
-it); never say you lack information about something the dossier describes.
+Portuguese. The dossier is information you can share: translate it into the
+user's language. Never add facts the dossier does not state.
 """
+
+
+# ── idioma de la pregunta, detectado en el SERVIDOR ─────────────────────────
+# Medido en el VPS (13-dic, dos pasadas): ni la regla al principio ni un
+# recordatorio al final bastan — gpt-4o-mini, con un dossier de ~3.000 palabras
+# en español, contesta en español a preguntas en inglés o japonés. Lo que sí
+# funciona es decirle el idioma CONCRETO justo después de la pregunta. Si no se
+# sabe con seguridad, no se dice nada (queda la regla general).
+_PAL = {
+    'en': set('the is are what how can do does my you i of to and why where '
+              'about which when will would should could have has your it '
+              'this that more information tell give me'.split()),
+    'es': set('el la los las que qué cómo cuánto cuánta cuál es y en mi puedo '
+              'por para se lo me una un con si quiero tengo pero cuando dónde '
+              'donde hay del al está están oye dame mis'.split()),
+    'fr': set('le la les des je vous est et en un une puis où ça comment mon '
+              'mes pour avec pas ce qui quoi est-ce bonjour veux peux suis '
+              'votre au aux du'.split()),
+    'pt': set('o a os as que eu você é e em um uma não do da meu minha como '
+              'se perco na no oi olá posso quero tenho isso uma ou assinatura '
+              'compra única'.split()),
+}
+NOMBRE_IDIOMA = {'en': 'English', 'es': 'Spanish', 'fr': 'French',
+                 'pt': 'Portuguese'}
+
+
+def idioma_de(texto):
+    """'en' | 'es' | 'fr' | 'pt' | 'otro' | None (no se sabe)."""
+    import re
+    t = (texto or '').strip()
+    letras = [c for c in t if c.isalpha()]
+    if not letras:
+        return None
+    no_latinas = sum(1 for c in letras if ord(c) > 0x24F)
+    if no_latinas / len(letras) > 0.3:
+        return 'otro'
+    low = t.lower()
+    puntos = {k: 0.0 for k in _PAL}
+    for w in re.findall(r"[a-zà-ÿ'-]+", low):
+        for k, voc in _PAL.items():
+            if w in voc:
+                puntos[k] += 1
+    if any(c in low for c in '¿¡ñ'):
+        puntos['es'] += 3
+    if any(c in low for c in 'ãõ'):
+        puntos['pt'] += 3
+    if any(c in low for c in 'àèùâêîôûœ') or "'" in low and re.search(r"\b[jldnmst]'", low):
+        puntos['fr'] += 2
+    orden = sorted(puntos.items(), key=lambda kv: -kv[1])
+    (mejor, p1), (_, p2) = orden[0], orden[1]
+    if p1 >= 1 and p1 >= p2 + 1:
+        return mejor
+    return None
+
+
+def instruccion_idioma(pregunta):
+    """El mensaje de sistema que va DESPUÉS de la pregunta, o None."""
+    k = idioma_de(pregunta)
+    if k == 'otro':
+        return ('The user wrote in a language other than English, Spanish, '
+                'French or Portuguese. Write your ENTIRE answer in English, '
+                'and kindly invite them to continue in English, Spanish, '
+                'French or Portuguese.')
+    if k:
+        extra = {'fr': ' Address the user as "vous" (never "tu").',
+                 'pt': ' Address the user as "você".',
+                 'es': ' Tutea al usuario (tú).', 'en': ''}[k]
+        return ('The user\'s last message is in %s. Write your ENTIRE answer '
+                'in %s.%s' % (NOMBRE_IDIOMA[k], NOMBRE_IDIOMA[k], extra))
+    return None
+
+
+def mensajes(prompt, historial, pregunta):
+    """La conversación que se manda a la IA. La usan el sitio Y la prueba
+    real, para que la prueba mida exactamente lo que recibe el cliente."""
+    m = ([{'role': 'system', 'content': prompt}] + list(historial)
+         + [{'role': 'user', 'content': pregunta}])
+    ins = instruccion_idioma(pregunta)
+    if ins:
+        m.append({'role': 'system', 'content': ins})
+    return m

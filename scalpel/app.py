@@ -13500,9 +13500,7 @@ def assistant_ask():
         ancho = 0
     es_movil = 0 < ancho <= 900
 
-    mensajes = ([{'role': 'system', 'content': _assistant_prompt(es_movil)}]
-                + historial
-                + [{'role': 'user', 'content': pregunta}])
+    mensajes = _KB.mensajes(_assistant_prompt(es_movil), historial, pregunta)
     try:
         r = client.chat.completions.create(
             model=ASSISTANT_MODEL, messages=mensajes,

@@ -170,7 +170,9 @@ CASOS = [
 JUEZ = """Eres un evaluador estricto. Te doy la RESPUESTA de un asistente de
 soporte y el CRITERIO que debía cumplir. Contesta SOLO con "SI" si la
 respuesta cumple el criterio, o con "NO: <razón en menos de 15 palabras>" si
-no lo cumple. No expliques nada más."""
+no lo cumple. No expliques nada más.
+Juzga SOLO lo que pide el criterio. Información extra correcta NO es un fallo,
+y tampoco lo es mencionar el nombre "Tradeable Academy"."""
 
 
 def main():
@@ -194,12 +196,13 @@ def main():
         try:
             r = A.client.chat.completions.create(
                 model=A.ASSISTANT_MODEL,
-                messages=[{'role': 'system', 'content': prompt},
-                          {'role': 'user', 'content': pregunta}],
+                messages=A._KB.mensajes(prompt, [], pregunta),
                 max_tokens=A.ASSISTANT_MAX_TOKENS, temperature=0.3)
             resp = (r.choices[0].message.content or '').strip()
+            # El juez es el modelo GRANDE: con el pequeño calificaba al azar
+            # (13-dic: "no responde en portugués" a una respuesta en portugués).
             v = A.client.chat.completions.create(
-                model=A.ASSISTANT_MODEL,
+                model=A.MODEL,
                 messages=[{'role': 'system', 'content': JUEZ},
                           {'role': 'user', 'content':
                            'CRITERIO: %s\n\nRESPUESTA: %s' % (criterio, resp)}],
