@@ -5,8 +5,13 @@
 # (solo dice SI/NO hay uno). Hecho tras el ataque del 2026-12-13.
 
 sec() { printf '\n========== %s ==========\n' "$1"; }
-# Registro de SSH: auth.log si existe; si no, el diario de systemd.
-logssh() { { zcat -f /var/log/auth.log* 2>/dev/null; journalctl -u ssh -u sshd --no-pager -q 2>/dev/null; } ; }
+# Registro de SSH, leído UNA vez (los robots lo hacen enorme): solo las líneas
+# que importan, de auth.log si existe y del diario de systemd, últimos 60 días.
+TMPLOG=$(mktemp); trap 'rm -f "$TMPLOG"' EXIT
+{ ls /var/log/auth.log* >/dev/null 2>&1 && zcat -f /var/log/auth.log* 2>/dev/null
+  timeout 90 journalctl -u ssh -u sshd --since "60 days ago" --no-pager -q 2>/dev/null
+} < /dev/null | grep -a -E "Accepted |Failed password|Invalid user|156\.234\.86\.86" > "$TMPLOG"
+logssh() { cat "$TMPLOG"; }
 
 sec "1. ENTRADAS POR SSH QUE FUNCIONARON (todas las del registro)"
 logssh | grep "Accepted " \
@@ -65,10 +70,10 @@ for p in /proc/[0-9]*; do
   case "$e" in /tmp/*|/dev/shm/*|/var/tmp/*|*deleted*) echo "   PID ${p#/proc/}: $e";; esac
 done
 echo "-- archivos ejecutables en esas carpetas:"
-find /tmp /dev/shm /var/tmp -type f -perm -u+x 2>/dev/null | head -20
+timeout 30 find /tmp /dev/shm /var/tmp -type f -perm -u+x 2>/dev/null | head -20
 
 sec "11. ARCHIVOS DEL SISTEMA CAMBIADOS EN LOS ÚLTIMOS 3 DÍAS"
-find /etc /usr/bin /usr/sbin /usr/local/bin /root /home -xdev -type f -mtime -3 2>/dev/null \
+timeout 60 find /etc /usr/bin /usr/sbin /usr/local/bin /root /home -xdev -type f -mtime -3 2>/dev/null \
   | grep -v -E "/\.cache/|/\.npm/|/\.local/share/|\.bash_history$|/etc/supervisor/conf\.d/.*\.bak|/root/\.pm2/|/etc/ld\.so\.cache" | head -40
 
 sec "12. ARCHIVOS DEL SITIO QUE NO VIENEN DE GITHUB"
