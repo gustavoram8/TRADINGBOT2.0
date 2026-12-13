@@ -36,22 +36,31 @@ def main():
     ap.add_argument('--hasta', required=True)
     ap.add_argument('--ids', default='', help='ids extra fuera de la ventana')
     ap.add_argument('--excepto', default='')
+    ap.add_argument('--quitar-admin', default='',
+                    help='ids de cuentas de ADMIN tomadas por el atacante: se les quita '
+                         'el admin y se banean')
     ap.add_argument('--aplicar', action='store_true')
     a = ap.parse_args()
     desde = datetime.strptime(a.desde, '%Y-%m-%d %H:%M')
     hasta = datetime.strptime(a.hasta, '%Y-%m-%d %H:%M')
     extra = {int(x) for x in a.ids.split(',') if x.strip()}
     excepto = {int(x) for x in a.excepto.split(',') if x.strip()}
+    quitar_admin = {int(x) for x in a.quitar_admin.split(',') if x.strip()}
 
     with A.app.app_context():
         U = A.User
         q = U.query.filter(U.created_at >= desde, U.created_at <= hasta).all()
-        q += [u for u in (A.db.session.get(U, i) for i in extra) if u]
+        q += [u for u in (A.db.session.get(U, i) for i in extra | quitar_admin) if u]
         victimas, vistos = [], set()
         for u in sorted(q, key=lambda u: u.id):
             if u.id in vistos or u.id in excepto:
                 continue
             vistos.add(u.id)
+            if u.is_admin and u.id in quitar_admin:
+                print('  ⚠️  #%s %s es ADMIN tomado por el atacante: se le QUITA el admin'
+                      % (u.id, u.username))
+                victimas.append(u)
+                continue
             if u.is_admin:
                 print('  ⛔ #%s %s es ADMIN: no se toca (revísalo a mano)' % (u.id, u.username))
                 continue
@@ -62,13 +71,23 @@ def main():
             print('  #%-5s %-22s %-36s plan=%s%s' % (u.id, (u.username or '')[:22],
                   (u.email or '').replace('\n', '\\n')[:36], u.plan,
                   ' (ya baneada)' if u.is_banned else ''))
+        cupones = A.PromoCode.query.filter(A.PromoCode.created_at >= desde,
+                                           A.PromoCode.created_at <= hasta,
+                                           A.PromoCode.active.is_(True)).all()
+        if cupones:
+            print('\nCupones creados en esa ventana que se DESACTIVAN: ' +
+                  ' · '.join('%r %s%%' % (c.code, c.discount_pct) for c in cupones))
         if not a.aplicar:
             print('\nNada cambiado. Revisa que no haya nadie real y repite con --aplicar.')
             return
 
         ahora = datetime.now(timezone.utc)
         n_fp = n_ped = n_res = n_foro = n_tok = 0
+        for c in cupones:
+            c.active = False
         for u in victimas:
+            if u.id in quitar_admin:
+                u.is_admin = False
             u.is_banned = True
             u.banned_at = u.banned_at or ahora
             u.ban_reason = MOTIVO
