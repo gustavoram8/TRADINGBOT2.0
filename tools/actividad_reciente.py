@@ -67,8 +67,9 @@ def main():
 
         print('\n== EVENTOS (logins, resets, admin, etc.) ==')
         E = A.AuditEvent
-        evs = (E.query.filter(E.created_at >= desde)
-               .order_by(E.created_at).limit(300).all())
+        # Los 300 MÁS RECIENTES (en orden de hora): lo nuevo es lo que importa.
+        evs = list(reversed(E.query.filter(E.created_at >= desde)
+                            .order_by(E.created_at.desc()).limit(300).all()))
         for e in evs:
             print('  %s  %-22s %s  %s' % (
                 str(e.created_at)[:19], e.event_type,

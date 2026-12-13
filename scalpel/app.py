@@ -7985,6 +7985,28 @@ def _kill_other_sessions(user, remember=False):
 
 # Máximo de cuentas nuevas por IP en 24 h. 0 = sin tope (ver register()).
 REGISTER_IP_MAX = int(os.environ.get('REGISTER_IP_MAX', '0'))
+# Correos DESECHABLES: el ataque del 2026-12-13 creó ~300 cuentas con buzones
+# de usar y tirar (mailinator, guerrillamail, euploading…) y example.com, que
+# ni siquiera recibe correo. Un cliente real no paga con un buzón que caduca en
+# una hora. Se pueden añadir más sin tocar código: env DOMINIOS_BLOQUEADOS
+# (separados por comas).
+DOMINIOS_DESECHABLES = {
+    'mailinator.com', 'guerrillamail.com', 'guerrillamail.net',
+    'guerrillamail.org', 'guerrillamail.biz', 'guerrillamail.de',
+    'guerrillamail.info', 'guerrillamailblock.com', 'sharklasers.com',
+    'grr.la', 'pokemail.net', 'spam4.me', 'euploading.com', 'yopmail.com',
+    'yopmail.net', '10minutemail.com', 'temp-mail.org', 'tempmail.com',
+    'tempmail.net', 'trashmail.com', 'dispostable.com', 'maildrop.cc',
+    'getnada.com', 'throwawaymail.com', 'fakeinbox.com', 'mintemail.com',
+    'emailondeck.com', 'tempail.com', 'mohmal.com', 'mailnesia.com',
+    'example.com', 'example.org', 'example.net',
+} | {d.strip().lower() for d in os.environ.get('DOMINIOS_BLOQUEADOS', '').split(',')
+     if d.strip()}
+
+
+def correo_desechable(email):
+    dom = (email or '').rsplit('@', 1)[-1].strip().lower()
+    return any(dom == d or dom.endswith('.' + d) for d in DOMINIOS_DESECHABLES)
 
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -8082,6 +8104,13 @@ def register():
         # Cloudflare — compartida por muchos visitantes — y un tope cerraría el
         # registro a clientes reales. Se enciende DESPUÉS de ese ajuste.
         ip = _client_ip()
+        if correo_desechable(email):
+            record_audit_event('register_blocked',
+                               detail=('desechable %s [%s]' % (email, ip))[:500],
+                               success=False)
+            return render_template('register.html', next=_safe_next(),
+                                   error='disposable', username=username,
+                                   email=email)
         if REGISTER_IP_MAX > 0:
             hace_24h = datetime.now(timezone.utc) - timedelta(hours=24)
             desde_ip = AuditEvent.query.filter(
