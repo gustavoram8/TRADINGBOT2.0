@@ -1579,6 +1579,10 @@ class MentorshipOrder(db.Model):
     tx_hash = db.Column(db.String(120), nullable=True)
     alerted_at = db.Column(db.DateTime, nullable=True)
     is_test = db.Column(db.Boolean, default=False, nullable=False)
+    # Prueba de la renuncia al desistimiento (curso grabado, 2026-12-13): el
+    # momento en que marcó la casilla de "acceso inmediato". Sin esta marca el
+    # "no hay reembolso" del curso no se sostiene en la UE.
+    waiver_at = db.Column(db.DateTime, nullable=True)
     user = db.relationship('User', backref='mentorship_orders')
 
 
@@ -5430,6 +5434,12 @@ def mentorship_checkout_create():
     # this is the server-side backstop). Send them back to review if missing.
     if request.form.get('terms_ok') != '1':
         return redirect(url_for('mentorship_checkout_review', sku=sku))
+    # Curso grabado = contenido digital que se entrega al pagar. La casilla de
+    # acceso inmediato + renuncia al desistimiento es obligatoria (respaldo
+    # server-side de la casilla `required`) y su hora queda en el pedido.
+    needs_waiver = spec['kind'] == 'library'
+    if needs_waiver and request.form.get('waiver_ok') != '1':
+        return redirect(url_for('mentorship_checkout_review', sku=sku))
 
     # One pending mentorship order at a time — don't let them pile up.
     existing = MentorshipOrder.query.filter_by(
@@ -5455,9 +5465,12 @@ def mentorship_checkout_create():
             label=spec['label'], price=float(spec['price']),
             status='pending', payment_method='manual')
         db.session.add(order)
+    if needs_waiver:
+        order.waiver_at = datetime.now(timezone.utc)
     db.session.commit()
     record_audit_event('mentorship_order_created', user_id=current_user.id,
-                        detail=f'{sku} ${order.price:.2f} (T&C accepted at checkout)')
+                        detail=f'{sku} ${order.price:.2f} (T&C accepted at checkout'
+                               + ('; immediate access + withdrawal waiver accepted' if needs_waiver else '') + ')')
 
     if method == 'paypal' and order.price > 0:
         url = _paypal_create_order(order, 'ment')
@@ -18353,7 +18366,8 @@ def _migrate_mentorship_area_columns():
                              ('pay_currency', 'VARCHAR(20)'),
                              ('tx_hash', 'VARCHAR(120)'),
                              ('alerted_at', 'TIMESTAMP'),
-                             ('is_test', 'BOOLEAN DEFAULT FALSE')],
+                             ('is_test', 'BOOLEAN DEFAULT FALSE'),
+                             ('waiver_at', 'TIMESTAMP')],
         'mentorship_message': [('image_path', 'VARCHAR(200)')],
         # 🔴 El PDF de Synapse. HOY la tabla nace completa (create_all la crea
         # entera la primera vez), así que esto no ejecuta nada — está aquí

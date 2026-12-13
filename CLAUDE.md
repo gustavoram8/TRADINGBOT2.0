@@ -894,7 +894,15 @@ la primera compra de una persona, que abandonó a mitad — como hace todo el mu
 
 ## Feature flags
 - **Prop Firm Scout:** construido pero DESACTIVADO (`SCOUT_ENABLED=False` en `app.py`). Reactivar solo si el usuario lo pide.
-- **Mentorship:** `MENTORSHIP_ENABLED` (env, default 0). Con flag off el funnel es admin-only (preview por URL).
+- **Mentorship:** `MENTORSHIP_ENABLED` (env, default 0) = se VE el programa (y la Secc. 20 de T&C + 2.7 de
+  Privacidad). `MENTORSHIP_SALES_OPEN` (default 0) = se puede pagar/reservar; cerrado → candados "en construcción".
+  Oferta (2026-12): curso grabado $100 pago único + 1/1 de 1 h $100 (semana fija al mes); cualquier compra da
+  comunidad "de por vida" (= mientras exista la cuenta y Tradeable la opere, aviso 30 días). Mentores: Gabriel
+  Celis (EN/ES, ICT·OTE, 5 años) y Mauro Ramírez (ES, ICT·IFVG, año y medio). Reglas del dueño en T&C Secc. 20:
+  cancelar ≥24 h = reembolso; tarde/sin aviso = prestada (reembolso a discreción); 15 min de espera; cancela el
+  mentor = reembolso; sesión que acaba antes = prestada; curso sin reembolso con casilla de renuncia al
+  desistimiento (`MentorshipOrder.waiver_at`); 1/1 solo ES/EN; nada de cifras de fondeo en las tarjetas.
+  `tools/test_mentorias.py` 70/70.
 
 ---
 

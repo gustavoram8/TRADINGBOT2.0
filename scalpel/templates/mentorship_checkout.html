@@ -65,6 +65,7 @@
           <li><span class="ic">✓</span><span data-i18n="p7.b1">A private one-hour online session with one of the mentors.</span></li>
           <li><span class="ic">✓</span><span data-i18n="p7.b2">Your charts, your trades and your doubts, reviewed together.</span></li>
           <li><span class="ic">✓</span><span data-i18n="p7.b4">Lifetime access to the private Tradeable community — even with a single session.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.b5">Sessions are delivered only in Spanish or English — in the language shown on the profile of the mentor you book.</span></li>
           {% endif %}
         </ul>
 
@@ -95,6 +96,14 @@
           <input type="checkbox" name="terms_ok" value="1" required />
           <span data-i18n-html="mco2.terms">I have read and accept the <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>, including the Mentorship Program terms.</span>
         </label>
+        {% if sku == 'course' %}
+        <!-- Renuncia al desistimiento (2026-12-13): sin ella el "no hay
+             reembolso" del curso no se sostiene para compradores de la UE. -->
+        <label class="mco2-terms">
+          <input type="checkbox" name="waiver_ok" value="1" required />
+          <span data-i18n="mco2.waiver">I request immediate access to the course and acknowledge that, once access is granted, I lose any right of withdrawal and the payment is non-refundable, to the extent permitted by applicable law.</span>
+        </label>
+        {% endif %}
         <button type="submit" class="cta"><span data-i18n="mco2.pay">Continue to payment</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </button>

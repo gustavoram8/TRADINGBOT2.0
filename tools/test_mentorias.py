@@ -147,6 +147,12 @@ check('sin aceptar T&C no avanza', r.status_code == 302
       and 'checkout' in r.headers['Location'] and 'paypal.test' not in r.headers['Location'])
 r = c.post('/mentorship/checkout/create',
            data={'sku': 'course', 'method': 'paypal', 'terms_ok': '1', 'price': '1'})
+check('🔴 curso sin la casilla de renuncia al desistimiento no avanza', r.status_code == 302
+      and 'paypal.test' not in r.headers['Location'], r.headers.get('Location'))
+with A.app.app_context():
+    check('y no crea pedido', A.MentorshipOrder.query.filter_by(user_id=UCURSO).count() == 0)
+r = c.post('/mentorship/checkout/create',
+           data={'sku': 'course', 'method': 'paypal', 'terms_ok': '1', 'waiver_ok': '1', 'price': '1'})
 check('manda a PayPal', r.status_code == 303 and 'paypal.test' in r.headers['Location'],
       r.headers.get('Location'))
 with A.app.app_context():
@@ -154,6 +160,7 @@ with A.app.app_context():
     OID = o.id
     check('🔴 al precio del SERVIDOR ($100), el "price" del cliente se ignora',
           o.price == 100.0 and o.kind == 'library', (o.price, o.kind))
+    check('🔴 el pedido guarda la hora de la renuncia (prueba ante una disputa)', o.waiver_at is not None)
 check('PayPal recibe $100.00 y la referencia ment-N',
       ESTADO['ultimo_pp']['purchase_units'][0]['amount']['value'] == '100.00'
       and ESTADO['ultimo_pp']['purchase_units'][0]['custom_id'] == 'ment-%d' % OID)
@@ -192,7 +199,7 @@ check('comunidad abierta', c.get('/api/ment/channels').status_code == 200)
 s = c.get('/api/ment/summary').get_json()
 check('el resumen dice course_access', s.get('course_access') is True, s)
 r = c.post('/mentorship/checkout/create',
-           data={'sku': 'course', 'method': 'paypal', 'terms_ok': '1'})
+           data={'sku': 'course', 'method': 'paypal', 'terms_ok': '1', 'waiver_ok': '1'})
 with A.app.app_context():
     n = A.MentorshipOrder.query.filter_by(user_id=UCURSO).count()
 check('🔴 comprar el curso otra vez NO cobra: lleva al área (%d pedido)' % n,
@@ -221,7 +228,7 @@ check('el resumen no le filtra ni una clase',
 print('── 6 · curso por USDT')
 k = cliente('cripto')
 r = k.post('/mentorship/checkout/create',
-           data={'sku': 'course', 'method': 'crypto', 'terms_ok': '1'})
+           data={'sku': 'course', 'method': 'crypto', 'terms_ok': '1', 'waiver_ok': '1'})
 check('manda a la factura cripto', r.status_code == 303
       and 'cripto.test' in r.headers['Location'], r.headers.get('Location'))
 with A.app.app_context():
@@ -325,7 +332,7 @@ check('🔴 el carrito escrito a mano devuelve a precios',
 with A.app.app_context():
     antes = A.MentorshipOrder.query.count()
 r = z.post('/mentorship/checkout/create',
-           data={'sku': 'course', 'method': 'paypal', 'terms_ok': '1'})
+           data={'sku': 'course', 'method': 'paypal', 'terms_ok': '1', 'waiver_ok': '1'})
 with A.app.app_context():
     despues = A.MentorshipOrder.query.count()
 check('🔴 y crear el pago a mano NO crea pedido ni va a PayPal',
@@ -333,16 +340,32 @@ check('🔴 y crear el pago a mano NO crea pedido ni va a PayPal',
 r = z.post('/api/improve/apply', json={'name': 'x'})
 check('🔴 la solicitud de 1/1 se rechaza (403 soon)',
       r.status_code == 403 and r.get_json().get('error') == 'soon')
-check('los términos de mentoría (Secc. 20, oferta vieja) siguen ocultos',
-      'terms.t20' not in z.get('/terms').get_data(as_text=True))
+t = z.get('/terms').get_data(as_text=True)
+check('🔴 la Secc. 20 NUEVA se ve aunque las ventas estén cerradas (la página de planes enlaza aquí)',
+      'terms.t20' in t and '20.11 Sessions' in t and 'thirty (30) minutes' not in t)
+check('la Secc. 20 dice que los 1/1 son solo en español o inglés',
+      'only in Spanish or English' in t)
+check('la Secc. 7 ya no habla de paquetes ni de 14 días para reagendar',
+      'package price' not in t and 'within fourteen (14) days' not in t)
+check('🔴 la Política de Privacidad declara la IP de los formularios (2.6) y la mentoría (2.7)',
+      'priv.b2x' in z.get('/privacy').get_data(as_text=True)
+      and 'priv.b2m' in z.get('/privacy').get_data(as_text=True))
 jefa = cliente('jefa')
 h = jefa.get('/improve/plans').get_data(as_text=True)
 check('el ADMIN ve el botón real y la nota de vista admin',
       'data-sku="course"' in h and 'mlock.admin' in h and 'mlock.title' not in h)
 check('y puede abrir el carrito', jefa.get('/mentorship/checkout?sku=course').status_code == 200)
 A.MENTORSHIP_SALES_OPEN = True
-check('con ventas abiertas, la Secc. 20 vuelve a los términos',
+check('con ventas abiertas, la Secc. 20 sigue en los términos',
       'terms.t20' in z.get('/terms').get_data(as_text=True))
+A.MENTORSHIP_ENABLED = False
+t = z.get('/terms').get_data(as_text=True)
+check('con el programa apagado, la Secc. 20 y su índice desaparecen',
+      'terms.t20' not in t and 'terms.toc20' not in t and 'terms.b7m' not in t)
+check('y la Privacidad muestra 2.6 (creadores) pero no 2.7',
+      'priv.b2x' in z.get('/privacy').get_data(as_text=True)
+      and 'priv.b2m' not in z.get('/privacy').get_data(as_text=True))
+A.MENTORSHIP_ENABLED = True
 
 print('\n%d/%d' % (PASS, PASS + FAIL))
 sys.exit(1 if FAIL else 0)

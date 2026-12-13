@@ -78,7 +78,7 @@
 
   <div class="eyebrow" data-i18n="terms.eyebrow">Legal</div>
   <h1 data-i18n="terms.h1">Terms &amp; Conditions</h1>
-  <div class="updated" data-i18n="terms.updated">Last updated: June 13, 2026</div>
+  <div class="updated" data-i18n="terms.updated">Last updated: December 13, 2026</div>
 
   <!-- LEGAL TODO: the business is not registered as a company yet. "Tradeable
        Academy" is the full name of the business and of the site; "Tradeable" is
@@ -129,7 +129,7 @@
       <li><a href="#s17" data-i18n="terms.toc17">General Provisions</a></li>
       <li><a href="#s18" data-i18n="terms.toc18">Contact</a></li>
       <li><a href="#s19" data-i18n="terms.toc19">Giveaways &amp; Prize Draws</a></li>
-      {% if mentorship_sales_open %}<li><a href="#s20" data-i18n="terms.toc20">Mentorship Program — Additional Terms</a></li>{% endif %}
+      {% if mentorship_enabled %}<li><a href="#s20" data-i18n="terms.toc20">Mentorship Program — Additional Terms</a></li>{% endif %}
     </ol>
   </div>
 
@@ -662,21 +662,20 @@
       bank or payment provider.
     </p>
   </div>
-  {% if mentorship_sales_open %}
-  <!-- Shelved with the mentorship programme. Lives OUTSIDE the translated b7
+  {% if mentorship_enabled %}
+  <!-- Mentorship refund exceptions. Lives OUTSIDE the translated b7
        body on purpose: the ES/FR/PT strings replace that body wholesale, so a
        clause gated only in the English HTML would leak back in other
        languages. As its own keyed block, the switch rules all four. -->
   <div data-i18n-html="terms.b7m">
   <p>
-      <strong>Exception — Meetings Cancelled by the Mentor:</strong> As described in
-      Section 20, if a scheduled one-to-one mentorship Meeting is cancelled by the mentor
-      and is not rescheduled by mutual agreement within fourteen (14) days of the
-      cancelled date, we will refund the amount you actually paid for each affected
-      Meeting — the package price divided by the number of Meetings in the package, or
-      the single-Meeting price for an individual purchase. This exception applies only to
-      Meetings cancelled by the mentor, never to Meetings missed, cancelled, or left
-      unused by the User.
+      <strong>Exceptions — Mentorship Program:</strong> Section 20 sets out the only
+      refunds available for the Mentorship Program: cancellation of a Session by you at
+      least twenty-four (24) hours before its scheduled start, cancellation of a Session
+      by the Mentor or by Tradeable, a Session that cannot take place because of a
+      problem attributable to Tradeable or the Mentor, and a booking declined by
+      Tradeable. The Course payment is non-refundable as described in Section 20.
+      Sessions missed, cancelled late, or left unused by the User are not refunded.
     </p>
   </div>
   {% endif %}
@@ -905,7 +904,7 @@
     <h2 data-i18n-html="terms.t12"><span class="sec-num">12.</span> Limitation of Liability</h2>
     <div data-i18n-html="terms.b12">
     <p>
-      TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL TRADEABLE, ITS OPERATORS, AFFILIATES, LICENSORS, OR SERVICE PROVIDERS BE
+      TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL TRADEABLE, ITS OPERATORS, INSTRUCTORS (INCLUDING MENTORS), AFFILIATES, LICENSORS, OR SERVICE PROVIDERS BE
       LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE, OR
       EXEMPLARY DAMAGES OF ANY KIND, INCLUDING BUT NOT LIMITED TO LOST PROFITS,
       LOSS OF DATA, LOSS OF GOODWILL, BUSINESS INTERRUPTION, OR ANY FINANCIAL LOSS,
@@ -944,7 +943,7 @@
     <div data-i18n-html="terms.b13">
     <p>
       You agree to defend, indemnify, and hold harmless Tradeable and its
-      operators, affiliates, and licensors from and against any and all claims,
+      operators, instructors (including Mentors), affiliates, and licensors from and against any and all claims,
       damages, losses, liabilities, costs, and expenses (including reasonable
       attorneys' fees) arising out of or related to: (a) your use of or access to
       the Service; (b) your violation of any provision of these Terms; (c) your
@@ -1224,114 +1223,250 @@
     </div>
   </div>
 
-  {% if mentorship_sales_open %}
-  <!-- SECTION 20 — shelved with the programme; the wording is preserved intact so
-       flipping MENTORSHIP_ENABLED back on restores it word for word. -->
+  {% if mentorship_enabled %}
+  <!-- SECTION 20 — Mentorship Program (rewritten 2026-12-13 for the course + 1-on-1
+       offer). Shown whenever the programme is visible, even while sales are closed:
+       the plans page links here, so the terms must be readable before anyone pays. -->
   <div class="section" id="s20">
     <h2 data-i18n-html="terms.t20"><span class="sec-num">20.</span> Mentorship Program — Additional Terms</h2>
     <div data-i18n-html="terms.b20">
     <p>
-      In addition to the subscription plans described in Section 5, Tradeable offers an
-      optional mentorship program with two separate products: (a) a monthly subscription
-      to a private members area of pre-recorded classes and live-trading content (the
-      "Classes Program"), and (b) private one-to-one online meetings, sold individually
-      or in monthly packages of three (3) or six (6) meetings ("Meetings"). This Section
-      applies to any mentorship purchase and supplements the rest of these Terms, which
-      remain fully applicable — including Section 2 (educational nature; no financial
-      advice), Section 7 (refunds), Section 8 (intellectual property) and Section 11
-      (disclaimers).
+      <strong>20.1 Scope and precedence.</strong> In addition to the plans described in
+      Section 5, Tradeable offers an optional Mentorship Program consisting of two
+      separate products: (a) a recorded course (the "Course"); and (b) private one-to-one
+      online sessions with an instructor ("Sessions"). The purchase of either product
+      also gives access to a private members community (the "Community"). This Section
+      supplements the rest of these Terms, which remain fully applicable — including
+      Section 2 (educational nature), Section 8 (intellectual property), Section 10
+      (termination), Section 11 (disclaimers) and Section 12 (limitation of liability).
+      In the event of any conflict between this Section and any other Section in
+      relation to the Mentorship Program, this Section prevails. The summary of key
+      conditions displayed on the Mentorship Program pages is provided for information;
+      where it differs from these Terms, these Terms prevail.
     </p>
     <div class="callout warn">
       <p>
-        <strong>Mentors are educators, not advisors.</strong> Mentorship content is
-        delivered by one or more instructors ("mentors") engaged by Tradeable. Mentors
-        teach from their own personal experience in the markets. They are not registered
-        investment advisors, broker-dealers, or regulated financial professionals, and
-        nothing in the mentorship — classes, live sessions, backtests, community
-        discussion, or one-to-one Meetings — is financial advice, a personalized
-        recommendation, a trade signal, or a promise or guarantee of profitability or
-        results. Whether to apply anything taught is solely your decision and your
-        responsibility; any trading decisions, deposits, losses, or other financial
-        consequences remain entirely your own.
+        <strong>20.2 Educational nature — Mentors are educators, not advisers.</strong>
+        The Mentorship Program is exclusively educational. It is delivered by instructors
+        engaged by Tradeable ("Mentors"), who teach on the basis of their own personal
+        experience in the markets. Mentors are not registered investment advisers,
+        brokers, portfolio managers or regulated financial professionals in any
+        jurisdiction, and they act on behalf of Tradeable, not as your advisers. Nothing
+        in the Mentorship Program — classes, Sessions, Community discussion, answers to
+        questions or any other material — constitutes financial, investment, tax or
+        trading advice, a personalised recommendation, a trading signal, or an offer or
+        solicitation to buy or sell any financial instrument. Mentors do not provide
+        signals, do not tell you which trades to take, do not trade, operate or manage
+        any account on your behalf, and do not request or accept access to your trading,
+        brokerage, evaluation (prop-firm) or exchange accounts. Any reference by a Mentor
+        to their own trades, results, accounts or experience is illustrative and
+        biographical, is not representative of typical results, and is not a promise
+        that you will obtain similar results. Every trading decision, and any resulting
+        loss, is yours alone.
       </p>
     </div>
     <p>
-      <strong>The Classes Program.</strong> An active Classes Program subscription gives
-      you access, twenty-four hours a day, to a private members area that includes: a
-      pre-recorded trading course from beginner level onward (theory, methodologies, and
-      trading psychology), recorded real-trade breakdowns, recorded backtests, and a
-      private members community hosted both inside the Service and on Discord (the same
-      community in two places). Additional content may be added over time at our
-      discretion. The members area may also include <strong>occasional live trading
-      sessions</strong>: these are provided with no committed schedule, no guaranteed
-      frequency, and no guarantee of live attendance — the mentor may stream through a
-      third-party platform or publish a recording of the session, at their discretion,
-      and the absence of live sessions during any given period is not a service failure
-      and does not entitle you to any refund or credit.
+      <strong>20.3 No guarantee of results.</strong> Neither Tradeable nor the Mentors
+      promise or guarantee any level of knowledge or skill, profitability, income, the
+      passing of any evaluation or funded-account challenge, or any other outcome.
+      Results depend on factors beyond our control, including your own effort,
+      judgement, discipline, capital and market conditions.
     </p>
     <p>
-      <strong>Access ends with the subscription; streaming only.</strong> Classes
-      Program content is available for on-demand viewing inside the members area only,
-      and only while your subscription is active. Content cannot be downloaded or saved
-      locally, and no license to retain it is granted. When your paid period ends
-      without a new payment, your access to the members area and everything in it ends;
-      purchasing the subscription again restores access. Downloading, recording,
-      screen-capturing, reproducing, or redistributing mentorship content by any means
-      is prohibited, constitutes a material breach of Section 8, and may result in
-      immediate termination under Section 10 without refund.
+      <strong>20.4 Mentor profiles; your counterparty.</strong> The Mentor profiles
+      displayed in the Service describe each Mentor's personal background, as of the date
+      of publication, for presentation purposes only. Your contract is exclusively with
+      Tradeable: Mentors are not parties to these Terms and assume no personal obligation
+      towards you, and, to the extent permitted by law, any claim relating to the
+      Mentorship Program shall be brought solely against Tradeable. The Mentors who form
+      part of the Program may change over time; the purchase of a Session gives you no
+      right to any particular Mentor beyond the Session you have booked. Tradeable never
+      requests payment outside the checkout of the Service. Any arrangement, payment or
+      communication that you enter into directly with a Mentor outside the Service is not
+      a Tradeable product, is not governed by these Terms, and is not Tradeable's
+      responsibility.
     </p>
     <p>
-      <strong>Meetings — booking and availability.</strong> Meetings are private,
-      one-to-one video sessions of thirty (30) minutes, held through a third-party video
-      platform chosen by the mentor at no additional platform cost to you. Meetings and
-      Meeting packages can only be purchased while scheduling availability exists on the
-      published calendar; when no availability exists, Meeting purchases are unavailable
-      until availability opens again. Each Meeting is booked for a specific date and
-      time.
+      <strong>20.5 The Course — content and scope.</strong> The Course consists of
+      recorded classes on the strategy, mindset and risk management taught by the
+      Mentors, together with the tools offered in the members area (such as comments,
+      notes and a question box). Your purchase covers the Course as it exists at the time
+      of purchase and the classes that Tradeable later adds to it on the same subject
+      matter. Tradeable may, at its sole discretion, update, reorganise, re-record or
+      replace classes in order to keep the Course accurate and current, provided that the
+      overall subject matter of the Course is maintained. Tradeable alone determines
+      whether new content forms part of the Course or constitutes a new and independent
+      course, programme or product on a different subject; such new products are not
+      included in your purchase and may be offered for a separate price. Content already
+      included in the Course at the time of your purchase will not be withdrawn from the
+      Course in order to be sold again as a separate product. Questions submitted through
+      the question box or in comments are answered at the Mentors' discretion; no answer,
+      and no response time, is guaranteed.
     </p>
     <p>
-      <strong>Meetings — duration and attendance.</strong> A Meeting ends no later than
-      thirty (30) minutes after its scheduled start time. Arriving late consumes your
-      own Meeting time. A Meeting missed for any reason attributable to the User —
-      including scheduling conflicts, emergencies, late arrival, connection or device
-      failures, or platform incompatibility on the User's side — is considered delivered
-      and is not refunded, credited, or rescheduled. Meetings included in a package that
-      go unused are likewise the User's sole responsibility. If both participants agree
-      that the session is complete before the thirty minutes are up, the Meeting is
-      considered fully delivered, with no partial credit or refund. Any extension beyond
-      thirty minutes is a courtesy at the mentor's sole discretion, never creates an
-      obligation or precedent, and can never generate any additional charge.
+      <strong>20.6 Course — personal access, streaming only.</strong> Course content is
+      available for on-demand viewing within the members area only. It may not be
+      downloaded, saved, recorded, screen-captured, reproduced, shared or redistributed
+      by any means, and access may not be shared with any other person. Any such conduct
+      is a material breach of Section 8 and may result in the immediate termination of
+      access under Section 10, without refund.
     </p>
     <p>
-      <strong>Meetings cancelled by the mentor.</strong> If the mentor cancels a
-      scheduled Meeting, you and the mentor may reschedule it by mutual agreement. If it
-      has not been rescheduled within fourteen (14) days of the cancelled date, we will
-      refund the amount you actually paid for each affected Meeting, as described in
-      Section 7. This is the only refund contemplated for the mentorship program besides
-      the technical-failure exception in Section 7; all other mentorship purchases are
-      final.
+      <strong>20.7 Course — one-time payment; immediate access; no right of
+      withdrawal.</strong> The Course is sold for a single one-time payment and does not
+      renew. Because access is granted immediately upon confirmation of payment, at
+      checkout you must expressly request immediate access and acknowledge that, once
+      access is granted, you lose any right of withdrawal; the time of that
+      acknowledgement is recorded with your order. Accordingly, and to the extent
+      permitted by applicable law, the Course payment is final and non-refundable,
+      including in cases of dissatisfaction with the content, change of mind or non-use.
+      You are responsible for reviewing the description of the Course content before
+      purchasing.
     </p>
     <p>
-      <strong>Languages.</strong> Mentorship content — classes, live sessions, community
-      activity, and Meetings — is delivered in Spanish and/or English, at the mentor's
-      discretion. We do not guarantee that any specific piece of content is available in
-      both languages, and mentorship content is not offered in French, Portuguese, or
-      any other language. If subtitles or translations are ever provided, they are a
-      courtesy and not a commitment.
+      <strong>20.8 Meaning of "lifetime" access.</strong> Where the Service describes
+      access to the Course or to the Community as "lifetime", this means access for as
+      long as (a) your account remains active and has not been terminated under
+      Section 10, and (b) Tradeable continues to operate the Course or the Community, as
+      applicable. Tradeable may permanently discontinue the Course or the Community; if
+      it does so, it will give you at least thirty (30) days' prior notice. "Lifetime"
+      never refers to the lifetime of the User, nor does it guarantee any minimum period
+      of operation.
     </p>
     <p>
-      <strong>Third-party platforms.</strong> The Discord community, video-conferencing
-      tools, and any streaming platforms used for the mentorship program are third-party
-      services governed by their own terms and policies. We do not control them and are
-      not responsible for their availability, security, failures, or any charges they
-      may impose, consistent with Section 11.
+      <strong>20.9 Sessions — nature and booking.</strong> A Session is a private
+      one-to-one online video session with a Mentor, lasting up to sixty (60) minutes,
+      held through a third-party video-conferencing platform chosen by Tradeable or the
+      Mentor, at no additional platform cost to you. Sessions are offered only during the
+      periods and in the time slots that Tradeable publishes, which are limited;
+      Tradeable is under no obligation to offer Sessions in any particular month or with
+      any particular Mentor. Each Session is booked for a specific date and time, shown
+      together with its time zone; you are responsible for checking it against your local
+      time. Tradeable may ask you for information about your experience and objectives in
+      order to prepare the Session, and may decline a booking at its discretion before
+      the Session takes place, in which case any amount paid for it is refunded in full.
+      Each payment covers one Session. Sessions are personal, may not be transferred to
+      another person, and have no cash value.
     </p>
     <p>
-      <strong>Payment; no automatic renewal; eligibility.</strong> All mentorship
-      purchases are one-time payments processed as described in Section 5 — nothing
-      renews automatically. Monthly mentorship products simply end at the close of the
-      period you paid for unless you choose to purchase again. The mentorship program is
-      available only to users who are eighteen (18) years of age or older.
+      <strong>20.10 Sessions — languages.</strong> Sessions are delivered
+      <strong>only in Spanish or English</strong>, and each Mentor delivers them only in
+      the language or languages shown on their profile. Before booking, you must confirm
+      that you are able to follow a Session in the language of the Mentor you choose. The
+      language of a Session is not grounds for a refund, a rescheduling or any claim, and
+      no interpretation, translation or subtitling is provided.
+    </p>
+    <p>
+      <strong>20.11 Sessions — duration and early completion.</strong> A Session ends no
+      later than sixty (60) minutes after its scheduled start time. Sixty minutes is a
+      maximum, not a guaranteed amount of time. If the topics you raise have been covered
+      before that time, the Mentor may close the Session, and the Session is deemed fully
+      delivered: unused minutes are not refunded, credited or carried over to any other
+      Session, and the Mentor is under no obligation to continue. Any extension beyond
+      sixty minutes is a courtesy at the Mentor's sole discretion, creates no obligation
+      or precedent, and never generates any additional charge.
+    </p>
+    <p>
+      <strong>20.12 Sessions — cancellation by the User, non-attendance and late
+      arrival.</strong> You may cancel a booked Session by writing to our support contact
+      (Section 18), or through any means provided for that purpose in the Service, at
+      least twenty-four (24) hours before its scheduled start; in that case the amount
+      paid for the Session is refunded in full. If the cancellation is received less than
+      twenty-four (24) hours before the scheduled start, or if you do not attend without
+      prior notice, the Session is deemed delivered and is neither refunded nor
+      rescheduled; Tradeable may nevertheless, at its sole discretion and on an
+      exceptional basis, grant a refund, and doing so in one case creates no obligation
+      to do so in any other. The Mentor will wait up to fifteen (15) minutes after the
+      scheduled start; if you have not joined by then, the Session is treated as a
+      non-attendance without notice. If you join within those fifteen minutes, the
+      Session still ends at its originally scheduled time.
+    </p>
+    <p>
+      <strong>20.13 Sessions — cancellation by the Mentor or by Tradeable.</strong> If a
+      Session is cancelled by the Mentor or by Tradeable, the amount you paid for that
+      Session is refunded in full. That refund is your sole remedy for the cancellation,
+      and no further compensation is due.
+    </p>
+    <p>
+      <strong>20.14 Sessions — technical issues.</strong> You are responsible for having a
+      stable internet connection and a compatible device, with a working microphone and,
+      where needed, camera. Problems attributable to your own connection, device,
+      software or environment do not give rise to any refund, rescheduling or extension.
+      If a Session cannot take place, or is materially interrupted, because of a problem
+      attributable to Tradeable or to the Mentor, Tradeable will, at its choice,
+      reschedule the Session or refund the amount paid for it.
+    </p>
+    <p>
+      <strong>20.15 Sessions — conduct.</strong> You must behave respectfully during a
+      Session. The Mentor may end a Session immediately, and it will be deemed delivered
+      without refund, if you behave abusively, harass or threaten the Mentor, or
+      repeatedly insist on receiving signals, specific trade recommendations or any
+      service excluded under Section 20.2.
+    </p>
+    <p>
+      <strong>20.16 Recording.</strong> Tradeable does not record Sessions as standard. A
+      Session may be recorded only with the prior express consent of both you and the
+      Mentor, and any recording will be handled in accordance with the Privacy Policy.
+      You may not record, capture or broadcast a Session, in whole or in part, without the
+      Mentor's prior express consent, nor publish or distribute any part of it.
+    </p>
+    <p>
+      <strong>20.17 Materials you share.</strong> Charts, screenshots and other materials
+      you share during a Session or in the Community remain yours. You grant Tradeable and
+      the Mentors a limited, non-exclusive, royalty-free licence to view and use them
+      solely to deliver the Session or operate the Community. You must not share personal
+      data of third parties, account credentials, or materials you are not entitled to
+      share.
+    </p>
+    <p>
+      <strong>20.18 The Community.</strong> The purchase of the Course or of at least one
+      Session gives access to the Community, for "lifetime" as defined in Section 20.8.
+      The Community is a space for educational discussion among members and is moderated
+      by Tradeable. Messages and images you post are visible to other members and may be
+      reviewed by automated moderation tools. In the Community you must not: (a) offer,
+      sell or promote signals, copy-trading, account management, paid groups, courses or
+      any other product or service; (b) post referral or affiliate links or solicit
+      members; (c) share content from the Course or any other paid content; (d) harass,
+      insult, threaten or discriminate against any person; (e) share personal data of
+      others; or (f) post unlawful, misleading or off-topic content, including any
+      statement that promises or guarantees profits. Tradeable may remove any content and
+      may suspend or withdraw access to the Community for breach of these rules, without
+      refund. Opinions expressed by members are their own and are not endorsed by
+      Tradeable. Course content and Community activity are delivered in Spanish and/or
+      English.
+    </p>
+    <p>
+      <strong>20.19 Payment disputes.</strong> If you open a chargeback, payment dispute
+      or claim with your bank or payment provider in relation to any Mentorship Program
+      purchase, Tradeable may suspend your access to every benefit of the Mentorship
+      Program — the Course, the Community and any booked Session — until the matter is
+      resolved. If the dispute is resolved in Tradeable's favour, access is restored. If
+      the payment is reversed, access to the products it paid for ends permanently, and
+      Tradeable may terminate your account under Section 10. We ask you to contact us
+      before opening any dispute (Section 5).
+    </p>
+    <p>
+      <strong>20.20 Refunds — exhaustive list.</strong> The refunds described in this
+      Section — cancellation by the User at least twenty-four (24) hours in advance,
+      cancellation by the Mentor or by Tradeable, technical problems attributable to
+      Tradeable or to the Mentor, and bookings declined by Tradeable — together with the
+      exceptions in Section 7, are the only refunds available for the Mentorship Program,
+      without prejudice to any non-waivable right granted to you by the law of the
+      country where you habitually reside. Refunds are made by the original payment
+      method within the period stated in Section 7.
+    </p>
+    <p>
+      <strong>20.21 Third-party platforms.</strong> Video-conferencing tools and any other
+      third-party platforms used for the Mentorship Program are governed by their own
+      terms and policies. We do not control them and are not responsible for their
+      availability, security or failures, nor for any charges they may impose, consistent
+      with Section 11.
+    </p>
+    <p>
+      <strong>20.22 Payment; eligibility.</strong> All Mentorship Program purchases are
+      one-time payments processed as described in Section 5; nothing renews
+      automatically. The Mentorship Program is available only to users who are eighteen
+      (18) years of age or older.
     </p>
   </div>
   </div>
