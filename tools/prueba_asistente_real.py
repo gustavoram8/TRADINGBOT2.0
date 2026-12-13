@@ -21,6 +21,51 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', 'scalpel'))
+
+
+def _clave_de_supervisor():
+    """En el VPS la clave de la IA vive SOLO en la línea `environment=` de
+    supervisor (ni en la shell ni en scalpel/.env). Sin esto la prueba caía al
+    backend gratuito viejo y daba 'Connection error' en todo, mientras el sitio
+    sí usaba el de pago. Se copia la clave al entorno de este proceso; nunca se
+    imprime."""
+    if os.environ.get('OPENAI_API_KEY'):
+        return
+    import glob
+    for ruta in sorted(glob.glob('/etc/supervisor/conf.d/*.conf')):
+        try:
+            texto = open(ruta, encoding='utf-8', errors='replace').read()
+        except Exception:
+            continue
+        lineas = texto.split('\n')
+        for i, ln in enumerate(lineas):
+            if not ln.strip().lower().startswith('environment='):
+                continue
+            bloque = ln.split('=', 1)[1]
+            j = i + 1
+            while j < len(lineas) and lineas[j][:1] in (' ', '\t'):
+                bloque += lineas[j]
+                j += 1
+            trozo, comilla = '', ''
+            for ch in bloque + ',':
+                if comilla:
+                    if ch == comilla:
+                        comilla = ''
+                    else:
+                        trozo += ch
+                elif ch in '"\'':
+                    comilla = ch
+                elif ch == ',':
+                    k, _, val = trozo.partition('=')
+                    if k.strip() == 'OPENAI_API_KEY' and val.strip():
+                        os.environ['OPENAI_API_KEY'] = val.strip()
+                        return
+                    trozo = ''
+                else:
+                    trozo += ch
+
+
+_clave_de_supervisor()
 import app as A  # noqa: E402
 
 # (pregunta, qué tiene que hacer la respuesta)
