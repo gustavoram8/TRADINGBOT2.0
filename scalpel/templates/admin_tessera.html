@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tradeable Academy — Chats de Tessera</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ estatico('auth.css') }}" />
+  <style>
+    body { display:block; padding:0; min-height:100vh; }
+    .admin-nav { display:flex; align-items:center; justify-content:space-between;
+      padding:16px 28px; border-bottom:1px solid var(--border); }
+    /* Mismo par de reglas que admin.html: en oscuro invert vuelve blancas las
+       letras del logo transparente; en claro se queda tal cual. */
+    .admin-nav img { height:34px; filter:invert(1); mix-blend-mode:lighten; }
+    body.light .admin-nav img { filter:none; mix-blend-mode:multiply; }
+    .admin-nav .left { display:flex; align-items:center; gap:12px; }
+    .admin-nav .badge { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+      color:var(--accent); border:1px solid var(--border2); border-radius:14px; padding:3px 10px; }
+    .admin-nav a { font-size:12.5px; font-weight:600; color:var(--muted); text-decoration:none;
+      border:1px solid var(--border2); padding:7px 15px; border-radius:18px; margin-left:8px; }
+    .admin-nav a:hover { color:var(--text); border-color:var(--accent); }
+    .admin-wrap { max-width:1000px; margin:0 auto; padding:26px 24px 80px; }
+    h1 { font-size:22px; font-weight:800; margin-bottom:4px; }
+    .lede { color:var(--muted); font-size:13.5px; margin-bottom:20px; }
+
+    .searchbar { display:flex; gap:9px; margin-bottom:24px; }
+    .searchbar input { flex:1; background:var(--surface); border:1px solid var(--border2);
+      border-radius:10px; color:var(--text); font:inherit; font-size:14px; padding:12px 15px; }
+    .searchbar input:focus { outline:none; border-color:var(--accent); }
+    .searchbar button { font:inherit; font-size:13.5px; font-weight:700; cursor:pointer;
+      background:var(--accent); color:#fff; border:0; border-radius:10px; padding:12px 22px; }
+
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px;
+      padding:20px 22px; margin-bottom:16px; }
+    .card h2 { font-size:13px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+      color:var(--muted); margin-bottom:14px; }
+
+    .filtros { display:grid; grid-template-columns:2fr 1fr 1fr auto; gap:9px; margin-bottom:10px; }
+    .filtros input { background:var(--surface); border:1px solid var(--border2); border-radius:10px;
+      color:var(--text); font:inherit; font-size:14px; padding:11px 13px; min-width:0; }
+    .filtros input:focus { outline:none; border-color:var(--accent); }
+    .filtros button { font:inherit; font-size:13.5px; font-weight:700; cursor:pointer;
+      background:var(--accent); color:#fff; border:0; border-radius:10px; padding:11px 20px; }
+    .filtros label { display:block; font-size:11px; color:var(--muted); text-transform:uppercase;
+      letter-spacing:.06em; margin-bottom:4px; }
+    .meta { color:var(--muted); font-size:12.5px; margin:6px 0 18px; }
+    .aviso { color:#e0244a; font-weight:700; font-size:13.5px; margin-bottom:14px; }
+    .chat { background:var(--card); border:1px solid var(--border); border-radius:12px;
+      padding:14px 18px; margin-bottom:12px; }
+    .chat .cab { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--muted);
+      font-family:'JetBrains Mono',monospace; margin-bottom:9px; }
+    .chat .cab a { color:var(--accent); text-decoration:none; }
+    .chat .q, .chat .a { font-size:13.5px; line-height:1.6; white-space:pre-wrap; word-break:break-word; }
+    .chat .q { font-weight:700; margin-bottom:7px; }
+    .chat .a { color:var(--text); border-left:3px solid var(--border2); padding-left:11px; }
+    .chat .lbl { font-size:10.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+      color:var(--muted); margin-right:6px; }
+    .empty { color:var(--muted); font-size:13.5px; padding:26px 4px; text-align:center; }
+    @media (max-width:700px) { .filtros { grid-template-columns:1fr 1fr; }
+      .filtros .uq { grid-column:1 / -1; } .filtros button { grid-column:1 / -1; } }
+  </style>
+</head>
+<body>
+  <script>
+    (function(){ try { if (localStorage.getItem('scalpel_theme') !== 'dark') document.body.classList.add('light'); }
+      catch(e) { document.body.classList.add('light'); } })();
+  </script>
+
+  <nav class="admin-nav">
+    <div class="left">
+      <img src="/static/logo_t.png" alt="Tradeable" onerror="this.style.display='none';" />
+      <span class="badge">Tessera</span>
+    </div>
+    <div class="links">
+      <a href="/admin">← Panel</a>
+      <a href="/app">Abrir app →</a>
+    </div>
+  </nav>
+
+  <div class="admin-wrap">
+    <h1>💬 Chats de Tessera</h1>
+    <p class="lede">Lo que cada usuario le preguntó al asistente y lo que respondió, palabra por palabra.
+      Sirve para comprobar un "Tessera me dijo…". Se guardan {{ dias }} días y luego se borran solos.
+      Horas en UTC.</p>
+
+    <form class="filtros" method="get" action="/admin/tessera">
+      <div class="uq"><label>Usuario, correo o id</label>
+        <input name="q" value="{{ q }}" placeholder="vacío = todos" autocomplete="off" /></div>
+      <div><label>Desde</label><input type="date" name="desde" value="{{ desde }}" /></div>
+      <div><label>Hasta</label><input type="date" name="hasta" value="{{ hasta }}" /></div>
+      <div><label>&nbsp;</label><button type="submit">Buscar</button></div>
+    </form>
+    {% if aviso %}<div class="aviso">{{ aviso }}</div>{% endif %}
+    <div class="meta">{{ total }} {{ 'conversación' if total == 1 else 'conversaciones' }}{% if total > filas|length %} · se muestran las {{ filas|length }} más recientes (acota las fechas para ver más){% endif %}</div>
+
+    {% for f in filas %}
+    <div class="chat">
+      <div class="cab">
+        <span>{{ f.created_at.strftime('%Y-%m-%d %H:%M') }} UTC</span>
+        {% if f.user_id %}<a href="/admin/tessera?q={{ f.user_id }}">{{ nombres.get(f.user_id, '#%d' % f.user_id) }} (id {{ f.user_id }})</a>{% endif %}
+        {% if f.lang %}<span>idioma: {{ f.lang }}</span>{% endif %}
+        <span>#{{ f.id }}</span>
+      </div>
+      <div class="q"><span class="lbl">Pregunta</span>{{ f.question }}</div>
+      <div class="a"><span class="lbl">Tessera</span>{{ f.answer }}</div>
+    </div>
+    {% else %}
+    <div class="empty">No hay conversaciones con esos filtros.</div>
+    {% endfor %}
+  </div>
+</body>
+</html>

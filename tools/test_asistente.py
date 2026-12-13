@@ -261,5 +261,63 @@ check('con la oferta encendida la explica con su %', '15% de descuento' in A._as
 A.LAUNCH_DISCOUNT_PCT = _o
 check('el dossier sigue siendo corto (<4.500 palabras)', len(A._assistant_prompt(False).split()) < 4500)
 
+
+# ── 9 · las conversaciones se GUARDAN 90 días (2026-12-13) ─────────────────
+print('── 9 · historial guardado')
+from datetime import datetime, timedelta, timezone  # noqa: E402
+_respuesta = ['<b>hola</b> respuesta']
+def falso_html(model=None, messages=None, max_tokens=None, temperature=None):
+    return _Resp(_respuesta[0])
+A.client.chat.completions.create = falso_html
+with A.app.app_context():
+    A.AssistantChat.query.delete(); A.db.session.commit()
+    viejo = A.AssistantChat(user_id=UID, question='vieja', answer='x',
+                            created_at=datetime.now(timezone.utc) - timedelta(days=91))
+    A.db.session.add(viejo); A.db.session.commit()
+c9 = cliente('otra')
+r = c9.post('/api/assistant/ask', json={'q': 'How do I cancel <script>alert(1)</script>?'})
+check('la respuesta llega', r.status_code == 200 and r.get_json().get('answer'))
+with A.app.app_context():
+    filas = A.AssistantChat.query.all()
+    otra = A.User.query.filter_by(username='otra').first().id
+    nueva = [f for f in filas if f.user_id == otra]
+    check('se guardó pregunta + respuesta + idioma',
+          len(nueva) == 1 and 'cancel' in nueva[0].question
+          and 'respuesta' in nueva[0].answer and nueva[0].lang == 'en', [(f.question, f.lang) for f in filas])
+    check('🔴 lo de hace 91 días se borró solo', not any(f.question == 'vieja' for f in filas))
+# si guardar falla, el usuario recibe su respuesta igual
+_orig = A._guardar_chat_asistente.__globals__['AssistantChat']
+class _Rota:
+    def __init__(self, **k): raise RuntimeError('db caída')
+A._guardar_chat_asistente.__globals__['AssistantChat'] = _Rota
+r = c9.post('/api/assistant/ask', json={'q': 'hola de nuevo'})
+A._guardar_chat_asistente.__globals__['AssistantChat'] = _orig
+check('🔴 si guardar falla, la respuesta llega igual', r.status_code == 200 and r.get_json().get('answer'))
+# el panel
+check('🔴 un usuario normal NO entra a /admin/tessera',
+      c9.get('/admin/tessera').status_code in (302, 403))
+with A.app.app_context():
+    jefe = A.User(username='jefe9', email='jefe9@demo.invalid', plan='premium',
+                  email_verified=True, is_admin=True)
+    jefe.set_password(CLAVE); A.db.session.add(jefe); A.db.session.commit()
+cj = cliente('jefe9')
+h = cj.get('/admin/tessera').get_data(as_text=True)
+check('el admin ve el historial', 'Chats de Tessera' in h and 'cancel' in h)
+check('🔴 el HTML de pregunta y respuesta sale escapado (sin XSS)',
+      '<script>alert(1)' not in h and '&lt;script&gt;' in h and '<b>hola</b>' not in h)
+h = cj.get('/admin/tessera?q=otra').get_data(as_text=True)
+check('filtra por usuario', 'cancel' in h and '1 conversación' in h, h[h.find('class="meta"'):][:120])
+h = cj.get('/admin/tessera?q=OTRA@demo.invalid').get_data(as_text=True)
+check('y por correo (sin importar mayúsculas)', 'cancel' in h)
+h = cj.get('/admin/tessera?q=nadie').get_data(as_text=True)
+check('usuario inexistente avisa y no lista nada', 'No existe' in h and 'cancel' not in h)
+manana = (datetime.now(timezone.utc) + timedelta(days=1)).strftime('%Y-%m-%d')
+hoy = datetime.now(timezone.utc).strftime('%Y-%m-%d')
+check('filtra por fecha (mañana: nada)', 'cancel' not in cj.get('/admin/tessera?desde=' + manana).get_data(as_text=True))
+check('filtra por fecha (hoy, hasta incluido: aparece)',
+      'cancel' in cj.get('/admin/tessera?desde=%s&hasta=%s' % (hoy, hoy)).get_data(as_text=True))
+check('fecha mal escrita no rompe la página', cj.get('/admin/tessera?desde=ayer').status_code == 200)
+check('Tessera sabe que el chat se guarda 90 días', '90 días' in A._assistant_prompt(False))
+
 print('\nRESULTADO: %d ok, %d fallas' % (PASS, FAIL))
 sys.exit(1 if FAIL else 0)

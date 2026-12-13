@@ -998,6 +998,22 @@ class UsageLog(db.Model):
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), index=True)
 
 
+class AssistantChat(db.Model):
+    """Una pregunta a Tessera con su respuesta (2026-12-13, decisión del dueño).
+
+    Para qué: si alguien dice "Tessera me dijo X" (disputa, reclamo, captura
+    editada), se puede comprobar qué se dijo de verdad. Se guarda SOLO el
+    texto, el idioma detectado y la cuenta — ni IP ni navegador. Se borra sola
+    a los ASSISTANT_CHAT_DAYS días (Política de Privacidad 2.7). Tabla nueva →
+    create_all la crea, sin ALTER."""
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'), nullable=True, index=True)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), index=True)
+    lang = db.Column(db.String(8), nullable=True)
+    question = db.Column(db.Text, nullable=False)
+    answer = db.Column(db.Text, nullable=False)
+
+
 class AICostLog(db.Model):
     """One row per AI API call (analyze / validate / forum moderation). Records token
     usage and the estimated USD cost. Powers the admin Analytics & AI-spend panel and
@@ -8446,6 +8462,53 @@ def admin_trace():
                            plan_labels=PLAN_LABELS)
 
 
+@app.route('/admin/tessera')
+@login_required
+def admin_tessera():
+    """Historial de conversaciones con Tessera, por usuario y/o por fechas.
+    `q` = nombre de usuario, correo o id numérico. Fechas en UTC (AAAA-MM-DD)."""
+    if not current_user.is_admin:
+        return redirect(url_for('app_view'))
+    q = (request.args.get('q') or '').strip()
+    desde_s = (request.args.get('desde') or '').strip()
+    hasta_s = (request.args.get('hasta') or '').strip()
+    consulta = AssistantChat.query
+    aviso, usuario = '', None
+    if q:
+        if q.isdigit():
+            usuario = db.session.get(User, int(q))
+        else:
+            ql = q.lower()
+            usuario = (User.query.filter(db.func.lower(User.username) == ql).first()
+                       or User.query.filter(db.func.lower(User.email) == ql).first())
+        if usuario is None:
+            aviso = 'No existe ningún usuario "%s".' % q
+            consulta = consulta.filter(db.false())
+        else:
+            consulta = consulta.filter(AssistantChat.user_id == usuario.id)
+
+    def _fecha(txt):
+        try:
+            return datetime.strptime(txt, '%Y-%m-%d').replace(tzinfo=timezone.utc)
+        except ValueError:
+            return None
+    desde, hasta = _fecha(desde_s), _fecha(hasta_s)
+    if desde:
+        consulta = consulta.filter(AssistantChat.created_at >= desde)
+    if hasta:  # el día "hasta" entra completo
+        consulta = consulta.filter(AssistantChat.created_at < hasta + timedelta(days=1))
+    total = consulta.count()
+    filas = (consulta.order_by(AssistantChat.created_at.desc()).limit(300).all())
+    nombres = {}
+    ids = {f.user_id for f in filas if f.user_id}
+    if ids:
+        for u in User.query.filter(User.id.in_(ids)).all():
+            nombres[u.id] = u.username
+    return render_template('admin_tessera.html', q=q, desde=desde_s, hasta=hasta_s,
+                           filas=filas, total=total, nombres=nombres, aviso=aviso,
+                           dias=ASSISTANT_CHAT_DAYS)
+
+
 @app.route('/admin/device-preview')
 @login_required
 def admin_device_preview():
@@ -13438,6 +13501,7 @@ ASSISTANT_OUT = float(os.environ.get('ASSISTANT_PRICE_OUT_PER_1M', '0.60')) / 1_
 # de OpenAI en la de otro.
 ASSISTANT_PER_HOUR = int(os.environ.get('ASSISTANT_PER_HOUR', '25'))
 ASSISTANT_PER_DAY = int(os.environ.get('ASSISTANT_PER_DAY', '80'))
+ASSISTANT_CHAT_DAYS = int(os.environ.get('ASSISTANT_CHAT_DAYS', '90'))  # Privacidad 2.7
 ASSISTANT_MAX_CHARS = 500          # una pregunta de ayuda no necesita más
 
 
@@ -13517,7 +13581,26 @@ def assistant_ask():
     record_ai_cost('assistant', r, user_id=current_user.id,
                    plan=current_plan(), modelo=ASSISTANT_MODEL,
                    precio_in=ASSISTANT_IN, precio_out=ASSISTANT_OUT)
+    _guardar_chat_asistente(current_user.id, pregunta, texto)
     return jsonify({'answer': texto})
+
+
+def _guardar_chat_asistente(user_id, pregunta, respuesta):
+    """Guarda la pregunta y la respuesta, y de paso borra lo que pasó de
+    ASSISTANT_CHAT_DAYS (un DELETE sobre una columna indexada: milisegundos).
+    🔴 Best-effort: si falla, el usuario recibe su respuesta igual — guardar
+    es para nosotros, no puede romperle el chat a nadie."""
+    try:
+        db.session.add(AssistantChat(
+            user_id=user_id, lang=_KB.idioma_de(pregunta),
+            question=pregunta, answer=respuesta[:4000]))
+        corte = datetime.now(timezone.utc) - timedelta(days=ASSISTANT_CHAT_DAYS)
+        AssistantChat.query.filter(AssistantChat.created_at < corte).delete(
+            synchronize_session=False)
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        app.logger.exception('assistant: no se pudo guardar la conversación')
 
 
 # ──────────────────────────────────────────────────────────────────────────

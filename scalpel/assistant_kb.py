@@ -223,6 +223,10 @@ NO es una suscripción y no da acceso a la plataforma.
   palabra de confirmación y, si tiene 2FA, el código. Es definitivo.
 - El idioma (EN/ES/FR/PT) y el tema claro/oscuro se eligen en la propia
   interfaz.
+- Este chat (tú): cada pregunta y tu respuesta se guardan 90 días y luego se
+  borran solas; sirven solo para soporte y para aclarar reclamos, nunca para
+  marketing, y solo las ve el equipo de Tradeable (Política de Privacidad,
+  Sección 2.7, en /privacy). Pide que no escriban contraseñas ni datos de pago.
 
 ## RESEÑAS
 Cualquier usuario puede dejar su reseña del sitio desde la app (a veces la

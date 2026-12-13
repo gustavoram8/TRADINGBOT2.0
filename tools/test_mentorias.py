@@ -362,8 +362,9 @@ A.MENTORSHIP_ENABLED = False
 t = z.get('/terms').get_data(as_text=True)
 check('con el programa apagado, la Secc. 20 y su índice desaparecen',
       'terms.t20' not in t and 'terms.toc20' not in t and 'terms.b7m' not in t)
-check('y la Privacidad muestra 2.6 (creadores) pero no 2.7',
+check('y la Privacidad muestra 2.6 (creadores) y 2.7 (chats de Tessera) pero no 2.8 (mentoría)',
       'priv.b2x' in z.get('/privacy').get_data(as_text=True)
+      and 'priv.b2a' in z.get('/privacy').get_data(as_text=True)
       and 'priv.b2m' not in z.get('/privacy').get_data(as_text=True))
 A.MENTORSHIP_ENABLED = True
 
