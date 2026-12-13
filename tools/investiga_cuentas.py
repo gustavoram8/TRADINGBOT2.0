@@ -2,6 +2,7 @@
 """¿Cómo consiguió una cuenta lo que tiene? Pedidos, eventos y cupones. SOLO LEE.
 
     cd /var/www/TRADINGBOT2.0 && venv/bin/python tools/investiga_cuentas.py 799 818 547
+    cd /var/www/TRADINGBOT2.0 && venv/bin/python tools/investiga_cuentas.py --admins 2026-12-13
 
 Al final lista los cupones con descuento alto que siguen activos (la vía más
 corta a un plan gratis).
@@ -12,6 +13,25 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', 'scalpel'))
 import app as A  # noqa: E402
+
+
+def admins(desde):
+    """Todo lo que hicieron las cuentas de ADMIN desde esa fecha (UTC)."""
+    from datetime import datetime
+    d = datetime.strptime(desde, '%Y-%m-%d')
+    with A.app.app_context():
+        for u in A.User.query.filter_by(is_admin=True).all():
+            print('\n' + '=' * 78)
+            print('ADMIN #%s %s <%s> 2FA=%s' % (u.id, u.username, u.email,
+                  'sí' if getattr(u, 'totp_confirmed_at', None) else 'NO'))
+            for e in (A.AuditEvent.query.filter(A.AuditEvent.user_id == u.id,
+                                                A.AuditEvent.created_at >= d)
+                      .order_by(A.AuditEvent.created_at).all()):
+                print('   %s %-26s ok=%s %s' % (e.created_at, e.event_type, e.success,
+                                               (e.detail or '')[:150]))
+            print('-- aparatos conocidos:')
+            for k in A.KnownDevice.query.filter_by(user_id=u.id).order_by(A.KnownDevice.created_at).all():
+                print('   alta %s · visto %s · %s' % (k.created_at, k.last_seen_at, (k.ua or '')[:90]))
 
 
 def main(ids):
@@ -49,4 +69,7 @@ def main(ids):
 
 
 if __name__ == '__main__':
-    main([int(x) for x in sys.argv[1:]] or [799, 818])
+    if sys.argv[1:2] == ['--admins']:
+        admins(sys.argv[2] if len(sys.argv) > 2 else '2026-12-13')
+    else:
+        main([int(x) for x in sys.argv[1:]] or [799, 818])

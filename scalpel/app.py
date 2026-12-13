@@ -7923,6 +7923,18 @@ def _register_device_and_alert(user, response):
     first device of an account is recorded silently — alerting on it would
     email every existing user on their next login the day this ships.
     """
+    # 🔴 Cada entrada a una cuenta de ADMIN suena en el WhatsApp del dueño,
+    # sea el aparato que sea: el 13-dic alguien entró al panel y nadie se
+    # enteró hasta ver sus huellas horas después.
+    try:
+        if user.is_admin:
+            avisar('sistema', 'ENTRADA AL PANEL DE ADMIN',
+                   [('Cuenta', user.username),
+                    ('IP', _client_ip()),
+                    ('Navegador', (request.headers.get('User-Agent') or '-')[:90]),
+                    ('Si no fuiste tú', 'cambia la contraseña YA')])
+    except Exception:
+        app.logger.exception('aviso de entrada de admin no enviado')
     try:
         token = (request.cookies.get('nx_dev') or '').strip()
         if not re.fullmatch(r'[0-9a-f]{32,64}', token or ''):
@@ -18711,10 +18723,16 @@ def init_db():
         _publish_cursors()
         _publish_roulette_camos()
         _sync_cosmetic_names()
+        # 🔴 13-dic: aquí había una contraseña de admin POR DEFECTO escrita en
+        # el código, y el repositorio es público. Ahora la cuenta de admin solo
+        # se siembra si la contraseña viene del entorno Y no existe ya ningún
+        # admin. Sin ADMIN_PASSWORD no se crea nada: jamás un valor por defecto.
         admin_email = ADMIN_INBOX.lower()
-        admin_username = os.environ.get('ADMIN_USERNAME', 'admin')
-        admin_password = os.environ.get('ADMIN_PASSWORD', 'Codica2310$')
-        if not User.query.filter_by(email=admin_email).first():
+        admin_username = os.environ.get('ADMIN_USERNAME', '').strip()
+        admin_password = os.environ.get('ADMIN_PASSWORD', '')
+        hay_admin = User.query.filter_by(is_admin=True).first() is not None
+        if (admin_username and len(admin_password) >= 12 and not hay_admin
+                and not User.query.filter_by(email=admin_email).first()):
             admin = User(
                 username=admin_username,
                 email=admin_email,
