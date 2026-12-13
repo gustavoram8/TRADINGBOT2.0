@@ -7248,6 +7248,12 @@ def creators():
     return render_template('creators.html', nets=CREATOR_NETS, success=True)
 
 
+
+# Máximo de mensajes de /contact por hora que suenan en el WhatsApp (todos
+# los visitantes juntos). Ver el comentario dentro de contact().
+CONTACT_WA_HORA = int(os.environ.get('CONTACT_WA_HORA', '8'))
+
+
 @app.route('/contact', methods=['GET', 'POST'])
 def contact():
     if request.method == 'POST':
@@ -7282,12 +7288,22 @@ def contact():
         # categoría: deja de ser correo para leer luego y pasa a ser dinero
         # cobrado sin entregar.
         urgente = parece_pago_no_entregado(message)
-        avisar('pago_atascado' if urgente else 'soporte',
-               'SOPORTE — dice que pagó y no recibió' if urgente
-               else 'Mensaje de soporte',
-               [('De', name), ('Tema', category),
-                ('Dice', message[:160] + ('…' if len(message) > 160 else '')),
-                ('Correo enviado', 'sí' if sent else 'NO (revisar SMTP)')])
+        # Tope GLOBAL de avisos al teléfono: el límite por IP de arriba no
+        # basta detrás de Cloudflare (la IP puede ser la del borde de
+        # Cloudflare, compartida). Pasado el tope el mensaje se guarda y se
+        # manda por correo igual; solo deja de sonar el WhatsApp. Los
+        # urgentes ("pagué y no recibí") suenan siempre.
+        total_1h = AuditEvent.query.filter(
+            AuditEvent.event_type == 'email_contact',
+            AuditEvent.created_at >= hace_1h).count()
+        if urgente or total_1h < CONTACT_WA_HORA:
+            avisar('pago_atascado' if urgente else 'soporte',
+                   'SOPORTE — dice que pagó y no recibió' if urgente
+                   else 'Mensaje de soporte',
+                   [('De', name), ('Correo', email), ('Tema', category),
+                    ('Dice', message[:160] + ('…' if len(message) > 160 else '')),
+                    ('IP', ip),
+                    ('Correo enviado', 'sí' if sent else 'NO (revisar SMTP)')])
         # La IP va al final del detail entre corchetes: es lo que cuenta el
         # límite anti-spam de arriba en su LIKE.
         record_audit_event('email_contact',
@@ -15570,9 +15586,15 @@ def store_fingerprint():
     - If the user is authenticated: store/update their fingerprint.
     - If the hash is in BannedFingerprint: return 403 so the register form can block.
     """
-    data = request.get_json(silent=True) or {}
-    fp_hash = (data.get('fp') or '').strip()[:64]
-    if not fp_hash:
+    # El cliente manda SIEMPRE {"fp": "<hex>"}. Cualquier otra forma (una
+    # lista, un número, un texto suelto, bytes nulos) es un escáner probando
+    # el endpoint: antes reventaba con un 500 y cada uno llegaba al WhatsApp.
+    data = request.get_json(silent=True)
+    fp_raw = data.get('fp') if isinstance(data, dict) else None
+    if not isinstance(fp_raw, str):
+        return jsonify({'ok': False}), 400
+    fp_hash = fp_raw.strip()[:64]
+    if not re.fullmatch(r'[0-9a-fA-F]{4,64}', fp_hash):
         return jsonify({'ok': False}), 400
 
     is_banned_fp = BannedFingerprint.query.filter_by(fp_hash=fp_hash).first() is not None
@@ -18669,11 +18691,52 @@ def handle_500(e):
                  if current_user.is_authenticated else 'sin sesión')
     except Exception:
         quien = '?'
-    avisar('sistema', 'ERROR 500 en el sitio',
-           [('Dónde', request.path),
-            ('Error', str(e)[:180]),
-            ('Usuario', quien)])
+    try:
+        ip = _client_ip()
+    except Exception:
+        ip = '?'
+    # El mensaje genérico de werkzeug no dice nada; la causa real va aquí.
+    causa = getattr(e, 'original_exception', None) or e
+    detalle = ('%s: %s' % (type(causa).__name__, causa))[:180]
+    app.logger.error('500 en %s %s · ip=%s · usuario=%s · %s',
+                     request.method, request.path, ip, quien, detalle)
+    enviar, callados = _aviso_500_toca(request.path)
+    if enviar:
+        lineas = [('Dónde', '%s %s' % (request.method, request.path)),
+                  ('Error', detalle),
+                  ('Usuario', quien),
+                  ('IP', ip)]
+        if callados:
+            lineas.append(('Repetidos sin avisar', callados))
+        avisar('sistema', 'ERROR 500 en el sitio', lineas)
     return jsonify({'error': 'Internal server error'}), 500
+
+
+# Freno de los avisos de 500: un mismo error repetido (un bot golpeando una
+# ruta, o un fallo real que afecta a todos) mandaba UN WhatsApp POR PETICIÓN.
+# Ahora: como mucho uno por ruta cada AVISO_500_MIN minutos, y un tope global
+# por hora. Lo que se calla se cuenta y sale en el siguiente aviso. Es por
+# proceso (4 workers → en el peor caso 4 por ventana), sin tocar la base,
+# porque si el 500 viene de la base caída el freno tiene que seguir andando.
+AVISO_500_MIN = int(os.environ.get('AVISO_500_MIN', '15'))
+AVISO_500_HORA = int(os.environ.get('AVISO_500_HORA', '6'))
+_avisos_500 = {}          # ruta -> [último envío, callados desde entonces]
+_avisos_500_hora = []     # momentos de envío en la última hora
+_avisos_500_lock = threading.Lock()
+
+
+def _aviso_500_toca(ruta, ahora=None):
+    ahora = time.time() if ahora is None else ahora
+    with _avisos_500_lock:
+        _avisos_500_hora[:] = [t for t in _avisos_500_hora if ahora - t < 3600]
+        ultimo, callados = _avisos_500.get(ruta, (0.0, 0))
+        if (ahora - ultimo < AVISO_500_MIN * 60
+                or len(_avisos_500_hora) >= AVISO_500_HORA):
+            _avisos_500[ruta] = (ultimo, callados + 1)
+            return False, 0
+        _avisos_500[ruta] = (ahora, 0)
+        _avisos_500_hora.append(ahora)
+        return True, callados
 
 
 if __name__ == '__main__':
