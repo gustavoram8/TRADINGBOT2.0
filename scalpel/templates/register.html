@@ -44,6 +44,8 @@
       <div class="alert alert-error" data-i18n="reg.errTerms">You must be 18 or older and accept the Terms &amp; Conditions to create an account.</div>
     {% elif error == 'underage' %}
       <div class="alert alert-error" data-i18n="reg.errUnderage">You must be at least 18 years old to use Tradeable Academy.</div>
+    {% elif error == 'rate' %}
+      <div class="alert alert-error" data-i18n="reg.errRate">Too many accounts were created from this connection today. Please try again tomorrow or contact support.</div>
     {% elif error == 'weak_password' %}
       <div class="alert alert-error" data-i18n="reg.errWeak">That password is too easy to guess. Avoid common passwords and your own username or email.</div>
     {% endif %}

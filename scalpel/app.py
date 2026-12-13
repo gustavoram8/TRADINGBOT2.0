@@ -7947,6 +7947,10 @@ def _kill_other_sessions(user, remember=False):
     login_user(user, remember=remember)
 
 
+# Máximo de cuentas nuevas por IP en 24 h. 0 = sin tope (ver register()).
+REGISTER_IP_MAX = int(os.environ.get('REGISTER_IP_MAX', '0'))
+
+
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if current_user.is_authenticated:
@@ -8035,6 +8039,25 @@ def register():
             session['post_login_next'] = _safe_next()
             return redirect(url_for('verify_email'))
 
+        # Antiflood: cuántas cuentas se crearon desde esta IP en 24 h. Cuenta
+        # los eventos 'register' (la IP va al final entre corchetes).
+        # ⚠️ APAGADO por defecto (REGISTER_IP_MAX=0): detrás de Cloudflare, sin
+        # el ajuste de IP real en nginx, la IP que ve la app es la del borde de
+        # Cloudflare — compartida por muchos visitantes — y un tope cerraría el
+        # registro a clientes reales. Se enciende DESPUÉS de ese ajuste.
+        ip = _client_ip()
+        if REGISTER_IP_MAX > 0:
+            hace_24h = datetime.now(timezone.utc) - timedelta(hours=24)
+            desde_ip = AuditEvent.query.filter(
+                AuditEvent.event_type == 'register',
+                AuditEvent.detail.like('%% [%s]' % ip),
+                AuditEvent.created_at >= hace_24h).count()
+            if desde_ip >= REGISTER_IP_MAX:
+                record_audit_event('register_blocked',
+                                   detail=('%s [%s]' % (email, ip))[:500], success=False)
+                return render_template('register.html', next=_safe_next(), error='rate',
+                                       username=username, email=email)
+
         # Block registrations from known-banned devices
         if fp_hash and BannedFingerprint.query.filter_by(fp_hash=fp_hash).first():
             return render_template('register.html', next=_safe_next(), error='device_banned', username=username, email=email)
@@ -8056,6 +8079,13 @@ def register():
         if fp_hash:
             db.session.add(BrowserFingerprint(user_id=user.id, fp_hash=fp_hash))
             db.session.commit()
+
+        # Rastro de cada alta: navegador + IP (la IP AL FINAL entre corchetes,
+        # que es lo que cuenta el antiflood de arriba). Sirve para encontrar
+        # después las cuentas hechas por un mismo bot: tools/cuentas_sospechosas.py
+        ua = (request.headers.get('User-Agent') or '-')[:200]
+        record_audit_event('register', user_id=user.id,
+                           detail=('%s | %s' % (email, ua))[:440] + ' [%s]' % ip)
 
         sent = send_verification_email(email, code)
         record_audit_event('email_verification', user_id=user.id, detail=email, success=sent)
