@@ -728,6 +728,39 @@ _COMING_SOON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', 'deploy', 'coming_soon')
 
 
+# ── Bloqueo de herramientas de ataque (2026-12-13) ──
+# El atacante usó python-requests, curl, ffuf ("Fuzz Faster U Fool"),
+# feroxbuster y un "Mozilla/5.0" pelado. Ningún navegador real se presenta así.
+# Es la misma regla que se pidió en Cloudflare, pero aquí NO depende de que esa
+# regla exista ni de que el tráfico pase por Cloudflare (también cubre la
+# conexión directa a la IP). Se deja pasar /webhook/* (avisos de pago) y
+# /health (monitor.py usa urllib, que además no está en la lista).
+# Apagar en caso de apuro: BLOQUEO_UA=0.
+BLOQUEO_UA = os.environ.get('BLOQUEO_UA', '1') != '0'
+_UA_PROHIBIDOS = ('python-requests', 'curl/', 'fuzz faster', 'ffuf',
+                  'feroxbuster', 'sqlmap', 'nikto', 'nuclei', 'gobuster',
+                  'dirbuster', 'wfuzz', 'masscan', 'zgrab', 'projectdiscovery')
+
+
+def ua_de_ataque(ua):
+    ua = (ua or '').strip()
+    if ua == 'Mozilla/5.0':          # nadie real manda solo esto
+        return True
+    bajo = ua.lower()
+    return any(x in bajo for x in _UA_PROHIBIDOS)
+
+
+@app.before_request
+def _bloqueo_herramientas():
+    if not BLOQUEO_UA:
+        return
+    p = request.path
+    if p.startswith('/webhook/') or p == '/health':
+        return
+    if ua_de_ataque(request.headers.get('User-Agent')):
+        return 'Forbidden', 403
+
+
 @app.before_request
 def _preview_lock():
     """Con el candado puesto, para el resto del mundo el sitio ES la página de
