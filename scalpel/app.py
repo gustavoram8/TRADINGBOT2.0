@@ -6586,7 +6586,8 @@ def account_email_start():
         return redirect(url_for('settings', sec='email_wrong'))
     nuevo = (request.form.get('email') or '').strip().lower()
     if ('@' not in nuevo or '.' not in nuevo.split('@')[-1]
-            or len(nuevo) > 255 or nuevo == (current_user.email or '').lower()):
+            or len(nuevo) > 255 or nuevo == (current_user.email or '').lower()
+            or (correo_desechable(nuevo) and not current_user.is_admin)):
         return redirect(url_for('settings', sec='email_bad'))
     if not _correo_libre(nuevo, current_user.id):
         # Mismo error que el registro: no se delata si ese buzón tiene cuenta.
@@ -8045,8 +8046,22 @@ DOMINIOS_DESECHABLES = {
     'getnada.com', 'throwawaymail.com', 'fakeinbox.com', 'mintemail.com',
     'emailondeck.com', 'tempail.com', 'mohmal.com', 'mailnesia.com',
     'example.com', 'example.org', 'example.net',
+    'urfirstconsulting.com',
+    # 🔴 El propio dominio: ningún cliente se registra con @tradeable.academy.
+    # El atacante creó ma3860a…z@tradeable.academy — si las verifica, es que
+    # recibe el correo de CUALQUIER dirección del dominio (atrapa-todo).
+    'tradeable.academy',
 } | {d.strip().lower() for d in os.environ.get('DOMINIOS_BLOQUEADOS', '').split(',')
      if d.strip()}
+# + la lista pública disposable-email-domains (~11.000 dominios), vendorizada
+# en scalpel/correos_desechables.txt. Si falta el archivo, queda la lista corta.
+try:
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           'correos_desechables.txt'), encoding='utf-8') as _f:
+        DOMINIOS_DESECHABLES |= {l.strip().lower() for l in _f
+                                 if l.strip() and not l.startswith('#')}
+except OSError:
+    pass
 
 
 def correo_desechable(email):

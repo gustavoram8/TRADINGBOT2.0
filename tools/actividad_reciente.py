@@ -31,9 +31,11 @@ def quien(uid, cache={}):
                 marcas.append('ADMIN')
             if u.is_banned:
                 marcas.append('baneada')
+            if not u.email_verified:
+                marcas.append('sin verificar')
             cache[uid] = '#%s %s <%s> plan=%s %s' % (
                 u.id, u.username, u.email, u.plan,
-                ('[' + ','.join(marcas) + ']') if marcas else '[ACTIVA]')
+                '[' + ','.join((['ACTIVA'] if not u.is_banned else []) + marcas) + ']')
     return cache[uid]
 
 
