@@ -2965,9 +2965,6 @@ def _as_utc(dt):
     return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
-FREE_ANALISIS_DIA = int(os.environ.get('FREE_ANALISIS_DIA', '30'))
-
-
 def check_rate_limit():
     """Return None if analysis is allowed, else a dict describing the block."""
     plan = current_plan()
@@ -2986,26 +2983,6 @@ def check_rate_limit():
                 .filter(UsageLog.anon_id == anon,
                         UsageLog.created_at >= since)
                 .order_by(UsageLog.created_at.asc()).all()) if anon else []
-
-    # 🔴 Tope GLOBAL de análisis gratis (13-dic-2026): el límite de arriba es
-    # POR CUENTA, y quien crea cien cuentas falsas saca cien análisis pagados
-    # por el dueño. Las cuentas de pago no cuentan ni se frenan aquí.
-    # FREE_ANALISIS_DIA=0 lo apaga.
-    if len(logs) < max_count and plan == 'free' and FREE_ANALISIS_DIA > 0:
-        hace_24h = datetime.now(timezone.utc) - timedelta(hours=24)
-        libres = (UsageLog.query.join(User, UsageLog.user_id == User.id)
-                  .filter(User.plan == 'free', UsageLog.created_at >= hace_24h)
-                  .order_by(UsageLog.created_at.asc())
-                  .limit(FREE_ANALISIS_DIA).all())
-        if len(libres) >= FREE_ANALISIS_DIA:
-            abre = _as_utc(libres[0].created_at) + timedelta(hours=24)
-            return {
-                'plan': plan,
-                'remaining_seconds': max(0, int((abre - datetime.now(timezone.utc)).total_seconds())),
-                'next_available': abre.isoformat(),
-                'used': max_count,
-                'max': max_count,
-            }
 
     if len(logs) < max_count:
         return None  # under limit → allow

@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 """Defensas del 13-dic: captcha (Turnstile), lista de /admin sin baneadas,
-contador de /health sin baneadas y tope global de análisis gratis."""
+contador de /health sin baneadas."""
 import os, sys, tempfile, json
 from unittest import mock
 from datetime import datetime, timedelta, timezone
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, 'scalpel'))
 os.environ['DATABASE_URL'] = 'sqlite:///' + os.path.join(tempfile.mkdtemp(), 's.db')
-os.environ['FREE_ANALISIS_DIA'] = '3'
 import app as A
 
 PASS = FAIL = 0
@@ -91,28 +90,6 @@ with A.app.test_client() as c:
         total = A.User.query.count()
     check('/health no cuenta baneadas', r.get_json()['users_total'] == total - 1,
           (r.get_json()['users_total'], total))
-
-print('— tope global de análisis gratis (3 para la prueba) —')
-with A.app.app_context():
-    otros = []
-    for i in range(3):
-        u = A.User(username='free%d' % i, email='f%d@demo.invalid' % i, plan='free', email_verified=True)
-        u.set_password('Xk9!mQ2#pL5v'); A.db.session.add(u); otros.append(u)
-    A.db.session.commit()
-    for u in otros[:2]:
-        A.db.session.add(A.UsageLog(user_id=u.id))
-    A.db.session.commit()
-    with A.app.test_request_context():
-        A.login_user(A.User.query.filter_by(username='clientebueno').first())
-        check('con 2 usados en el día, un free nuevo pasa', A.check_rate_limit() is None)
-    A.db.session.add(A.UsageLog(user_id=otros[2].id)); A.db.session.commit()
-    with A.app.test_request_context():
-        A.login_user(A.User.query.filter_by(username='clientebueno').first())
-        lim = A.check_rate_limit()
-        check('con 3 usados, el siguiente free se frena', lim is not None and lim['remaining_seconds'] > 0, lim)
-    with A.app.test_request_context():
-        A.login_user(A.User.query.filter_by(username='jefe').first())
-        check('una cuenta de pago NO se frena', A.check_rate_limit() is None)
 
 print('\n%d ok, %d fallas' % (PASS, FAIL))
 sys.exit(1 if FAIL else 0)
