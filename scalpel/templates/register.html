@@ -48,6 +48,8 @@
       <div class="alert alert-error" data-i18n="reg.errRate">Too many accounts were created from this connection today. Please try again tomorrow or contact support.</div>
     {% elif error == 'disposable' %}
       <div class="alert alert-error" data-i18n="reg.errDisposable">Temporary or disposable email addresses can't be used. Please sign up with your regular email.</div>
+    {% elif error == 'captcha' %}
+      <div class="alert alert-error" data-i18n="reg.errCaptcha">We couldn't confirm you're a person. Please complete the check and try again.</div>
     {% elif error == 'weak_password' %}
       <div class="alert alert-error" data-i18n="reg.errWeak">That password is too easy to guess. Avoid common passwords and your own username or email.</div>
     {% endif %}
@@ -114,6 +116,10 @@
         <input type="checkbox" name="accept_terms" value="1" required />
         <span data-i18n-html="reg.terms">I confirm I am <strong>18 years of age or older</strong> and I have read and accepted the <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
       </label>
+      {% if turnstile_site_key %}
+      <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="auto" style="margin:4px 0 12px"></div>
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+      {% endif %}
       <button type="submit" class="btn btn-primary" data-i18n="reg.submit">Create account</button>
     </form>
 

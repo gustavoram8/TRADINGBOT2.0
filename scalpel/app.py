@@ -858,6 +858,7 @@ def inject_feature_flags():
         'abs_url': abs_url,
         'url_canonica': url_canonica,
         'scout_enabled': SCOUT_ENABLED,
+        'turnstile_site_key': TURNSTILE_SITE_KEY if TURNSTILE_ON else '',
         'indicators_enabled': INDICATORS_ENABLED,
         'mentorship_enabled': MENTORSHIP_ENABLED,
         'mentorship_sales_open': MENTORSHIP_SALES_OPEN,
@@ -2964,6 +2965,9 @@ def _as_utc(dt):
     return dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
+FREE_ANALISIS_DIA = int(os.environ.get('FREE_ANALISIS_DIA', '30'))
+
+
 def check_rate_limit():
     """Return None if analysis is allowed, else a dict describing the block."""
     plan = current_plan()
@@ -2982,6 +2986,26 @@ def check_rate_limit():
                 .filter(UsageLog.anon_id == anon,
                         UsageLog.created_at >= since)
                 .order_by(UsageLog.created_at.asc()).all()) if anon else []
+
+    # 🔴 Tope GLOBAL de análisis gratis (13-dic-2026): el límite de arriba es
+    # POR CUENTA, y quien crea cien cuentas falsas saca cien análisis pagados
+    # por el dueño. Las cuentas de pago no cuentan ni se frenan aquí.
+    # FREE_ANALISIS_DIA=0 lo apaga.
+    if len(logs) < max_count and plan == 'free' and FREE_ANALISIS_DIA > 0:
+        hace_24h = datetime.now(timezone.utc) - timedelta(hours=24)
+        libres = (UsageLog.query.join(User, UsageLog.user_id == User.id)
+                  .filter(User.plan == 'free', UsageLog.created_at >= hace_24h)
+                  .order_by(UsageLog.created_at.asc())
+                  .limit(FREE_ANALISIS_DIA).all())
+        if len(libres) >= FREE_ANALISIS_DIA:
+            abre = _as_utc(libres[0].created_at) + timedelta(hours=24)
+            return {
+                'plan': plan,
+                'remaining_seconds': max(0, int((abre - datetime.now(timezone.utc)).total_seconds())),
+                'next_available': abre.isoformat(),
+                'used': max_count,
+                'max': max_count,
+            }
 
     if len(logs) < max_count:
         return None  # under limit → allow
@@ -7296,6 +7320,10 @@ def contact():
         category = request.form.get('category', 'Other').strip()[:60]
         message = request.form.get('message', '').strip()[:4000]
 
+        if not captcha_ok():
+            return render_template('contact.html', error='captcha',
+                                   name=name, email=email,
+                                   category=category, message=message)
         if not name or not email or not message:
             return render_template('contact.html', error='missing',
                                    name=name, email=email,
@@ -8069,6 +8097,39 @@ def correo_desechable(email):
     return any(dom == d or dom.endswith('.' + d) for d in DOMINIOS_DESECHABLES)
 
 
+# ── Captcha (Cloudflare Turnstile) ────────────────────────────────────────
+# 🔴 13-dic-2026: un atacante creó cientos de cuentas con un programa. Bloquear
+# su programa por nombre o los dominios de correo basura se esquiva leyendo el
+# código; un captcha no. Encendido SOLO con las dos claves puestas
+# (TURNSTILE_SITE_KEY pública + TURNSTILE_SECRET_KEY en .env/supervisor): sin
+# ellas todo sigue igual que antes. Si Cloudflare no contesta se deja pasar
+# (no se le cierra el registro a un cliente por una caída ajena); un token
+# falso o ausente, en cambio, se rechaza.
+TURNSTILE_SITE_KEY = os.environ.get('TURNSTILE_SITE_KEY', '').strip()
+TURNSTILE_SECRET_KEY = os.environ.get('TURNSTILE_SECRET_KEY', '').strip()
+TURNSTILE_ON = bool(TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY)
+
+
+def captcha_ok():
+    if not TURNSTILE_ON:
+        return True
+    token = (request.form.get('cf-turnstile-response') or '').strip()
+    if not token:
+        return False
+    datos = urllib.parse.urlencode({'secret': TURNSTILE_SECRET_KEY,
+                                    'response': token,
+                                    'remoteip': _client_ip() or ''}).encode()
+    try:
+        req = urllib.request.Request(
+            'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+            data=datos, method='POST')
+        with urllib.request.urlopen(req, timeout=8) as r:
+            return bool(json.loads(r.read().decode()).get('success'))
+    except Exception as e:
+        app.logger.warning('[captcha] Cloudflare no respondió, se deja pasar: %s', e)
+        return True
+
+
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if current_user.is_authenticated:
@@ -8085,6 +8146,12 @@ def register():
         accepted_terms = bool(request.form.get('accept_terms'))
         fp_hash = (request.form.get('_fp') or '').strip()[:64]
 
+        if not captcha_ok():
+            record_audit_event('register_blocked',
+                               detail=('captcha %s [%s]' % (email, _client_ip()))[:500],
+                               success=False)
+            return render_template('register.html', next=_safe_next(),
+                                   error='captcha', username=username, email=email)
         if len(email) < 5:
             return render_template('register.html', next=_safe_next(), error='invalid', username=username, email=email)
         if not USERNAME_RE.match(username):
@@ -8526,11 +8593,18 @@ def admin():
     if not current_user.is_admin:
         return redirect(url_for('app_view'))
     users = User.query.order_by(User.created_at.desc()).all()
+    # Las cuentas baneadas (cientos del ataque del 13-dic) se ocultan del
+    # listado y de los contadores: ensuciaban la vista de los clientes reales.
+    # `?baneadas=1` las enseña. Los diccionarios internos (uname/udict) siguen
+    # usando TODAS, para que los feeds de moderación no pierdan nombres.
+    ver_baneadas = request.args.get('baneadas') == '1'
+    reales = [u for u in users if not u.is_banned]
     counts = {
-        'total': len(users),
-        'premium': sum(1 for u in users if u.plan == 'premium'),
-        'standard': sum(1 for u in users if u.plan == 'standard'),
-        'free': sum(1 for u in users if u.plan == 'free'),
+        'total': len(reales),
+        'premium': sum(1 for u in reales if u.plan == 'premium'),
+        'standard': sum(1 for u in reales if u.plan == 'standard'),
+        'free': sum(1 for u in reales if u.plan == 'free'),
+        'banned': len(users) - len(reales),
     }
 
     # ── Moderation: warning counts per user + recent flag feed ──
@@ -8607,7 +8681,8 @@ def admin():
     attention = orders_needing_attention()
 
     return render_template(
-        'admin.html', users=users, counts=counts,
+        'admin.html', users=(users if ver_baneadas else reales), counts=counts,
+        ver_baneadas=ver_baneadas,
         audit_events=audit_events, audit_failed_count=audit_failed_count,
         warn_counts=warn_counts, recent_warnings=recent_warnings, flagged=flagged,
         ban_queue=ban_queue, demo_active=_admin_demo() is not None,
@@ -18850,7 +18925,7 @@ _load_quiz_key()
 def health_check():
     """Public health endpoint — exposes site metrics for monitoring scripts."""
     try:
-        user_count   = User.query.count()
+        user_count   = User.query.filter(db.or_(User.is_banned.is_(False), User.is_banned.is_(None))).count()
         paid_users   = User.query.filter(User.plan != 'free').count()
         pending_orders = Order.query.filter_by(status='pending').count()
         db_path = os.path.join(BASE_DIR, 'scalpel.db')

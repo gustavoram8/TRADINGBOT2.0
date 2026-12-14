@@ -393,6 +393,10 @@
       <div class="stat"><div class="n">{{ counts.free }}</div><div class="l">Free</div></div>
     </div>
 
+    <div style="margin:0 0 8px;font-size:13px;opacity:.8">
+      {% if ver_baneadas %}Mostrando también {{ counts.banned }} cuentas baneadas · <a href="/admin">ocultarlas</a>
+      {% elif counts.banned %}{{ counts.banned }} cuentas baneadas ocultas · <a href="/admin?baneadas=1">mostrarlas</a>{% endif %}
+    </div>
     <div class="table-card">
       <table>
         <thead>

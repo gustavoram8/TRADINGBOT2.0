@@ -137,6 +137,11 @@
           <span class="alert-icon">⚠️</span>
           <span data-i18n="contact.errMissing">Please fill in all required fields before submitting.</span>
         </div>
+      {% elif error == 'captcha' %}
+        <div class="alert alert-err">
+          <span class="alert-icon">⚠️</span>
+          <span data-i18n="contact.errCaptcha">We couldn't confirm you're a person. Please complete the check and try again.</span>
+        </div>
       {% elif error == 'rate' %}
         <div class="alert alert-err">
           <span class="alert-icon">⏳</span>
@@ -181,6 +186,10 @@
           <div class="char-count"><span id="char-cur">0</span> / 4000</div>
         </div>
 
+        {% if turnstile_site_key %}
+        <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-theme="auto" style="margin:4px 0 12px"></div>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        {% endif %}
         <button type="submit" class="btn-submit" id="submit-btn" data-i18n="contact.submit">Send message</button>
       </form>
 
@@ -265,6 +274,7 @@
       'contact.successLogged': 'Your message was logged. Our team will review it shortly.',
       'contact.backApp': 'Back to app',
       'contact.errMissing': 'Please fill in all required fields before submitting.',
+      'contact.errCaptcha': "We couldn't confirm you're a person. Please complete the check and try again.",
       'contact.errRate': "You've sent several messages in a short time. Please wait a bit before sending another — we've received the previous ones.",
       'contact.labelName': 'Full name',
       'contact.phName': 'Your name',
@@ -305,6 +315,7 @@
       'contact.successLogged': 'Tu mensaje fue registrado. Nuestro equipo lo revisará pronto.',
       'contact.backApp': 'Volver a la app',
       'contact.errMissing': 'Por favor completa todos los campos obligatorios antes de enviar.',
+      'contact.errCaptcha': 'No pudimos confirmar que eres una persona. Completa la verificación e inténtalo de nuevo.',
       'contact.errRate': 'Has enviado varios mensajes en poco tiempo. Espera un poco antes de enviar otro — los anteriores sí nos llegaron.',
       'contact.labelName': 'Nombre completo',
       'contact.phName': 'Tu nombre',
@@ -345,6 +356,7 @@
       'contact.successLogged': 'Votre message a été enregistré. Notre équipe le traitera prochainement.',
       'contact.backApp': 'Retour à l\'app',
       'contact.errMissing': 'Veuillez remplir tous les champs obligatoires avant d\'envoyer.',
+      'contact.errCaptcha': 'Nous n\'avons pas pu confirmer que vous êtes une personne. Complétez la vérification et réessayez.',
       'contact.errRate': 'Vous avez envoyé plusieurs messages en peu de temps. Patientez un peu avant d\'en envoyer un autre — les précédents nous sont bien parvenus.',
       'contact.labelName': 'Nom complet',
       'contact.phName': 'Votre nom',
@@ -385,6 +397,7 @@
       'contact.successLogged': 'Sua mensagem foi registrada. Nossa equipe a analisará em breve.',
       'contact.backApp': 'Voltar para o app',
       'contact.errMissing': 'Por favor, preencha todos os campos obrigatórios antes de enviar.',
+      'contact.errCaptcha': 'Não conseguimos confirmar que você é uma pessoa. Conclua a verificação e tente de novo.',
       'contact.errRate': 'Você enviou várias mensagens em pouco tempo. Espere um pouco antes de enviar outra — as anteriores chegaram, sim.',
       'contact.labelName': 'Nome completo',
       'contact.phName': 'Seu nome',
