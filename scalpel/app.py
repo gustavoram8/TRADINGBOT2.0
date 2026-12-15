@@ -8380,8 +8380,14 @@ def forgot_password():
             return render_template('forgot_password.html', sent=True, email=email,
                                    throttled=True)
         user = User.query.filter_by(email=email).first()
-        if user:
-            token = reset_serializer.dumps(email, salt='password-reset')
+        if user and user.is_banned:
+            # Una cuenta baneada no recupera nada: el atacante del 13-dic pedía
+            # enlaces para sus cuentas bloqueadas una y otra vez.
+            record_audit_event('email_reset', user_id=user.id,
+                               detail='%s (baneada: no se envía)' % email, success=False)
+        elif user:
+            token = reset_serializer.dumps({'e': email, 'h': _huella_clave(user)},
+                                           salt='password-reset')
             reset_url = abs_url('reset_password', token=token)
             sent = send_reset_email(email, reset_url)
             record_audit_event('email_reset', user_id=user.id, detail=email, success=sent)
@@ -8395,11 +8401,24 @@ def forgot_password():
     return render_template('forgot_password.html')
 
 
+def _huella_clave(user):
+    # El enlace lleva una huella de la contraseña ACTUAL: en cuanto se usa, la
+    # contraseña cambia y el enlace muere. Antes valía una hora entera y se
+    # podía usar las veces que se quisiera (el 14-dic se usó uno 15 veces).
+    return hashlib.sha256((user.password_hash or '').encode()).hexdigest()[:16]
+
+
 @app.route('/reset-password/<token>', methods=['GET', 'POST'])
 def reset_password(token):
     try:
-        email = reset_serializer.loads(token, salt='password-reset', max_age=3600)
+        datos = reset_serializer.loads(token, salt='password-reset', max_age=3600)
     except (BadSignature, SignatureExpired):
+        return render_template('reset_password.html', invalid=True)
+    if not isinstance(datos, dict):
+        return render_template('reset_password.html', invalid=True)
+    email = datos.get('e', '')
+    _u = User.query.filter_by(email=email).first()
+    if not _u or _u.is_banned or datos.get('h') != _huella_clave(_u):
         return render_template('reset_password.html', invalid=True)
 
     if request.method == 'POST':

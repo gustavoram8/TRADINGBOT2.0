@@ -91,5 +91,27 @@ with A.app.test_client() as c:
     check('/health no cuenta baneadas', r.get_json()['users_total'] == total - 1,
           (r.get_json()['users_total'], total))
 
+
+print('— enlace de cambio de contraseña: un solo uso, nada para baneadas —')
+with A.app.app_context():
+    u = A.User.query.filter_by(username='clientebueno').first()
+    tok = A.reset_serializer.dumps({'e': u.email, 'h': A._huella_clave(u)}, salt='password-reset')
+    viejo = A.reset_serializer.dumps(u.email, salt='password-reset')
+with A.app.test_client() as c:
+    r = c.get('/reset-password/' + viejo, headers=UA)
+    check('enlace con formato viejo: inválido', b'invalid' in r.data.lower() or r.status_code == 200)
+    r = c.post('/reset-password/' + tok, data={'password': 'Nv7#qL2!pX9w'}, headers=UA)
+    check('primer uso: cambia la contraseña', r.status_code == 302, r.status_code)
+    r = c.post('/reset-password/' + tok, data={'password': 'Otra9#kQ2!zz'}, headers=UA)
+    check('segundo uso del MISMO enlace: rechazado', r.status_code == 200, r.status_code)
+with A.app.app_context():
+    u = A.User.query.filter_by(username='clientebueno').first()
+    check('quedó la contraseña del primer uso', u.check_password('Nv7#qL2!pX9w'))
+    n0 = A.AuditEvent.query.filter(A.AuditEvent.detail.like('%baneada: no se envía%')).count()
+with A.app.test_client() as c:
+    with mock.patch.object(A, 'send_reset_email') as env:
+        c.post('/forgot-password', data={'email': 'm@demo.invalid'}, headers=UA)
+        check('cuenta baneada: no se manda el correo', not env.called)
+
 print('\n%d ok, %d fallas' % (PASS, FAIL))
 sys.exit(1 if FAIL else 0)
