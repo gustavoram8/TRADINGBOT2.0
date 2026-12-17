@@ -113,5 +113,18 @@ with A.app.test_client() as c:
         c.post('/forgot-password', data={'email': 'm@demo.invalid'}, headers=UA)
         check('cuenta baneada: no se manda el correo', not env.called)
 
+print('— reseñas: las de cuentas baneadas no salen en la portada —')
+with A.app.app_context():
+    bueno = A.User.query.filter_by(username='clientebueno').first()
+    malo = A.User.query.filter_by(email='m@demo.invalid').first()
+    for u, txt in ((bueno, 'resena real'), (malo, 'resena del atacante')):
+        A.db.session.add(A.Testimonial(user_id=u.id, rating=5, text=txt,
+                         display_name=u.username, plan='free', published=True))
+    A.db.session.commit()
+with A.app.test_client() as c:
+    textos = [t['text'] for t in c.get('/api/testimonials').get_json()['testimonials']]
+    check('la reseña de la cuenta real sale', 'resena real' in textos, textos)
+    check('la de la cuenta baneada NO sale', 'resena del atacante' not in textos, textos)
+
 print('\n%d ok, %d fallas' % (PASS, FAIL))
 sys.exit(1 if FAIL else 0)

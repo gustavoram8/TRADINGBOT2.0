@@ -16970,6 +16970,9 @@ def testimonials_public():
     rows = (db.session.query(Testimonial, User.rank)
             .outerjoin(User, User.id == Testimonial.user_id)
             .filter(Testimonial.published == True)  # noqa: E712
+            # Una cuenta baneada no firma reseñas en la portada: el atacante
+            # del 13-dic dejó un 5/5 con una cuenta falsa y salía publicado.
+            .filter((User.is_banned.is_(None)) | (User.is_banned == False))  # noqa: E712
             .order_by(Testimonial.created_at.desc()).limit(24).all())
     # `insider` is not decoration: 16 CFR 465.5 makes it a violation to publish
     # a testimonial by someone who runs the business without disclosing that
