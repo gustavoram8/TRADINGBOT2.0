@@ -406,7 +406,7 @@
       "p10.c2": "Cómo gestionas el riesgo",
       "p10.c3": "Cómo respondes a la presión",
       "p10.i1": "Entender una estrategia es una cosa; aplicarla con consistencia, operación tras operación, es otra muy distinta. Cuando los resultados no reflejan lo que sabes, la causa rara vez está en lo que te falta aprender: suele estar en cómo ejecutas, cómo gestionas el riesgo o cómo respondes a la presión del momento.",
-      "p10.i2": "Cerrar esa distancia lleva <b>años de estudio, de pruebas y de errores</b>, y la mayoría de los traders lo hace en solitario. Nosotros decidimos <b>documentar nuestro camino</b>: la estrategia que aplicamos, cómo gestionamos el riesgo, cómo trabajamos la mentalidad y el razonamiento detrás de cada decisión, explicado de principio a fin.",
+      "p10.i2": "Cerrar esa distancia lleva <b>años de estudio, de pruebas y de errores</b>, y la mayoría de los traders lo hacen en solitario. Nosotros decidimos <b>documentar nuestro camino</b>: la estrategia que aplicamos, cómo gestionamos el riesgo, cómo trabajamos la mentalidad y el razonamiento detrás de cada decisión, explicado de principio a fin.",
       "p10.i3": "<b>No se trata de copiar cómo operamos, sino de entender por qué lo hacemos así.</b> En el curso grabado lo explicamos a tu ritmo; en las sesiones uno a uno lo trabajamos sobre tus propios gráficos, para que construyas tu propio criterio.",
       "p10.forT": "¿Para quién es?",
       "p10.for1": "Ya conoces lo básico y aun así repites los mismos errores.",
