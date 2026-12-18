@@ -6,10 +6,11 @@
   <title>Find New Ways to Improve</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wdth,wght@75..100,700..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ estatico('improve.css') }}" />
+  <link rel="stylesheet" href="{{ estatico('improve_aurora.css') }}" />
 </head>
-<body class="m22">
+<body class="aur">
   <div class="amb" aria-hidden="true"></div>
 
   <header class="top">
@@ -28,101 +29,156 @@
     </div>
   </header>
 
-  <main class="stage">
-    {% include "_ment_construccion.html" %}
-    <div class="chapter plans-chapter">
-      <!-- 2026-12-13 (decisión del dueño): el embudo de 6 páginas se volvió DOS.
-           Esta es la 1ª: gancho de dos líneas y los precios en la primera
-           pantalla. Quién enseña y el formulario viven en la 2ª (/improve/apply). -->
-      <div class="eyebrow"><span data-i18n="p10.eyebrow">Tradeable mentoring</span></div>
+  <!-- 2026-12-18 (dueño): página de los programas en estilo "Aurora".
+       Orden: introducción (opciones C+D) → gráfico de una sesión 1/1 → datos →
+       para quién es → programas → qué pasa después de pagar → quién enseña →
+       condiciones completas → cierre. Estilos en improve_aurora.css. -->
+  <main class="aur-main">
+   {% include "_ment_construccion.html" %}
 
-      <h2 class="ch-title" data-i18n-html="p10.title">Knowing what to do is not the same as <span class="accent">doing it.</span></h2>
+   <header class="hero solo"><div class="wrap">
+    <div>
+     <p class="eyebrow" data-i18n="p10.eyebrow">Tradeable mentoring</p>
+     <h1 data-i18n-html="p10.title">Knowing what to do is not the same as <span class="accent">doing it.</span></h1>
+     <p class="i-lead h-lead" data-i18n-html="p10.i1a">Understanding a strategy is one thing. <span>Applying it consistently, trade after trade, is something else entirely.</span></p>
+     <p class="i-p" data-i18n="p10.i1b">Whether you are just starting out, going through a rough patch or getting good results you want to take further, the difference almost always comes down to the same three areas:</p>
+     <div class="hcauses">
+      <div class="tool cause" style="--c:#5b8cff"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h3 data-i18n="p10.c1">How you execute</h3></div>
+      <div class="tool cause" style="--c:#33f0a0"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/></svg></div><h3 data-i18n="p10.c2">How you manage risk</h3></div>
+      <div class="tool cause" style="--c:#ff5c7f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4"/></svg></div><h3 data-i18n="p10.c3">How you respond to pressure</h3></div>
+     </div>
+     <div class="intro-in hero-rest">
+      <p class="i-p" data-i18n-html="p10.i2">Closing that gap takes <b>years of study, testing and mistakes</b>, and most traders do it on their own. We decided to <b>document our path</b>: the strategy we apply, how we manage risk, how we work on mindset and the reasoning behind every decision, explained from start to finish.</p>
+      <p class="i-p i3" data-i18n-html="p10.i3"><b>The point is not to copy how we trade, but to understand why we trade that way.</b> In the recorded course we explain it at your own pace; in one-on-one sessions we work on it with your own charts, so that you build your own judgement.</p>
+     </div>
+    </div>
+   </div></header>
 
-      <!-- 2026-12-18 (dueño): vuelve la introducción, condensada en UNA página:
-           diagnóstico (no es lo mismo saber que hacer) + nuestro camino documentado (elegida por el dueño 18-dic: opciones C+D). -->
-      <div class="prose intro3">
-        <p class="i-lead" data-i18n="p10.i1a">Understanding a strategy is one thing. Applying it consistently, trade after trade, is something else entirely.</p>
-        <p data-i18n="p10.i1b">When your results do not reflect what you know, the cause is rarely something you have yet to learn. It usually lies in one of these three areas:</p>
+   <section class="sec intro band2"><div class="wrap duo2 one">
+    <div class="col-g">
+     <p class="g-cap" data-i18n="pa.gCap">This is what a 1-on-1 session looks like</p>
+     <div class="live">
+      <div class="live-h"><span class="dot"></span><span data-i18n="pa.gHead">1-on-1 session · your charts</span><span class="pill" data-i18n="pa.gMin">60 MIN</span></div>
+      <svg id="chart" viewBox="0 0 520 300" role="img" aria-hidden="true"></svg>
+      <div class="live-f">
+       <span class="chip" data-s="1" data-i18n="pa.c1">Your zone</span>
+       <span class="chip b" data-s="2" data-i18n="pa.c2">Your entry</span>
+       <span class="chip r" data-s="3" data-i18n="pa.c3">Your stop</span>
+       <span class="chip" data-s="4" data-i18n="pa.c4">Why here?</span>
       </div>
-      <div class="causes">
-        <div class="cause"><span data-i18n="p10.c1">How you execute</span></div>
-        <div class="cause"><span data-i18n="p10.c2">How you manage risk</span></div>
-        <div class="cause"><span data-i18n="p10.c3">How you respond to pressure</span></div>
-      </div>
-      <div class="prose intro3">
-        <p data-i18n-html="p10.i2">Closing that gap takes <b>years of study, testing and mistakes</b>, and most traders do it on their own. We decided to <b>document our path</b>: the strategy we apply, how we manage risk, how we work on mindset and the reasoning behind every decision, explained from start to finish.</p>
-        <p data-i18n-html="p10.i3"><b>The point is not to copy how we trade, but to understand why we trade that way.</b> In the recorded course we explain it at your own pace; in one-on-one sessions we work on it with your own charts, so that you build your own judgement.</p>
-      </div>
+     </div>
+     <div class="ctas" style="margin-top:30px;justify-content:center">
+      <a class="btn" href="#planes"><span data-i18n="pa.cta1">Choose where to start</span> <span aria-hidden="true">→</span></a>
+      <a class="ghost" href="#quien"><span data-i18n="p10.metBtn">Meet Gabriel and Mauro</span> <span aria-hidden="true">→</span></a>
+     </div>
+     <p class="price-note" data-i18n-html="pa.note">Recorded course or 1-on-1 session, <b>$99.99</b> each.</p>
+    </div>
+   </div></section>
 
-      <section class="forwho">
-        <h3 class="fw-title" data-i18n="p10.forT">Who it is for</h3>
-        <p class="fw-lead" data-i18n="p10.forLead">You do not need to be struggling to want to improve. It is for any trader who wants to keep growing:</p>
-        <div class="fw-grid">
-          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f1t">Just starting out</b><span data-i18n="p10.f1d">You want to learn on solid foundations from day one.</span></div></div>
-          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f2t">Trading for a while</b><span data-i18n="p10.f2d">You have experience and want to refine your method.</span></div></div>
-          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f3t">Going through a rough patch</b><span data-i18n="p10.f3d">You want to understand what is not working and how to fix it.</span></div></div>
-          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f4t">Doing well</b><span data-i18n="p10.f4d">You want to consolidate what works and take it further.</span></div></div>
-          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f5t">Looking for more precise entries</b><span data-i18n="p10.f5d">You want to understand what separates your winning trades from your losing ones.</span></div></div>
-          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f6t">Working on risk management</b><span data-i18n="p10.f6d">You want to manage risk with a clear, consistent plan.</span></div></div>
-          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f7t">Looking for a community</b><span data-i18n="p10.f7d">You want to be part of an active community of traders.</span></div></div>
-          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f8t">Open to other perspectives</b><span data-i18n="p10.f8d">You want to meet other traders and compare how you trade.</span></div></div>
-        </div>
-        <p class="fw-not" data-i18n-html="p10.notLine"><b>It is not for you</b> if you are looking for signals or for someone to trade for you.</p>
-      </section>
+   <section class="stats"><div class="wrap">
+    <div class="stat"><div class="n" data-count="60">60</div><div class="l" data-i18n="pa.s1l">minutes per session</div><div class="s" data-i18n="pa.s1s">One hour with you and your charts</div></div>
+    <div class="stat"><div class="n" data-i18n="pa.s2n">1-on-1</div><div class="l" data-i18n="pa.s2l">private video call</div><div class="s" data-i18n="pa.s2s">With Gabriel or Mauro</div></div>
+    <div class="stat"><div class="n">2</div><div class="l" data-i18n="pa.s3l">languages</div><div class="s" data-i18n="pa.s3s">Spanish and English</div></div>
+    <div class="stat"><div class="n">∞</div><div class="l" data-i18n="pa.s4l">course access</div><div class="s" data-i18n="pa.s4s">For life, including new classes</div></div>
+   </div></section>
 
-      <p class="pl-lead" data-i18n="p10.lead">Choose where to start.</p>
+   <section class="sec forwho-sec"><div class="wrap tc">
+    <p class="eyebrow rv" data-i18n="p10.forT">Who it is for</p>
+    <h2 class="h2 rv" data-i18n="pa.forH">You do not need to be struggling to want to improve.</h2>
+    <p class="lead rv" data-i18n="pa.forL">It is for any trader who wants to keep growing:</p>
+    <div class="grid4" id="forwho">
+    <div class="tool rv d0" style="--c:#33f0a0"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20v-8"/><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></div><h3 data-i18n="p10.f1t">Just starting out</h3><p data-i18n="p10.f1d">You want to learn on solid foundations from day one.</p></div>
+    <div class="tool rv d1" style="--c:#ffc24d"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-i18n="p10.f2t">Trading for a while</h3><p data-i18n="p10.f2d">You have experience and want to refine your method.</p></div>
+    <div class="tool rv d2" style="--c:#ff5c7f"><div class="ico"><svg viewBox="0 0 24 24"><polyline points="3 7 9 13 13 9 21 17"/><polyline points="15 17 21 17 21 11"/></svg></div><h3 data-i18n="p10.f3t">Going through a rough patch</h3><p data-i18n="p10.f3d">You want to understand what is not working and how to fix it.</p></div>
+    <div class="tool rv d3" style="--c:#5b8cff"><div class="ico"><svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg></div><h3 data-i18n="p10.f4t">Doing well</h3><p data-i18n="p10.f4d">You want to consolidate what works and take it further.</p></div>
+    <div class="tool rv d0" style="--c:#b28dff"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-i18n="p10.f5t">Looking for more precise entries</h3><p data-i18n="p10.f5d">You want to understand what separates your winning trades from your losing ones.</p></div>
+    <div class="tool rv d1" style="--c:#2ee6d6"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/></svg></div><h3 data-i18n="p10.f6t">Working on risk management</h3><p data-i18n="p10.f6d">You want to manage risk with a clear, consistent plan.</p></div>
+    <div class="tool rv d2" style="--c:#ff8a4d"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.3 3.2-5 6-5s5.2 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.6.1 4.3 1.6 5 4.8"/></svg></div><h3 data-i18n="p10.f7t">Looking for a community</h3><p data-i18n="p10.f7d">You want to be part of an active community of traders.</p></div>
+    <div class="tool rv d3" style="--c:#5b8cff"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3 data-i18n="p10.f8t">Open to other perspectives</h3><p data-i18n="p10.f8d">You want to meet other traders and compare how you trade.</p></div>
+    </div>
+    <p class="not rv" data-i18n-html="p10.notLine"><b>It is not for you</b> if you are looking for signals or for someone to trade for you.</p>
+   </div></section>
 
+   <section class="sec" id="planes"><div class="wrap tc">
+    <p class="eyebrow rv" data-i18n="pa.progE">Programs</p>
+    <h2 class="h2 rv" data-i18n="p10.lead">Choose where to start.</h2>
+    <p class="lead rv" data-i18n="pa.progL">A one-time payment for the course, a payment per session for 1-on-1. No subscriptions.</p>
+    <!-- Dos productos: 01 = curso grabado, pago único. 02 = sesión 1/1 de una
+         hora, que se reserva eligiendo un cupo en el calendario del mes. -->
+    <div class="plans">
+     <article class="plan feat rv d1">
+      <span class="badge" data-i18n="p7.aBadge">Immediate access</span>
+      <div class="pname" data-i18n="p7.aLabel">Program 01 · Recorded course</div>
+      <p class="ptag" data-i18n="p7.aTag">How we trade, explained from start to finish.</p>
+      <div class="price"><span class="c">$</span><span class="pamt">99.99</span><span class="p" data-i18n="p7.once">one-time payment</span></div>
+      <div class="pdiv"></div>
+      <ul class="feats">
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a1">Our strategy, our mindset and our risk management, in recorded classes.</span></li>
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a2">Real trades on video, with the reasoning behind every decision.</span></li>
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a3">Lifetime access, including the new classes we add on this subject.</span></li>
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a5">Leave your questions under each class and we will answer them.</span></li>
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a4">Includes the private Tradeable community.</span></li>
+      </ul>
+      {% if ment_locked %}
+      <button type="button" class="buy mlocked" disabled data-i18n="mlock.btn">🔒 Under construction</button>
+      {% else %}
+      <button type="button" class="buy selectable" data-sku="course" data-name-key="p7.aName" data-price="$99.99" data-i18n="mcart.choose">Choose</button>
+      {% endif %}
+     </article>
+     <article class="plan blue rv d2">
+      <span class="badge" data-i18n="p7.bBadge">Limited slots</span>
+      <div class="pname" data-i18n="p7.bLabel">Program 02 · 1-on-1 session</div>
+      <p class="ptag" data-i18n="p7.bTag">One hour with you and your charts.</p>
+      <div class="price"><span class="c">$</span><span class="pamt">99.99</span><span class="p" data-i18n="p7.perSession">per 1-hour session</span></div>
+      <div class="pdiv"></div>
+      <ul class="feats">
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b1">A private one-hour video call with Gabriel or Mauro.</span></li>
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b2">We review your trades, your charts and your questions together.</span></li>
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b3">One week a month, with limited slots: you choose the day and time.</span></li>
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b5">In Spanish or English, depending on who leads the session.</span></li>
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b4">Includes the private Tradeable community.</span></li>
+       <li><span class="ck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b6">Cancel at least 24 hours in advance and you get your money back.</span></li>
+      </ul>
+      <button type="button" class="buy" disabled data-i18n="p7.soon">Calendar coming soon</button>
+     </article>
+    </div>
+    <p class="reassure" data-i18n="p7.reassure">This is an educational program: it is not financial advice or a signal service, and it does not promise results. Trading involves a risk of loss.</p>
+   </div></section>
 
-      <!-- Plan cards (2026-12-08): la oferta nueva tiene DOS productos.
-           01 = curso grabado, pago único. 02 = mentoría 1/1 de una hora, que se
-           reserva eligiendo un cupo en el calendario de la semana de 1/1. -->
-      <div class="plans plans-2">
-        <section class="pcard">
-          <div class="pbadge" data-i18n="p7.aBadge">Immediate access</div>
-          <div class="pname" data-i18n="p7.aLabel">Program 01 · Recorded course</div>
-          <div class="ptag" data-i18n="p7.aTag">How we trade, explained from start to finish.</div>
-          <div class="pprice"><span class="pcur">$</span><span class="pamt">99.99</span><span class="pper" data-i18n="p7.once">one-time payment</span></div>
-          <div class="pdivider"></div>
-          <ul class="pfeat">
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a1">Our strategy, our mindset and our risk management, in recorded classes.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a2">Real trades on video, with the reasoning behind every decision.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a3">Lifetime access, including the new classes we add on this subject.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a5">Leave your questions under each class and we will answer them.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a4">Includes the private Tradeable community.</span></li>
-          </ul>
-          {% if ment_locked %}
-          <button type="button" class="buy mlocked" disabled data-i18n="mlock.btn">🔒 Under construction</button>
-          {% else %}
-          <button type="button" class="buy selectable" data-sku="course" data-name-key="p7.aName" data-price="$99.99" data-i18n="mcart.choose">Choose</button>
-          {% endif %}
-        </section>
-        <section class="pcard">
-          <div class="pbadge" data-i18n="p7.bBadge">Limited slots</div>
-          <div class="pname" data-i18n="p7.bLabel">Program 02 · 1-on-1 mentoring</div>
-          <div class="ptag" data-i18n="p7.bTag">One hour with you and your charts.</div>
-          <div class="pprice"><span class="pcur">$</span><span class="pamt">99.99</span><span class="pper" data-i18n="p7.perSession">per 1-hour session</span></div>
-          <div class="pdivider"></div>
-          <ul class="pfeat">
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b1">A private one-hour video call with Gabriel or Mauro.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b2">We review your trades, your charts and your questions together.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b3">One week a month, with limited slots: you choose the day and time.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b5">In Spanish or English, depending on who leads the session.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b4">Includes the private Tradeable community.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b6">Cancel at least 24 hours in advance and you get your money back.</span></li>
-          </ul>
-          <button type="button" class="buy" disabled data-i18n="p7.soon">Calendar coming soon</button>
-        </section>
-      </div>
-      <a class="pl-next" href="/improve/apply">
-        <span class="pl-av"><i>G</i><i>M</i></span>
-        <span class="pl-next-txt"><span class="pl-next-t" data-i18n="p10.metTitle">Who teaches?</span>
-          <span class="pl-next-s" data-i18n="p10.metSub">Their background, their specialty and the language each one teaches in.</span></span>
-        <span class="pl-next-b"><span data-i18n="p10.metBtn">Meet Gabriel and Mauro</span> →</span>
-      </a>
+   <section class="sec"><div class="wrap tc">
+    <p class="eyebrow rv" data-i18n="pa.howE">How it works</p>
+    <h2 class="h2 rv" data-i18n="pa.howH">What happens after you pay.</h2>
+    <div class="steps">
+     <div class="track rv d1" style="--c:#4fe3ff"><h3 data-i18n="p7.aName">Recorded course</h3>
+    <div class="step"><i>1</i><div><b data-i18n="pa.a1t">You pay once</b><span data-i18n="pa.a1d">No subscription and no recurring charges.</span></div></div>
+    <div class="step"><i>2</i><div><b data-i18n="pa.a2t">You enter your members area</b><span data-i18n="pa.a2d">The classes are available right away, to watch at your own pace.</span></div></div>
+    <div class="step"><i>3</i><div><b data-i18n="pa.a3t">Questions under each class</b><span data-i18n="pa.a3d">We answer you right there, and you join the private community.</span></div></div>
+     </div>
+     <div class="track rv d2" style="--c:#5b8cff"><h3 data-i18n="pa.hB">1-on-1 session</h3>
+    <div class="step"><i>1</i><div><b data-i18n="pa.b1t">You choose the day and time</b><span data-i18n="pa.b1d">Within the month’s session week, with limited slots.</span></div></div>
+    <div class="step"><i>2</i><div><b data-i18n="pa.b2t">One hour by video call</b><span data-i18n="pa.b2d">We work on your trades and your charts, in Spanish or English.</span></div></div>
+    <div class="step"><i>3</i><div><b data-i18n="pa.b3t">Cancel 24 hours ahead if you need to</b><span data-i18n="pa.b3d">And we refund the full amount of the session.</span></div></div>
+     </div>
+    </div>
+   </div></section>
 
-      <details class="pl-conds">
-        <summary><span class="cs-ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span><span class="cs-tx"><span data-i18n="p9.title">Key conditions — please read before purchasing</span><small data-i18n="p9.sub">Includes the course refund policy and the cancellation policy for 1-on-1 sessions.</small></span></summary>
-        <ul>
+   <hr class="rule">
+
+   <section class="sec" id="quien"><div class="wrap tc">
+    <p class="eyebrow rv" data-i18n="p10.metTitle">Who teaches?</p>
+    <h2 class="h2 rv" data-i18n="pa.whoH">Two traders, two ways of explaining it.</h2>
+    <p class="lead rv" data-i18n="p10.metSub">Their background, their specialty and the language each one teaches in.</p>
+    <div class="people">
+     <a class="tool person rv d1" href="/improve/apply" style="--c:#5b8cff"><div class="av">G</div><div><h3>Gabriel</h3><div class="tags"><span data-i18n="p5.clEs">Spanish</span><span data-i18n="p5.clEn">English</span></div></div></a>
+     <a class="tool person rv d2" href="/improve/apply" style="--c:#4fe3ff"><div class="av">M</div><div><h3>Mauro</h3><div class="tags"><span data-i18n="p5.clEs">Spanish</span></div></div></a>
+    </div>
+    <a class="ghost more" href="/improve/apply"><span data-i18n="p10.metBtn">Meet Gabriel and Mauro</span> →</a>
+   </div></section>
+
+   <section class="sec" style="padding-top:0"><div class="wrap">
+    <details class="pl-conds">
+     <summary><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><span class="t"><b data-i18n="p9.title">Key conditions — please read before purchasing</b><span data-i18n="p9.sub">Includes the course refund policy and the cancellation policy for 1-on-1 sessions.</span></span></summary>
+     <ul>
           <li data-i18n-html="p9.refund"><b>The course is non-refundable.</b> Because access is granted immediately upon payment, the course payment is non-refundable, to the extent permitted by applicable law. Please review the description of the course content before purchasing.</li>
           <li data-i18n-html="p9.course"><b>Recorded course.</b> Access is personal and non-transferable, and the content is available for viewing on the platform only. Downloading, recording, reproducing or sharing it is not permitted.</li>
           <li data-i18n-html="p9.scope"><b>Course scope.</b> The payment covers this course and the classes added to it on the same subject matter. Tradeable determines which content constitutes a new course or programme on a different subject; such products are independent and may be sold separately. Content already included in your purchase is never withdrawn in order to be sold again.</li>
@@ -141,8 +197,16 @@
         </ul>
         <p class="pl-more"><span data-i18n="p9.more">These conditions summarise the Terms and Conditions, which govern in the event of any discrepancy.</span> <a href="/terms" target="_blank" rel="noopener" data-i18n="p9.link">Read the Terms and Conditions</a></p>
       </details>
-      <p class="reassure" data-i18n="p7.reassure">This is an educational program: it is not financial advice or a signal service, and it does not promise results. Trading involves a risk of loss.</p>
+   </div></section>
+
+   <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="final rv">
+     <p class="eyebrow" data-i18n="p10.eyebrow">Tradeable mentoring</p>
+     <h2 class="h2" data-i18n="pa.finH">Build your own judgement.</h2>
+     <p class="lead" data-i18n="pa.finL">Start at your own pace with the course, or bring your charts to a one-on-one session.</p>
+     <div class="ctas"><a class="btn" href="#planes"><span data-i18n="pa.finB">Choose the course</span> <span aria-hidden="true">→</span></a><a class="ghost" href="#planes" data-i18n="pa.finG">See the 1-on-1 session</a></div>
     </div>
+   </div></section>
   </main>
 
   <footer class="legal" data-i18n="legal">
@@ -221,6 +285,61 @@
       });
     }
     if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+  })();
+  </script>
+
+  <script>
+  /* Aurora: gráfico animado de una sesión 1/1, aparición al hacer scroll y
+     contador. Los textos del gráfico salen del diccionario (pa.*), así que
+     cambian con el idioma. */
+  (function(){
+    var body=document.body; body.classList.add('js');
+    var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function L(k,d){ try{ var t=window.ImproveI18N.dict[window.ImproveI18N.current()]; return (t&&t[k])||d; }catch(e){ return d; } }
+    function esc(t){ return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+    var svg=document.getElementById('chart');
+    if(svg){
+      var N=34,w=520,h=300,pad=14,cw=(w-pad*2)/N,seed=7;
+      var rnd=function(){ seed=(seed*16807)%2147483647; return seed/2147483647; };
+      var Y=[236,226,231,214,205,210,192,180,186,168,158,150,138,146,162,176,170,188,198,194,206,196,184,190,170,158,164,146,134,140,122,112,118,100];
+      var C=Y.map(function(c,i){ var o=i?Y[i-1]:242; return {o:o,c:c,hi:Math.min(o,c)-4-rnd()*9,lo:Math.max(o,c)+4+rnd()*9}; });
+      var shown=0,stage=0;
+      var up='#33f0a0',dn='#ff5c7f',gr='rgba(160,200,255,.07)',ac='#4fe3ff',bl='#5b8cff',ink='#ffffff',card='#071233';
+      var draw=function(){
+        var g='',z='',k='',y,x,i;
+        for(y=40;y<h;y+=52) g+='<line x1="0" x2="'+w+'" y1="'+y+'" y2="'+y+'" stroke="'+gr+'"/>';
+        for(x=60;x<w;x+=86) g+='<line y1="0" y2="'+h+'" x1="'+x+'" x2="'+x+'" stroke="'+gr+'"/>';
+        if(stage>=1) z+='<rect x="'+(pad+cw*11)+'" y="182" width="'+(w-pad-(pad+cw*11))+'" height="34" fill="'+ac+'" fill-opacity=".14" stroke="'+ac+'" stroke-opacity=".6" stroke-dasharray="4 3" rx="3"/><text x="'+(pad+cw*11+6)+'" y="177" font-size="11" font-weight="800" fill="'+ac+'">'+esc(L('pa.zone','YOUR ZONE'))+'</text>';
+        if(stage>=2) z+='<line x1="'+(pad+cw*21)+'" x2="'+(w-pad)+'" y1="190" y2="190" stroke="'+bl+'" stroke-width="2"/><circle cx="'+(pad+cw*21.5)+'" cy="190" r="5" fill="'+bl+'"/><text x="'+(w-pad-6)+'" y="185" text-anchor="end" font-size="11" font-weight="800" fill="'+bl+'">'+esc(L('pa.entry','ENTRY'))+'</text>';
+        if(stage>=3) z+='<line x1="'+(pad+cw*21)+'" x2="'+(w-pad)+'" y1="232" y2="232" stroke="'+dn+'" stroke-width="2" stroke-dasharray="6 4"/><text x="'+(pad+cw*21)+'" y="249" font-size="11" font-weight="800" fill="'+dn+'">'+esc(L('pa.stop','STOP'))+'</text>';
+        if(stage>=4){
+          var q=L('pa.q','Why did you enter here?'), bw=Math.max(150,Math.round(28+q.length*7.1));
+          z+='<g transform="translate('+(pad+cw)+',18)"><rect width="'+bw+'" height="44" rx="10" fill="'+card+'" stroke="'+ac+'" stroke-width="1.5"/><text x="14" y="19" font-size="11" font-weight="800" fill="'+ac+'">'+esc(L('pa.who',''))+'</text><text x="14" y="34" font-size="12.5" font-weight="700" fill="'+ink+'">'+esc(q)+'</text></g><path d="M'+(pad+cw+bw)+' 46 Q '+(pad+cw*18)+' 60 '+(pad+cw*21.3)+' 182" fill="none" stroke="'+ac+'" stroke-width="1.6" stroke-dasharray="3 3"/>';
+        }
+        for(i=0;i<shown;i++){ var d=C[i],cx=pad+cw*i+cw/2,col=d.c<d.o?up:dn,top=Math.min(d.o,d.c),bh=Math.max(2,Math.abs(d.c-d.o));
+          k+='<line x1="'+cx+'" x2="'+cx+'" y1="'+d.hi+'" y2="'+d.lo+'" stroke="'+col+'" stroke-width="1.4"/><rect x="'+(cx-cw*.32)+'" y="'+top+'" width="'+(cw*.64)+'" height="'+bh+'" rx="1" fill="'+col+'"/>'; }
+        svg.innerHTML=g+z+k;
+        document.querySelectorAll('.live .chip').forEach(function(c){ c.classList.toggle('on', +c.getAttribute('data-s')<=stage); });
+      };
+      var tick=function(){
+        if(shown<22){ shown++; draw(); setTimeout(tick,90); return; }
+        if(stage<4){ stage++; draw(); setTimeout(tick,900); return; }
+        if(shown<N){ shown++; draw(); setTimeout(tick,160); return; }
+        setTimeout(function(){ shown=0; stage=0; tick(); },3200);
+      };
+      if(still){ shown=N; stage=4; draw(); } else tick();
+      // al cambiar de idioma, redibujar con las etiquetas nuevas
+      document.querySelectorAll('.lang-switch [data-lang]').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(draw,0); }); });
+      document.addEventListener('DOMContentLoaded',function(){ setTimeout(draw,0); });
+    }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.12});
+      document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+      var n=document.querySelector('[data-count]');
+      if(n&&!still){ var io2=new IntersectionObserver(function(es){ if(!es[0].isIntersecting) return; io2.disconnect(); var v=0,t=setInterval(function(){ v+=3; n.textContent=Math.min(v,60); if(v>=60) clearInterval(t); },22); }); io2.observe(n); }
+    } else {
+      document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+    }
   })();
   </script>
 
