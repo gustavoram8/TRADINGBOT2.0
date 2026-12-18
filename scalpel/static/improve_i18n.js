@@ -8,9 +8,14 @@
 (function () {
   var T = {
     en: {
+      "p10.i1a": "Understanding a strategy is one thing. Applying it consistently, trade after trade, is something else entirely.",
+      "p10.i1b": "When your results do not reflect what you know, the cause is rarely something you have yet to learn. It usually lies in one of these three areas:",
+      "p10.c1": "How you execute",
+      "p10.c2": "How you manage risk",
+      "p10.c3": "How you respond to pressure",
       "p10.i1": "Understanding a strategy is one thing; applying it consistently, trade after trade, is something else entirely. When your results do not reflect what you know, the cause is rarely something you have yet to learn: it usually lies in how you execute, how you manage risk or how you respond to pressure in the moment.",
-      "p10.i2": "Closing that gap takes years of study, testing and mistakes, and most traders do it on their own. We decided to document our path: the strategy we apply, how we manage risk, how we work on mindset and the reasoning behind every decision, explained from start to finish.",
-      "p10.i3": "The point is not to copy how we trade, but to understand why we trade that way. In the recorded course we explain it at your own pace; in one-on-one sessions we work on it with your own charts, so that you build your own judgement.",
+      "p10.i2": "Closing that gap takes <b>years of study, testing and mistakes</b>, and most traders do it on their own. We decided to <b>document our path</b>: the strategy we apply, how we manage risk, how we work on mindset and the reasoning behind every decision, explained from start to finish.",
+      "p10.i3": "<b>The point is not to copy how we trade, but to understand why we trade that way.</b> In the recorded course we explain it at your own pace; in one-on-one sessions we work on it with your own charts, so that you build your own judgement.",
       "p10.forT": "It is for you if…",
       "p10.for1": "You already know the basics and still repeat the same mistakes.",
       "p10.for2": "You know what to do, but when it is time to execute you hesitate or break your own rules.",
@@ -255,9 +260,14 @@
       
       },
     es: {
+      "p10.i1a": "Entender una estrategia es una cosa. Aplicarla con consistencia, operación tras operación, es otra muy distinta.",
+      "p10.i1b": "Cuando los resultados no reflejan lo que sabes, la causa rara vez está en lo que te falta aprender. Suele estar en uno de estos tres puntos:",
+      "p10.c1": "Cómo ejecutas",
+      "p10.c2": "Cómo gestionas el riesgo",
+      "p10.c3": "Cómo respondes a la presión",
       "p10.i1": "Entender una estrategia es una cosa; aplicarla con consistencia, operación tras operación, es otra muy distinta. Cuando los resultados no reflejan lo que sabes, la causa rara vez está en lo que te falta aprender: suele estar en cómo ejecutas, cómo gestionas el riesgo o cómo respondes a la presión del momento.",
-      "p10.i2": "Cerrar esa distancia lleva años de estudio, de pruebas y de errores, y la mayoría de los traders lo hace en solitario. Nosotros decidimos documentar nuestro camino: la estrategia que aplicamos, cómo gestionamos el riesgo, cómo trabajamos la mentalidad y el razonamiento detrás de cada decisión, explicado de principio a fin.",
-      "p10.i3": "No se trata de copiar cómo operamos, sino de entender por qué lo hacemos así. En el curso grabado lo explicamos a tu ritmo; en las sesiones uno a uno lo trabajamos sobre tus propios gráficos, para que construyas tu propio criterio.",
+      "p10.i2": "Cerrar esa distancia lleva <b>años de estudio, de pruebas y de errores</b>, y la mayoría de los traders lo hace en solitario. Nosotros decidimos <b>documentar nuestro camino</b>: la estrategia que aplicamos, cómo gestionamos el riesgo, cómo trabajamos la mentalidad y el razonamiento detrás de cada decisión, explicado de principio a fin.",
+      "p10.i3": "<b>No se trata de copiar cómo operamos, sino de entender por qué lo hacemos así.</b> En el curso grabado lo explicamos a tu ritmo; en las sesiones uno a uno lo trabajamos sobre tus propios gráficos, para que construyas tu propio criterio.",
       "p10.forT": "Es para ti si…",
       "p10.for1": "Ya conoces lo básico y aun así repites los mismos errores.",
       "p10.for2": "Sabes lo que tienes que hacer, pero al momento de ejecutar dudas o te saltas tus reglas.",
@@ -497,9 +507,14 @@
       
       },
     fr: {
+      "p10.i1a": "Comprendre une stratégie est une chose. L’appliquer avec constance, opération après opération, en est une tout autre.",
+      "p10.i1b": "Lorsque vos résultats ne reflètent pas ce que vous savez, la cause se trouve rarement dans ce qu’il vous reste à apprendre. Elle tient le plus souvent à l’un de ces trois points :",
+      "p10.c1": "Votre façon d’exécuter",
+      "p10.c2": "Votre gestion du risque",
+      "p10.c3": "Votre réaction à la pression",
       "p10.i1": "Comprendre une stratégie est une chose ; l’appliquer avec constance, opération après opération, en est une tout autre. Lorsque vos résultats ne reflètent pas ce que vous savez, la cause se trouve rarement dans ce qu’il vous reste à apprendre : elle tient le plus souvent à votre façon d’exécuter, de gérer le risque ou de réagir à la pression du moment.",
-      "p10.i2": "Combler cet écart demande des années d’étude, d’essais et d’erreurs, et la plupart des traders le font seuls. Nous avons choisi de documenter notre propre parcours : la stratégie que nous appliquons, notre gestion du risque, notre travail sur l’état d’esprit et le raisonnement derrière chaque décision, expliqués du début à la fin.",
-      "p10.i3": "Il ne s’agit pas de copier notre façon de trader, mais de comprendre pourquoi nous tradons ainsi. Dans le cours enregistré, nous l’expliquons à votre rythme ; lors des séances en tête-à-tête, nous le travaillons sur vos propres graphiques, pour que vous construisiez votre propre jugement.",
+      "p10.i2": "Combler cet écart demande <b>des années d’étude, d’essais et d’erreurs</b>, et la plupart des traders le font seuls. Nous avons choisi de <b>documenter notre propre parcours</b> : la stratégie que nous appliquons, notre gestion du risque, notre travail sur l’état d’esprit et le raisonnement derrière chaque décision, expliqués du début à la fin.",
+      "p10.i3": "<b>Il ne s’agit pas de copier notre façon de trader, mais de comprendre pourquoi nous tradons ainsi.</b> Dans le cours enregistré, nous l’expliquons à votre rythme ; lors des séances en tête-à-tête, nous le travaillons sur vos propres graphiques, pour que vous construisiez votre propre jugement.",
       "p10.forT": "C’est pour vous si…",
       "p10.for1": "Vous connaissez déjà les bases et répétez pourtant les mêmes erreurs.",
       "p10.for2": "Vous savez ce qu’il faut faire, mais au moment d’exécuter vous hésitez ou enfreignez vos propres règles.",
@@ -739,9 +754,14 @@
       
       },
     pt: {
+      "p10.i1a": "Entender uma estratégia é uma coisa. Aplicá-la com consistência, operação após operação, é outra bem diferente.",
+      "p10.i1b": "Quando os resultados não refletem o que você sabe, a causa raramente está no que falta aprender. Costuma estar em um destes três pontos:",
+      "p10.c1": "Como você executa",
+      "p10.c2": "Como gerencia o risco",
+      "p10.c3": "Como reage à pressão",
       "p10.i1": "Entender uma estratégia é uma coisa; aplicá-la com consistência, operação após operação, é outra bem diferente. Quando os resultados não refletem o que você sabe, a causa raramente está no que falta aprender: costuma estar em como você executa, como gerencia o risco ou como reage à pressão do momento.",
-      "p10.i2": "Fechar essa distância leva anos de estudo, de testes e de erros, e a maioria dos traders faz isso sozinha. Nós decidimos documentar o nosso caminho: a estratégia que aplicamos, como gerenciamos o risco, como trabalhamos a mentalidade e o raciocínio por trás de cada decisão, explicados do início ao fim.",
-      "p10.i3": "Não se trata de copiar como operamos, mas de entender por que operamos assim. No curso gravado explicamos no seu ritmo; nas sessões individuais trabalhamos sobre os seus próprios gráficos, para que você construa o seu próprio critério.",
+      "p10.i2": "Fechar essa distância leva <b>anos de estudo, de testes e de erros</b>, e a maioria dos traders faz isso sozinha. Nós decidimos <b>documentar o nosso caminho</b>: a estratégia que aplicamos, como gerenciamos o risco, como trabalhamos a mentalidade e o raciocínio por trás de cada decisão, explicados do início ao fim.",
+      "p10.i3": "<b>Não se trata de copiar como operamos, mas de entender por que operamos assim.</b> No curso gravado explicamos no seu ritmo; nas sessões individuais trabalhamos sobre os seus próprios gráficos, para que você construa o seu próprio critério.",
       "p10.forT": "É para você se…",
       "p10.for1": "Você já conhece o básico e mesmo assim repete os mesmos erros.",
       "p10.for2": "Você sabe o que tem que fazer, mas na hora de executar hesita ou quebra as próprias regras.",
