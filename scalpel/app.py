@@ -1483,8 +1483,8 @@ def launch_discount_for(cycle, user=None):
 #    aquí para que los pedidos que ya existan se sigan leyendo bien.
 #    `needs_slot`: solo se compra eligiendo un cupo (fase 2, calendario).
 MENTORSHIP_SKUS = {
-    'course':      {'label': 'Recorded course',       'price': 100.0, 'kind': 'library',  'meetings': 0},
-    'one_on_one':  {'label': '1-on-1 session (1 hour)', 'price': 100.0, 'kind': 'meetings', 'meetings': 1,
+    'course':      {'label': 'Recorded course',       'price': 99.99, 'kind': 'library',  'meetings': 0},
+    'one_on_one':  {'label': '1-on-1 session (1 hour)', 'price': 99.99, 'kind': 'meetings', 'meetings': 1,
                     'needs_slot': True},
     'meet_single': {'label': 'Single meeting',        'price': 100.0, 'kind': 'meetings', 'meetings': 1, 'retired': True},
     'meet3':       {'label': '3 meetings / month',    'price': 270.0, 'kind': 'meetings', 'meetings': 3, 'retired': True},

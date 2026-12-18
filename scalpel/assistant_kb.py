@@ -65,7 +65,7 @@ pantalla no hay columna derecha.
 
 def construir(PLAN_PRICING, PLAN_LIMITS, PROJECT_LIMITS, precio_pdf,
               anuales_on=False, mentoria_on=False, movil=False,
-              mentoria_ventas=False, precio_curso=100, precio_1a1=100,
+              mentoria_ventas=False, precio_curso=99.99, precio_1a1=99.99,
               oferta_pct=0):
     """Arma el dossier con los números REALES de la aplicación."""
     std = PLAN_PRICING.get('standard', {}).get('monthly', 0)
@@ -294,34 +294,37 @@ def _mentorias(ventas_abiertas, precio_curso, precio_1a1):
 ## MENTORÍAS (programa educativo de Tradeable)
 ESTADO HOY: %(estado)s
 Dónde: /improve/plans (los dos productos con su precio y las condiciones
-clave) y /improve/apply (los mentores y el formulario para la sesión 1/1; el
+clave) y /improve/apply (quién enseña y el formulario para la sesión 1/1; el
 curso no lo necesita). Quien ya compró entra a su área de miembros desde esa
 misma sección.
 
 Dos productos, los dos EDUCATIVOS (no son asesoría financiera ni señales):
 1. **Curso grabado** — pago único de $%(curso).2f; no se renueva. Clases grabadas
    de estrategia, mindset y gestión de riesgo, con comentarios, notas y un
-   buzón de preguntas para los mentores (sin plazo de respuesta garantizado).
+   buzón de preguntas (sin plazo de respuesta garantizado).
    Incluye las clases que se le sumen sobre la misma materia; los cursos nuevos
    de otra temática se venden aparte. Solo se ve dentro del área de miembros
    (no se descarga). No es reembolsable: al pagar se marca una casilla de
    acceso inmediato y renuncia al derecho de desistimiento.
 2. **Sesión 1/1** — $%(uno).2f por sesión de hasta 60 minutos, por videollamada
-   con un mentor. Se ofrecen durante una semana concreta al mes, con plazas
+   con Gabriel o con Mauro. Se ofrecen durante una semana concreta al mes, con plazas
    limitadas, eligiendo día y hora en un calendario. Se imparten SOLO en
    español o en inglés. NO hay sesiones en francés, portugués ni ningún otro
-   idioma, con ningún mentor: si lo piden, la respuesta es NO.
+   idioma, con ninguno de los dos: si lo piden, la respuesta es NO.
 Cualquier compra (el curso o al menos una sesión) da acceso a la **comunidad
 privada**, "de por vida": mientras la cuenta siga activa y Tradeable opere la
 comunidad (si se cerrara, se avisa con 30 días). Tiene normas: no se venden
 señales ni servicios, no hay enlaces de referidos, no se comparte contenido de
 pago ni se falta al respeto; incumplirlas puede costar el acceso.
 
-Los mentores: **Gabriel Celis** (inglés y español; ICT, especialidad OTE) y
+Quién enseña: **Gabriel Celis** (inglés y español; ICT, especialidad OTE) y
 **Mauro Ramírez** (SOLO español; ICT, especialidad IFVG). Ninguno de los dos
 da sesiones en francés ni en portugués. Solo das esto y lo que
 dice su tarjeta en la página. NO hablas de sus resultados, ganancias, cuentas
 fondeadas ni cifras, ni de quién es dueño de Tradeable.
+🔴 NUNCA los llames "mentores" ni "tu mentor" (decisión del dueño): di sus
+nombres, o "instructores" si hace falta un genérico. "Mentoría" como nombre
+del programa sí se puede usar.
 
 Reglas de las sesiones 1/1 (están publicadas en las condiciones clave de
 /improve/plans y en la Sección 20 de /terms; puedes explicarlas tal cual):
@@ -330,12 +333,12 @@ Reglas de las sesiones 1/1 (están publicadas en las condiciones clave de
   otra sesión.
 - Cancelar con 24 horas o más de antelación: se reembolsa. Con menos de 24
   horas, o no presentarse: la sesión se considera dada.
-- El mentor espera 15 minutos; después cuenta como no presentarse.
-- Si cancela el mentor o Tradeable: se reembolsa esa sesión.
+- El instructor espera 15 minutos; después cuenta como no presentarse.
+- Si cancela el instructor o Tradeable: se reembolsa esa sesión.
 - Fallos de la conexión o del equipo del alumno no dan derecho a nada; si el
-  fallo es de Tradeable o del mentor, se reprograma o se reembolsa.
+  fallo es de Tradeable o del instructor, se reprograma o se reembolsa.
 - No se graban de forma habitual; solo con permiso de las dos partes.
-- Los mentores no dan señales, no dicen qué operar, no operan por el alumno ni
+- Los instructores no dan señales, no dicen qué operar, no operan por el alumno ni
   gestionan cuentas.
 Para CANCELAR o PEDIR un reembolso concreto: /contact. Tú nunca confirmas que a
 alguien le corresponde un reembolso: explicas la regla publicada y lo mandas a

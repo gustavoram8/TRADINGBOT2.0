@@ -502,3 +502,13 @@ details.pl-conds[open] summary{margin-bottom:10px}
 .af-done{text-align:left}
 .af-done h3{margin-bottom:6px}
 @media (max-width:560px){.pl-next{flex-direction:column;align-items:flex-start}}
+
+/* 2026-12-18 — intro condensada de /improve/plans: para quién es / no es */
+.duo.fit{max-width:760px; margin-left:auto; margin-right:auto}
+.duo.fit ul{margin:10px 0 0; padding-left:18px}
+.duo.fit li{font-size:14px; color:var(--muted); line-height:1.6; margin:7px 0}
+.duo.fit .way.not .wlabel{color:var(--muted)}
+.pl-lead{max-width:760px; margin:30px auto 0; font-size:clamp(16px,2.4vw,18px); font-weight:500; color:var(--ink); line-height:1.6;
+  opacity:0; animation:imp-rise .9s ease .7s forwards}
+.plans-chapter .prose p{text-align:left}
+.duo.fit .way{text-align:left}

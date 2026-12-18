@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/improve.css" />
+  <link rel="stylesheet" href="{{ estatico('improve.css') }}" />
 </head>
 <body>
   <div class="amb" aria-hidden="true"></div>
@@ -59,12 +59,12 @@
           <li><span class="ic">✓</span><span data-i18n="p7.a1">Our strategy, our mindset and our risk management, in recorded classes.</span></li>
           <li><span class="ic">✓</span><span data-i18n="p7.a2">Real trades on video, with the reasoning behind every decision.</span></li>
           <li><span class="ic">✓</span><span data-i18n="p7.a3">Lifetime access, including the new classes we add on this subject.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p7.a5">Leave your questions for the mentors under each class.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.a5">Leave your questions under each class and we will answer them.</span></li>
           <li><span class="ic">✓</span><span data-i18n="p7.a4">Includes the private Tradeable community.</span></li>
           {% else %}
-          <li><span class="ic">✓</span><span data-i18n="p7.b1">A private one-hour video call with one of the mentors.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.b1">A private one-hour video call with Gabriel or Mauro.</span></li>
           <li><span class="ic">✓</span><span data-i18n="p7.b2">We review your trades, your charts and your questions together.</span></li>
-          <li><span class="ic">✓</span><span data-i18n="p7.b5">In Spanish or English, depending on the mentor.</span></li>
+          <li><span class="ic">✓</span><span data-i18n="p7.b5">In Spanish or English, depending on who leads the session.</span></li>
           <li><span class="ic">✓</span><span data-i18n="p7.b4">Includes the private Tradeable community.</span></li>
           {% endif %}
         </ul>
@@ -117,6 +117,6 @@
     or a guarantee of results. Trading involves substantial risk of loss.
   </footer>
 
-  <script src="/static/improve_i18n.js" defer></script>
+  <script src="{{ estatico('improve_i18n.js') }}" defer></script>
 </body>
 </html>

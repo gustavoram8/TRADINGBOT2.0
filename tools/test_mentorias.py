@@ -4,8 +4,8 @@
     python3 tools/test_mentorias.py
 
 Recorre lo que el dueño decidió con su socio:
-  · DOS productos: el curso grabado ($100, pago único) y la 1/1 de una hora
-    ($100, se reserva desde el calendario — fase 2). Los 6 paquetes viejos ya
+  · DOS productos: el curso grabado ($99.99, pago único) y la 1/1 de una hora
+    ($99.99, se reserva desde el calendario — fase 2). Los 6 paquetes viejos ya
     no se pueden comprar.
   · El curso se cobra por PayPal o USDT (antes solo sabía Stripe, que está
     apagado: el cliente acababa en "pago pendiente" sin poder pagar).
@@ -51,7 +51,7 @@ def falso_paypal(method, path, payload=None, request_id=None):
     cap = {'id': ESTADO['orden'], 'status': 'COMPLETED',
            'purchase_units': [{'payments': {'captures': [{
                'id': 'CAPM', 'status': 'COMPLETED',
-               'amount': {'value': '100.00', 'currency_code': 'USD'}}]}}]}
+               'amount': {'value': '99.99', 'currency_code': 'USD'}}]}}]}
     if path.endswith('/v2/checkout/orders'):
         ESTADO['ultimo_pp'] = payload
         return 201, {'id': ESTADO['orden'], 'status': 'CREATED',
@@ -65,7 +65,7 @@ def falso_cripto(method, path, payload=None):
     if path == '/invoice':
         ESTADO['ultima_factura'] = payload
         return {'id': 'INV9', 'invoice_url': 'https://cripto.test/pagar'}
-    return {'data': [{'payment_status': ESTADO['cripto'], 'actually_paid': 100,
+    return {'data': [{'payment_status': ESTADO['cripto'], 'actually_paid': 99.99,
                       'pay_currency': 'usdttrc20', 'payin_hash': 'H'}]}
 
 
@@ -144,8 +144,16 @@ check('los PRECIOS van antes que el enlace a los mentores',
       html.index('class="pamt"') < html.index('href="/improve/apply"'))
 check('los mentores ya NO están en la oferta, solo el enlace',
       'Gabriel Celis' not in html and 'p10.metBtn' in html)
-check('a la vista en las tarjetas: curso no reembolsable y 1/1 con 24 h',
-      'p7.a6' in html and 'p7.b6' in html)
+check('"sin reembolso" ya NO va en la tarjeta: es la 1ª condición antes de pagar (dueño, 18-dic)',
+      'p7.a6' not in html and 'p7.b6' in html
+      and html.index('p9.refund') < html.index('p9.course'))
+check('precios a $99.99 en las tarjetas y en el carrito',
+      html.count('<span class="pamt">99.99</span>') == 2 and 'data-price="$99.99"' in html)
+check('vuelve la introducción y el para quién es / no es',
+      all(k in html for k in ('p10.i1', 'p10.i2', 'p10.i3', 'p10.forT', 'p10.notT')))
+import re as _re
+check('🔴 la página de planes no dice "mentor(es)" (dueño, 13 y 18-dic)',
+      not _re.search(r'\bmentor(e?s)?\b', _re.sub(r'<!--.*?-->', '', html, flags=_re.S), _re.I))
 check('las condiciones siguen en la página, plegadas, con enlace a los T&C',
       '<details class="pl-conds">' in html and 'p9.cancel' in html and 'href="/terms"' in html)
 h2 = c.get('/improve/apply').get_data(as_text=True)
@@ -190,11 +198,11 @@ check('manda a PayPal', r.status_code == 303 and 'paypal.test' in r.headers['Loc
 with A.app.app_context():
     o = A.MentorshipOrder.query.filter_by(user_id=UCURSO).first()
     OID = o.id
-    check('🔴 al precio del SERVIDOR ($100), el "price" del cliente se ignora',
-          o.price == 100.0 and o.kind == 'library', (o.price, o.kind))
+    check('🔴 al precio del SERVIDOR ($99.99), el "price" del cliente se ignora',
+          o.price == 99.99 and o.kind == 'library', (o.price, o.kind))
     check('🔴 el pedido guarda la hora de la renuncia (prueba ante una disputa)', o.waiver_at is not None)
-check('PayPal recibe $100.00 y la referencia ment-N',
-      ESTADO['ultimo_pp']['purchase_units'][0]['amount']['value'] == '100.00'
+check('PayPal recibe $99.99 y la referencia ment-N',
+      ESTADO['ultimo_pp']['purchase_units'][0]['amount']['value'] == '99.99'
       and ESTADO['ultimo_pp']['purchase_units'][0]['custom_id'] == 'ment-%d' % OID)
 check('y vuelve a la página de mentorías',
       '/mentorship/paypal/return/%d' % OID
@@ -209,15 +217,15 @@ with A.app.app_context():
     check('🔴 el plan del sitio NO se tocó', A.db.session.get(A.User, UCURSO).plan == 'free')
     check('sin fila en el libro de planes (no comisiona socio)',
           A.SaleBreakdown.query.count() == 0)
-check('UN WhatsApp de venta, que dice Mentoría y $100',
-      len(avisos) == 1 and 'Mentoría' in avisos[0] and '$100.00' in avisos[0], avisos)
+check('UN WhatsApp de venta, que dice Mentoría y $99.99',
+      len(avisos) == 1 and 'Mentoría' in avisos[0] and '$99.99' in avisos[0], avisos)
 r = c.get('/mentorship/checkout/status/%d' % OID)
 check('la página de estado dice que ya está dentro',
       r.status_code == 200 and 'mco.successTitle' in r.get_data(as_text=True))
 del avisos[:]
 evento = {'event_type': 'PAYMENT.CAPTURE.COMPLETED',
           'resource': {'id': 'CAPM', 'status': 'COMPLETED',
-                       'custom_id': 'ment-%d' % OID, 'amount': {'value': '100.00'}}}
+                       'custom_id': 'ment-%d' % OID, 'amount': {'value': '99.99'}}}
 for _ in range(2):
     r = c.post('/webhook/paypal', json=evento)
 check('el webhook repetido se acepta y NO re-avisa',
@@ -242,7 +250,7 @@ print('── 5 · una 1/1: comunidad sí, clases no')
 with A.app.app_context():
     A.db.session.add(A.MentorshipOrder(
         user_id=UUNO, sku='one_on_one', kind='meetings', label='1-on-1',
-        price=100.0, status='paid', payment_method='paypal'))
+        price=99.99, status='paid', payment_method='paypal'))
     A.db.session.commit()
 u = cliente('unoauno')
 check('entra al área', u.get('/mentorship/area').status_code == 200)
@@ -266,8 +274,8 @@ check('manda a la factura cripto', r.status_code == 303
 with A.app.app_context():
     o = A.MentorshipOrder.query.filter_by(user_id=UCRIPTO).first()
     KID = o.id
-check('factura por $100 con referencia mentorship-N',
-      ESTADO['ultima_factura']['price_amount'] == 100.0
+check('factura por $99.99 con referencia mentorship-N',
+      ESTADO['ultima_factura']['price_amount'] == 99.99
       and ESTADO['ultima_factura']['order_id'] == 'mentorship-%d' % KID)
 check('y vuelve al estado de MENTORÍAS (no al de planes)',
       '/mentorship/checkout/status/%d' % KID in ESTADO['ultima_factura']['success_url'])
@@ -280,7 +288,7 @@ check('y la página dice que espera el pago',
       'mco.waitTitle' in r.get_data(as_text=True))
 ESTADO['cripto'] = 'finished'
 cuerpo = {'order_id': 'mentorship-%d' % KID, 'payment_status': 'finished',
-          'actually_paid': 100, 'pay_currency': 'usdttrc20'}
+          'actually_paid': 99.99, 'pay_currency': 'usdttrc20'}
 firma = hmac.new(b's3cr3t', json.dumps(cuerpo, sort_keys=True,
                                        separators=(',', ':')).encode(),
                  hashlib.sha512).hexdigest()
@@ -299,7 +307,7 @@ check('y ya ve las clases', k.get('/api/ment/folder/%d' % CARPETA).status_code =
 print('── 7 · el barrido de /admin')
 with A.app.app_context():
     o = A.MentorshipOrder(user_id=UNADA, sku='course', kind='library',
-                          label='Recorded course', price=100.0, status='pending',
+                          label='Recorded course', price=99.99, status='pending',
                           payment_method='paypal', provider_ref='PPM-1')
     A.db.session.add(o)
     A.db.session.commit()

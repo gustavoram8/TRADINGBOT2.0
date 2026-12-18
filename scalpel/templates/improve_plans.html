@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/improve.css" />
+  <link rel="stylesheet" href="{{ estatico('improve.css') }}" />
 </head>
 <body>
   <div class="amb" aria-hidden="true"></div>
@@ -33,14 +33,39 @@
     <div class="chapter plans-chapter">
       <!-- 2026-12-13 (decisión del dueño): el embudo de 6 páginas se volvió DOS.
            Esta es la 1ª: gancho de dos líneas y los precios en la primera
-           pantalla. Los mentores y el formulario viven en la 2ª (/improve/apply). -->
+           pantalla. Quién enseña y el formulario viven en la 2ª (/improve/apply). -->
       <div class="eyebrow"><span data-i18n="p10.eyebrow">Tradeable mentoring</span></div>
 
       <h2 class="ch-title" data-i18n-html="p10.title">Knowing what to do is not the same as <span class="accent">doing it.</span></h2>
 
+      <!-- 2026-12-18 (dueño): vuelve la introducción, condensada en UNA página:
+           "no es lo mismo… y cuando no consigues respuestas…" + para quién es. -->
       <div class="prose">
-        <p class="lead" data-i18n="p10.lead">Two ways to work on it with active traders: at your own pace, or one on one.</p>
+        <p data-i18n="p10.i1">It is not the same to study the market as to trade it. It is not the same to know where to enter as to execute with real money at stake, or to review a losing trade on your own as to have someone who has been there point out what you cannot see.</p>
+        <p data-i18n="p10.i2">When your trading is not giving you answers, the usual reaction is to look for more: another strategy, another course, more hours in front of the screen. Information is rarely what is missing. What is usually missing is seeing clearly where what you know and what you do part ways, and why.</p>
+        <p data-i18n="p10.i3">That is what this space is for. We work on your process (analysis, execution and emotional management) on your own charts, with traders who trade actively. It is education: there are no signals and no trades to copy.</p>
       </div>
+
+      <div class="duo fit">
+        <div class="way">
+          <div class="wlabel" data-i18n="p10.forT">It is for you if…</div>
+          <ul>
+            <li data-i18n="p10.for1">You already know the basics and still repeat the same mistakes.</li>
+            <li data-i18n="p10.for2">You know what to do, but when it is time to execute you hesitate or break your own rules.</li>
+            <li data-i18n="p10.for3">You want to understand the reasoning behind each decision, not copy someone else’s.</li>
+          </ul>
+        </div>
+        <div class="way not">
+          <div class="wlabel" data-i18n="p10.notT">It is not for you if…</div>
+          <ul>
+            <li data-i18n="p10.not1">You are looking for signals or for someone to trade for you.</li>
+            <li data-i18n="p10.not2">You expect guaranteed results or a shortcut.</li>
+            <li data-i18n="p10.not3">You are not willing to review your own trades honestly.</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="pl-lead" data-i18n="p10.lead">Two ways to work on it: at your own pace with the recorded course, or one on one with us.</p>
 
 
       <!-- Plan cards (2026-12-08): la oferta nueva tiene DOS productos.
@@ -50,32 +75,31 @@
         <section class="pcard">
           <div class="pname" data-i18n="p7.aLabel">Program 01 · Recorded course</div>
           <div class="ptag" data-i18n="p7.aTag">How we trade, explained from start to finish.</div>
-          <div class="pprice"><span class="pcur">$</span><span class="pamt">100</span><span class="pper" data-i18n="p7.once">one-time payment</span></div>
+          <div class="pprice"><span class="pcur">$</span><span class="pamt">99.99</span><span class="pper" data-i18n="p7.once">one-time payment</span></div>
           <div class="pdivider"></div>
           <ul class="pfeat">
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a1">Our strategy, our mindset and our risk management, in recorded classes.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a2">Real trades on video, with the reasoning behind every decision.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a3">Lifetime access, including the new classes we add on this subject.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a5">Leave your questions for the mentors under each class.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a5">Leave your questions under each class and we will answer them.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a4">Includes the private Tradeable community.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.a6">Non-refundable: access is immediate.</span></li>
           </ul>
           {% if ment_locked %}
           <button type="button" class="buy mlocked" disabled data-i18n="mlock.btn">🔒 Under construction</button>
           {% else %}
-          <button type="button" class="buy selectable" data-sku="course" data-name-key="p7.aName" data-price="$100" data-i18n="mcart.choose">Choose</button>
+          <button type="button" class="buy selectable" data-sku="course" data-name-key="p7.aName" data-price="$99.99" data-i18n="mcart.choose">Choose</button>
           {% endif %}
         </section>
         <section class="pcard">
           <div class="pname" data-i18n="p7.bLabel">Program 02 · 1-on-1 mentoring</div>
           <div class="ptag" data-i18n="p7.bTag">One hour with you and your charts.</div>
-          <div class="pprice"><span class="pcur">$</span><span class="pamt">100</span><span class="pper" data-i18n="p7.perSession">per 1-hour session</span></div>
+          <div class="pprice"><span class="pcur">$</span><span class="pamt">99.99</span><span class="pper" data-i18n="p7.perSession">per 1-hour session</span></div>
           <div class="pdivider"></div>
           <ul class="pfeat">
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b1">A private one-hour video call with one of the mentors.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b1">A private one-hour video call with Gabriel or Mauro.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b2">We review your trades, your charts and your questions together.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b3">One week a month, with limited slots: you choose the day and time.</span></li>
-            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b5">In Spanish or English, depending on the mentor.</span></li>
+            <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b5">In Spanish or English, depending on who leads the session.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b4">Includes the private Tradeable community.</span></li>
             <li><span class="pcheck"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="p7.b6">Cancel at least 24 hours in advance and you get your money back.</span></li>
           </ul>
@@ -84,27 +108,27 @@
       </div>
       <a class="pl-next" href="/improve/apply">
         <span class="pl-next-t" data-i18n="p10.metTitle">Who teaches?</span>
-        <span class="pl-next-b"><span data-i18n="p10.metBtn">Meet the mentors</span> →</span>
+        <span class="pl-next-b"><span data-i18n="p10.metBtn">Meet Gabriel and Mauro</span> →</span>
       </a>
 
       <details class="pl-conds">
         <summary data-i18n="p9.title">Key conditions — please read before purchasing</summary>
         <ul>
+          <li data-i18n-html="p9.refund"><b>The course is non-refundable.</b> Because access is granted immediately upon payment, the course payment is non-refundable, to the extent permitted by applicable law. Please review the description of the course content before purchasing.</li>
           <li data-i18n-html="p9.course"><b>Recorded course.</b> Access is personal and non-transferable, and the content is available for viewing on the platform only. Downloading, recording, reproducing or sharing it is not permitted.</li>
           <li data-i18n-html="p9.scope"><b>Course scope.</b> The payment covers this course and the classes added to it on the same subject matter. Tradeable determines which content constitutes a new course or programme on a different subject; such products are independent and may be sold separately. Content already included in your purchase is never withdrawn in order to be sold again.</li>
-          <li data-i18n-html="p9.refund"><b>Course payment.</b> Because access is granted immediately upon payment, the course payment is non-refundable, to the extent permitted by applicable law. Please review the description of the course content before purchasing.</li>
-          <li data-i18n-html="p9.lang"><b>Languages.</b> 1-on-1 sessions are delivered only in Spanish or English, in the language shown on the profile of the mentor you book. The language of a session is not grounds for a refund. The course and the community are in Spanish and/or English.</li>
-          <li data-i18n-html="p9.length"><b>Length of a 1-on-1 session.</b> Each session lasts up to 60 minutes. If the topics raised are covered sooner, the session ends at that point and is deemed delivered in full: the unused time is neither refunded nor carried over to another session, and the mentor is under no obligation to extend it.</li>
+          <li data-i18n-html="p9.lang"><b>Languages.</b> 1-on-1 sessions are delivered only in Spanish or English, in the language shown on the profile of the instructor you book. The language of a session is not grounds for a refund. The course and the community are in Spanish and/or English.</li>
+          <li data-i18n-html="p9.length"><b>Length of a 1-on-1 session.</b> Each session lasts up to 60 minutes. If the topics raised are covered sooner, the session ends at that point and is deemed delivered in full: the unused time is neither refunded nor carried over to another session, and the instructor is under no obligation to extend it.</li>
           <li data-i18n-html="p9.cancel"><b>Cancellation by the student.</b> If you cancel at least 24 hours before the scheduled start, the amount paid for the session is refunded in full. If you cancel later, or do not attend without notice, the session is deemed delivered; Tradeable may, at its sole discretion and on an exceptional basis, grant a refund.</li>
-          <li data-i18n-html="p9.late"><b>Late arrival.</b> The mentor will wait up to 15 minutes. After that, the session is treated as a non-attendance without notice. If you join within those 15 minutes, the session still ends at its scheduled time.</li>
-          <li data-i18n-html="p9.mcancel"><b>Cancellation by the mentor.</b> If a mentor cancels a session, the amount paid for it is refunded in full.</li>
-          <li data-i18n-html="p9.tech"><b>Technical issues.</b> Problems with your own connection or equipment give rise to neither a refund nor an extension. If the issue is attributable to Tradeable or to the mentor, Tradeable will refund or reschedule the session.</li>
-          <li data-i18n-html="p9.sess"><b>Nature of the sessions.</b> Mentors teach from their own experience. They do not provide signals, recommend specific trades, trade on your behalf or manage accounts, and they may end a session if any of these is insisted upon.</li>
-          <li data-i18n-html="p9.rec"><b>Recording.</b> Tradeable does not record sessions as standard and will do so only with your prior consent. You may not record a session without the mentor’s consent.</li>
+          <li data-i18n-html="p9.late"><b>Late arrival.</b> The instructor will wait up to 15 minutes. After that, the session is treated as a non-attendance without notice. If you join within those 15 minutes, the session still ends at its scheduled time.</li>
+          <li data-i18n-html="p9.mcancel"><b>Cancellation by the instructor.</b> If an instructor cancels a session, the amount paid for it is refunded in full.</li>
+          <li data-i18n-html="p9.tech"><b>Technical issues.</b> Problems with your own connection or equipment give rise to neither a refund nor an extension. If the issue is attributable to Tradeable or to the instructor, Tradeable will refund or reschedule the session.</li>
+          <li data-i18n-html="p9.sess"><b>Nature of the sessions.</b> Instructors teach from their own experience. They do not provide signals, recommend specific trades, trade on your behalf or manage accounts, and they may end a session if any of these is insisted upon.</li>
+          <li data-i18n-html="p9.rec"><b>Recording.</b> Tradeable does not record sessions as standard and will do so only with your prior consent. You may not record a session without the instructor’s consent.</li>
           <li data-i18n-html="p9.life"><b>What “lifetime” means.</b> Access lasts for as long as your account remains active and Tradeable operates the course or the community. If either is permanently discontinued, you will be notified at least 30 days in advance.</li>
           <li data-i18n-html="p9.comm"><b>Community.</b> Access is granted for life, subject to the community rules. Breaching them may result in the withdrawal of access without refund.</li>
           <li data-i18n-html="p9.dispute"><b>Payment disputes.</b> Opening a chargeback or payment dispute suspends access to all purchased benefits until the matter is resolved.</li>
-          <li data-i18n-html="p9.noprom"><b>No promise of results.</b> Sessions and classes are educational. Neither Tradeable nor the mentors guarantee any result, profit, or the passing of any evaluation.</li>
+          <li data-i18n-html="p9.noprom"><b>No promise of results.</b> Sessions and classes are educational. Neither Tradeable nor its instructors guarantee any result, profit, or the passing of any evaluation.</li>
         </ul>
         <p class="pl-more"><span data-i18n="p9.more">These conditions summarise the Terms and Conditions, which govern in the event of any discrepancy.</span> <a href="/terms" target="_blank" rel="noopener" data-i18n="p9.link">Read the Terms and Conditions</a></p>
       </details>
@@ -135,7 +159,7 @@
     </div>
   </form>
 
-  <script src="/static/improve_i18n.js" defer></script>
+  <script src="{{ estatico('improve_i18n.js') }}" defer></script>
   <script>
   (function(){
     function init(){
