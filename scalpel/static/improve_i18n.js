@@ -9,7 +9,7 @@
   var T = {
     en: {
       "p10.forLead": "You do not need to be struggling to want to improve. It is for any trader who wants to keep growing:",
-      "p10.notLine": "<b>It is not for you</b> if you are looking for signals, for someone to trade for you, or for guaranteed results.",
+      "p10.notLine": "<b>It is not for you</b> if you are looking for signals or for someone to trade for you.",
       "p7.aBadge": "Immediate access",
       "p7.bBadge": "Limited slots",
       "p10.metSub": "Their background, their specialty and the language each one teaches in.",
@@ -283,7 +283,7 @@
       },
     es: {
       "p10.forLead": "No hace falta que te vaya mal para querer mejorar. Es para cualquier trader que quiera seguir creciendo:",
-      "p10.notLine": "<b>No es para ti</b> si buscas señales, que alguien opere por ti o resultados garantizados.",
+      "p10.notLine": "<b>No es para ti</b> si buscas señales o que alguien opere por ti.",
       "p7.aBadge": "Acceso inmediato",
       "p7.bBadge": "Plazas limitadas",
       "p10.metSub": "Su trayectoria, su especialidad y en qué idioma imparte cada uno.",
@@ -552,7 +552,7 @@
       },
     fr: {
       "p10.forLead": "Pas besoin que les choses aillent mal pour vouloir progresser. C’est pour tout trader qui souhaite continuer à évoluer :",
-      "p10.notLine": "<b>Ce n’est pas pour vous</b> si vous cherchez des signaux, quelqu’un qui trade à votre place ou des résultats garantis.",
+      "p10.notLine": "<b>Ce n’est pas pour vous</b> si vous cherchez des signaux ou quelqu’un qui trade à votre place.",
       "p7.aBadge": "Accès immédiat",
       "p7.bBadge": "Places limitées",
       "p10.metSub": "Leur parcours, leur spécialité et la langue dans laquelle chacun enseigne.",
@@ -821,7 +821,7 @@
       },
     pt: {
       "p10.forLead": "Não é preciso estar indo mal para querer melhorar. É para qualquer trader que queira continuar evoluindo:",
-      "p10.notLine": "<b>Não é para você</b> se procura sinais, alguém que opere por você ou resultados garantidos.",
+      "p10.notLine": "<b>Não é para você</b> se procura sinais ou alguém que opere por você.",
       "p7.aBadge": "Acesso imediato",
       "p7.bBadge": "Vagas limitadas",
       "p10.metSub": "A trajetória, a especialidade e o idioma em que cada um ensina.",
