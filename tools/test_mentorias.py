@@ -150,7 +150,7 @@ check('"sin reembolso" ya NO va en la tarjeta: es la 1ª condición antes de pag
 check('precios a $99.99 en las tarjetas y en el carrito',
       html.count('<span class="pamt">99.99</span>') == 2 and 'data-price="$99.99"' in html)
 check('vuelve la introducción y el para quién es / no es',
-      all(k in html for k in ('p10.i1a', 'p10.i1b', 'p10.c1', 'p10.i2', 'p10.i3', 'p10.forT', 'p10.notT')))
+      all(k in html for k in ('p10.i1a', 'p10.i1b', 'p10.c1', 'p10.i2', 'p10.i3', 'p10.forT', 'p10.f8t', 'p10.notLine')))
 import re as _re
 check('🔴 la página de planes no dice "mentor(es)" (dueño, 13 y 18-dic)',
       not _re.search(r'\bmentor(e?s)?\b', _re.sub(r'<!--.*?-->', '', html, flags=_re.S), _re.I))

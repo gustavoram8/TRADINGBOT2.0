@@ -54,24 +54,21 @@
         <p data-i18n-html="p10.i3"><b>The point is not to copy how we trade, but to understand why we trade that way.</b> In the recorded course we explain it at your own pace; in one-on-one sessions we work on it with your own charts, so that you build your own judgement.</p>
       </div>
 
-      <div class="duo fit">
-        <div class="way">
-          <div class="wlabel" data-i18n="p10.forT">It is for you if…</div>
-          <ul>
-            <li data-i18n="p10.for1">You already know the basics and still repeat the same mistakes.</li>
-            <li data-i18n="p10.for2">You know what to do, but when it is time to execute you hesitate or break your own rules.</li>
-            <li data-i18n="p10.for3">You want to understand the reasoning behind each decision, not copy someone else’s.</li>
-          </ul>
+      <section class="forwho">
+        <h3 class="fw-title" data-i18n="p10.forT">Who it is for</h3>
+        <p class="fw-lead" data-i18n="p10.forLead">You do not need to be struggling to want to improve. It is for any trader who wants to keep growing:</p>
+        <div class="fw-grid">
+          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f1t">Just starting out</b><span data-i18n="p10.f1d">You want to learn on solid foundations from day one.</span></div></div>
+          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f2t">Trading for a while</b><span data-i18n="p10.f2d">You have experience and want to refine your method.</span></div></div>
+          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f3t">Going through a rough patch</b><span data-i18n="p10.f3d">You want to understand what is not working and how to fix it.</span></div></div>
+          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f4t">Doing well</b><span data-i18n="p10.f4d">You want to consolidate what works and take it further.</span></div></div>
+          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f5t">Looking for more precise entries</b><span data-i18n="p10.f5d">You want to understand what separates your winning trades from your losing ones.</span></div></div>
+          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f6t">Working on risk management</b><span data-i18n="p10.f6d">You want to manage risk with a clear, consistent plan.</span></div></div>
+          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f7t">Looking for a community</b><span data-i18n="p10.f7d">You want to be part of an active community of traders.</span></div></div>
+          <div class="ftile"><span class="fchk"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><div><b data-i18n="p10.f8t">Open to other perspectives</b><span data-i18n="p10.f8d">You want to meet other traders and compare how you trade.</span></div></div>
         </div>
-        <div class="way not">
-          <div class="wlabel" data-i18n="p10.notT">It is not for you if…</div>
-          <ul>
-            <li data-i18n="p10.not1">You are looking for signals or for someone to trade for you.</li>
-            <li data-i18n="p10.not2">You expect guaranteed results or a shortcut.</li>
-            <li data-i18n="p10.not3">You are not willing to review your own trades honestly.</li>
-          </ul>
-        </div>
-      </div>
+        <p class="fw-not" data-i18n-html="p10.notLine"><b>It is not for you</b> if you are looking for signals, for someone to trade for you, or for guaranteed results.</p>
+      </section>
 
       <p class="pl-lead" data-i18n="p10.lead">Choose where to start.</p>
 
@@ -81,6 +78,7 @@
            reserva eligiendo un cupo en el calendario de la semana de 1/1. -->
       <div class="plans plans-2">
         <section class="pcard">
+          <div class="pbadge" data-i18n="p7.aBadge">Immediate access</div>
           <div class="pname" data-i18n="p7.aLabel">Program 01 · Recorded course</div>
           <div class="ptag" data-i18n="p7.aTag">How we trade, explained from start to finish.</div>
           <div class="pprice"><span class="pcur">$</span><span class="pamt">99.99</span><span class="pper" data-i18n="p7.once">one-time payment</span></div>
@@ -99,6 +97,7 @@
           {% endif %}
         </section>
         <section class="pcard">
+          <div class="pbadge" data-i18n="p7.bBadge">Limited slots</div>
           <div class="pname" data-i18n="p7.bLabel">Program 02 · 1-on-1 mentoring</div>
           <div class="ptag" data-i18n="p7.bTag">One hour with you and your charts.</div>
           <div class="pprice"><span class="pcur">$</span><span class="pamt">99.99</span><span class="pper" data-i18n="p7.perSession">per 1-hour session</span></div>
@@ -115,12 +114,14 @@
         </section>
       </div>
       <a class="pl-next" href="/improve/apply">
-        <span class="pl-next-t" data-i18n="p10.metTitle">Who teaches?</span>
+        <span class="pl-av"><i>G</i><i>M</i></span>
+        <span class="pl-next-txt"><span class="pl-next-t" data-i18n="p10.metTitle">Who teaches?</span>
+          <span class="pl-next-s" data-i18n="p10.metSub">Their background, their specialty and the language each one teaches in.</span></span>
         <span class="pl-next-b"><span data-i18n="p10.metBtn">Meet Gabriel and Mauro</span> →</span>
       </a>
 
       <details class="pl-conds">
-        <summary data-i18n="p9.title">Key conditions — please read before purchasing</summary>
+        <summary><span class="cs-ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span><span class="cs-tx"><span data-i18n="p9.title">Key conditions — please read before purchasing</span><small data-i18n="p9.sub">Includes the course refund policy and the cancellation policy for 1-on-1 sessions.</small></span></summary>
         <ul>
           <li data-i18n-html="p9.refund"><b>The course is non-refundable.</b> Because access is granted immediately upon payment, the course payment is non-refundable, to the extent permitted by applicable law. Please review the description of the course content before purchasing.</li>
           <li data-i18n-html="p9.course"><b>Recorded course.</b> Access is personal and non-transferable, and the content is available for viewing on the platform only. Downloading, recording, reproducing or sharing it is not permitted.</li>

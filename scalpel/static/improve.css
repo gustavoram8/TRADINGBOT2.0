@@ -533,3 +533,80 @@ details.pl-conds[open] summary{margin-bottom:10px}
   display:flex; align-items:center; gap:10px; opacity:0; animation:imp-rise .9s ease .6s forwards}
 .cause::before{content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 10px rgba(224,168,61,.6)}
 @media (max-width:560px){.causes{grid-template-columns:1fr; gap:8px}}
+
+/* ══ 2026-12-18 (dueño): "para quién es" ampliado + tarjetas con presencia ══ */
+/* Para quién es */
+.forwho{max-width:860px; margin:46px auto 0; text-align:left}
+.fw-title{font-family:'Fraunces',Georgia,serif; font-weight:500; font-size:clamp(26px,3.6vw,34px); color:#f4f5fa; margin:0; text-align:center}
+.fw-lead{font-size:clamp(15.5px,2vw,17px); color:#cfd2dd; line-height:1.65; margin:10px auto 0; max-width:600px; text-align:center}
+.fw-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:24px}
+.ftile{display:flex; gap:13px; align-items:flex-start; padding:16px 18px; border-radius:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.09);
+  transition:border-color .2s, transform .2s, background .2s}
+.ftile:hover{border-color:rgba(224,168,61,.45); transform:translateY(-2px); background:linear-gradient(180deg,rgba(224,168,61,.08),rgba(255,255,255,.02))}
+.ftile b{display:block; font-size:15.5px; font-weight:600; color:#f4f5fa; line-height:1.35}
+.ftile span:not(.fchk){display:block; font-size:14px; color:#b9bdca; line-height:1.55; margin-top:3px}
+.fchk{flex:none; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1205; margin-top:1px; box-shadow:0 4px 12px rgba(224,168,61,.3)}
+.fchk svg{width:13px; height:13px; stroke:currentColor; stroke-width:3.2; fill:none}
+.fw-not{margin:16px 0 0; padding:13px 18px; border-radius:12px; font-size:14.5px; color:#b9bdca; line-height:1.55;
+  border:1px dashed rgba(255,255,255,.14); text-align:center}
+.fw-not b{color:#f4f5fa}
+@media (max-width:640px){.fw-grid{grid-template-columns:1fr}}
+
+/* Tarjetas de precio: borde dorado, brillo y precio protagonista */
+.plans.plans-2{max-width:780px; gap:24px; margin-top:28px}
+.pl-lead{margin-top:54px; font-family:'Fraunces',Georgia,serif; font-weight:500; font-size:clamp(24px,3.4vw,32px); color:#f4f5fa}
+.plans-2 .pcard{
+  border:1.5px solid transparent; border-radius:22px; padding:34px 28px 28px; overflow:hidden; isolation:isolate;
+  background:linear-gradient(180deg,#16171f,#0f1016) padding-box,
+             linear-gradient(160deg,rgba(245,196,99,.85),rgba(255,255,255,.07) 38%,rgba(255,255,255,.05) 62%,rgba(224,168,61,.6)) border-box;
+  box-shadow:0 22px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.2)}
+.plans-2 .pcard::before{content:""; position:absolute; inset:-40% -20% auto; height:260px; z-index:-1; pointer-events:none;
+  background:radial-gradient(closest-side,rgba(224,168,61,.22),transparent)}
+.plans-2 .pcard:hover{transform:translateY(-6px); box-shadow:0 30px 70px rgba(0,0,0,.5), 0 0 40px rgba(224,168,61,.16)}
+.pcard .pbadge{align-self:flex-start; font-size:11.5px; font-weight:700; letter-spacing:.04em; color:#1a1205;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold)); padding:5px 12px; border-radius:999px; margin-bottom:18px;
+  box-shadow:0 6px 18px rgba(224,168,61,.28)}
+.plans-2 .pcard .pname{font-size:14px}
+.plans-2 .pcard .ptag{font-family:'Fraunces',Georgia,serif; font-size:19px; color:#eceef5; line-height:1.35; min-height:0; margin:4px 0 22px}
+.plans-2 .pcard .pcur{font-size:24px; color:var(--gold); align-self:flex-start; margin-top:8px}
+.plans-2 .pcard .pamt{font-size:58px; font-weight:800;
+  background:linear-gradient(180deg,#fff3d6,var(--gold-bright) 55%,var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.plans-2 .pcard .pper{font-size:13.5px; color:#a6abbb}
+.plans-2 .pcard .pdivider{background:linear-gradient(90deg,rgba(224,168,61,.5),rgba(255,255,255,.06))}
+.plans-2 .pcard .pfeat li{font-size:14.5px; color:#cfd2dd; padding:7px 0}
+.plans-2 .pcard .pcheck{background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1205; width:20px; height:20px}
+.plans-2 .pcard .buy{padding:15px; font-size:15px; border-radius:13px; border:0;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold)); color:#1a1205; box-shadow:0 10px 26px rgba(224,168,61,.3)}
+.plans-2 .pcard .buy:hover{filter:brightness(1.07); color:#1a1205}
+.plans-2 .pcard .buy[disabled]{background:rgba(255,255,255,.06); color:#d6d9e3; box-shadow:none; border:1px solid rgba(224,168,61,.35); cursor:default; filter:none}
+
+/* ¿Quién enseña? */
+.pl-next{max-width:780px; margin-top:34px; padding:20px 24px; gap:18px; border-radius:20px;
+  border:1px solid rgba(224,168,61,.35); background:linear-gradient(120deg,rgba(224,168,61,.1),rgba(255,255,255,.025) 55%)}
+.pl-next:hover{border-color:var(--gold); background:linear-gradient(120deg,rgba(224,168,61,.16),rgba(255,255,255,.04) 55%)}
+.pl-av{display:flex; flex:none}
+.pl-av i{font-style:normal; width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:'Fraunces',Georgia,serif; font-size:20px; color:#1a1205; background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+  border:2px solid #0f1016}
+.pl-av i+i{margin-left:-12px; background:linear-gradient(180deg,#f2f3f7,#b9bdca)}
+.pl-next-txt{flex:1; text-align:left; display:flex; flex-direction:column; gap:3px}
+.pl-next-t{font-family:'Fraunces',Georgia,serif; font-weight:500; font-size:21px}
+.pl-next-s{font-size:14px; color:#b9bdca; line-height:1.5}
+.pl-next-b{color:#1a1205; background:linear-gradient(180deg,var(--gold-bright),var(--gold)); padding:11px 18px; border-radius:999px; font-size:14px}
+
+/* Condiciones clave */
+details.pl-conds{max-width:780px; margin-top:16px; padding:18px 22px; border-radius:20px;
+  border:1px solid rgba(255,255,255,.12); border-left:3px solid var(--gold); background:rgba(255,255,255,.035)}
+details.pl-conds summary{justify-content:flex-start; gap:14px}
+details.pl-conds summary::after{margin-left:auto; font-size:24px}
+.cs-ic{flex:none; width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center;
+  background:rgba(224,168,61,.14); color:var(--gold)}
+.cs-ic svg{width:19px; height:19px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round; stroke-linejoin:round}
+.cs-tx{display:flex; flex-direction:column; gap:3px; text-align:left}
+.cs-tx small{font-size:13px; font-weight:400; color:#b9bdca; line-height:1.45}
+.pl-conds li{font-size:14px; color:#c3c6d2}
+@media (max-width:560px){.pl-next{align-items:flex-start} .pl-next-b{align-self:stretch; text-align:center}}
+.plans-2 .pcard .ptag{min-height:2.7em}
+@media (max-width:860px){.plans-2 .pcard .ptag{min-height:0}}
