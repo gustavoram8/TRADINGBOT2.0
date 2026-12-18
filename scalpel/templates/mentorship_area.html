@@ -692,7 +692,7 @@
         +'</div></div></div>';
       el('ma-answer').innerHTML = d.last_answer
         ? '<div class="ma-answer"><div class="q">'+esc(T('ma.yourQ','Your question'))+': '+esc(d.last_answer.body)+'</div>'
-          +'<div class="a"><b style="color:#ff8296;font-size:11px;letter-spacing:.08em">'+esc(T('ma.mentorAnswer','INSTRUCTOR'))+'</b> — '+esc(d.last_answer.answer)+'</div></div>'
+          +'<div class="a"><b style="color:#ff8296;font-size:11px;letter-spacing:.08em">'+esc(T('ma.mentorAnswer','TRADEABLE'))+'</b> — '+esc(d.last_answer.answer)+'</div></div>'
         : '';
     }
     function pathHtml(folders){
@@ -850,7 +850,7 @@
         setDoneBtn(v.done);
         el('ma-v-comments').innerHTML=(d.comments||[]).map(function(c){
           var at=c.at_sec!=null?'<span class="at" data-seek="'+c.at_sec+'">'+esc(c.at)+'</span>':'';
-          return '<div class="row'+(c.is_mentor?' mentor':'')+'">'+at+'<b>'+esc(c.author)+(c.is_mentor?' · '+esc(T('ma.mentorAnswer','INSTRUCTOR')):'')+'</b> — '+esc(c.body)+'</div>';
+          return '<div class="row'+(c.is_mentor?' mentor':'')+'">'+at+'<b>'+esc(c.author)+(c.is_mentor?' · '+esc(T('ma.mentorAnswer','TRADEABLE')):'')+'</b> — '+esc(c.body)+'</div>';
         }).join('')||'<div class="ma-empty" data-i18n="ma.firstComment">Be the first to comment.</div>';
         /* chapters */
         el('ma-v-chaps').innerHTML=(v.chapters||[]).map(function(c){
@@ -964,7 +964,7 @@
         return '<span data-e="'+k+'" class="'+(m.my_reaction===k?'mine':'')+'">'+k+' '+m.reactions[k]+'</span>';
       }).join('');
       return '<div class="'+cls+'" data-mid="'+m.id+'">'
-        +'<div class="who"><b>'+esc(m.author)+(m.is_mentor?' · '+esc(T('ma.mentorAnswer','INSTRUCTOR')):'')+'</b>'+(m.pinned?' 📌':'')+'</div>'
+        +'<div class="who"><b>'+esc(m.author)+(m.is_mentor?' · '+esc(T('ma.mentorAnswer','TRADEABLE')):'')+'</b>'+(m.pinned?' 📌':'')+'</div>'
         +(m.reply_to?'<div class="rep">↩ '+esc(m.reply_to.author)+': '+esc(m.reply_to.body)+'</div>':'')
         +'<div class="bub">'+esc(m.body)
         +(m.image?'<a href="'+m.image+'" target="_blank" rel="noopener"><img src="'+m.image+'" alt="" loading="lazy"/></a>':'')+'</div>'
@@ -1045,7 +1045,7 @@
       J('/api/ment/questions').then(function(d){
         el('ma-q-list').innerHTML=(d.questions||[]).map(function(q){
           var ans=q.answer
-            ?'<div class="aa"><b data-i18n="ma.mentorAnswer">INSTRUCTOR</b><br>'+esc(q.answer)+'</div>'
+            ?'<div class="aa"><b data-i18n="ma.mentorAnswer">TRADEABLE</b><br>'+esc(q.answer)+'</div>'
             :(IS_MENTOR
               ?'<div style="margin-top:8px;display:flex;gap:7px"><input class="ma-input" data-qin="'+q.id+'" placeholder="Answer…"/><button class="ma-btn" data-qans="'+q.id+'">↳</button></div>'
               :'<div class="wait" data-i18n="ma.waiting">Waiting for an answer…</div>');
