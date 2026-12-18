@@ -610,3 +610,83 @@ details.pl-conds summary::after{margin-left:auto; font-size:24px}
 @media (max-width:560px){.pl-next{align-items:flex-start} .pl-next-b{align-self:stretch; text-align:center}}
 .plans-2 .pcard .ptag{min-height:2.7em}
 @media (max-width:860px){.plans-2 .pcard .ptag{min-height:0}}
+
+/* ══ 2026-12-18 (dueño eligió el modelo 22 del catálogo: combinación 4+5+6) ══
+   Luz azul de fondo, tarjeta del curso en azul sólido, la de 1/1 en negro,
+   bordes de plata, precios enormes en Archivo y acentos en amarillo.
+   Todo el texto en blanco: nada de grises. Solo aplica a body.m22 (/improve/plans). */
+body.m22{--gold:#ffd84d; --gold-bright:#ffe27a; --gold-deep:#e0b400; --blue:#004feb; --silver:linear-gradient(150deg,#fff,#8a8a8a 35%,#2b2b2b 60%,#d8d8d8);
+  background:#03050f}
+.m22 .amb::before{left:0; top:0; width:100%; height:100%; max-width:none; max-height:none; transform:none; animation:none;
+  background:radial-gradient(50% 45% at 12% 14%,rgba(0,79,235,.5),transparent 70%),
+             radial-gradient(40% 40% at 90% 32%,rgba(0,200,255,.22),transparent 70%),
+             radial-gradient(60% 45% at 50% 105%,rgba(40,90,255,.35),transparent 70%)}
+.m22 .amb::after{opacity:.5}
+.m22 .eyebrow{color:#ffd84d}
+.m22 h2.ch-title{font-family:'Archivo',sans-serif; font-weight:900; font-stretch:92%; letter-spacing:-.015em; color:#fff}
+.m22 .accent{color:#ffd84d; background:none; -webkit-text-fill-color:#ffd84d}
+.m22 .plans-chapter .prose p,.m22 .plans-chapter .prose.intro3 p:first-child{color:#eef2ff}
+.m22 .plans-chapter .prose.intro3 p.i-lead{font-family:'Archivo',sans-serif; font-weight:700; font-stretch:95%; color:#fff; letter-spacing:-.01em}
+.m22 .plans-chapter .prose.intro3 b{color:#fff; font-weight:700; background:linear-gradient(transparent 62%,rgba(255,216,77,.28) 62%)}
+
+/* tres causas: bloques sólidos */
+.m22 .cause{border:2px solid transparent; border-radius:16px; color:#fff; font-weight:700; font-size:16px;
+  background:linear-gradient(rgba(0,79,235,.9),rgba(0,60,200,.9)) padding-box,var(--silver) border-box}
+.m22 .cause::before{background:#ffd84d; box-shadow:none; width:9px; height:9px}
+
+/* ¿Para quién es? */
+.m22 .fw-title{font-family:'Archivo',sans-serif; font-weight:900; font-stretch:90%; text-transform:uppercase; letter-spacing:-.005em; color:#fff}
+.m22 .fw-lead{color:#eef2ff}
+.m22 .ftile{background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.24); border-radius:18px;
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+.m22 .ftile:hover{background:rgba(0,79,235,.35); border-color:rgba(255,255,255,.6)}
+.m22 .ftile b{color:#fff; font-weight:700}
+.m22 .ftile span:not(.fchk){color:#e6ebfa}
+.m22 .fchk{background:#ffd84d; color:#111; box-shadow:none}
+.m22 .fw-not{color:#eef2ff; border:1.5px dashed rgba(255,255,255,.3)}
+.m22 .fw-not b{color:#ffd84d}
+
+/* Tarjetas de precio */
+.m22 .pl-lead{font-family:'Archivo',sans-serif; font-weight:900; font-stretch:90%; text-transform:uppercase; color:#fff}
+.m22 .plans-2 .pcard{border:3px solid transparent; border-radius:26px; color:#fff;
+  background:linear-gradient(rgba(0,79,235,.9),rgba(0,60,200,.9)) padding-box,var(--silver) border-box;
+  box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.m22 .plans-2 .pcard+.pcard{background:linear-gradient(rgba(8,8,10,.9),rgba(8,8,10,.9)) padding-box,var(--silver) border-box}
+.m22 .plans-2 .pcard::before{display:none}
+.m22 .plans-2 .pcard:hover{box-shadow:0 36px 70px rgba(0,0,0,.5),0 0 40px rgba(0,120,255,.25)}
+.m22 .pcard .pbadge{background:#ffd84d; color:#111; box-shadow:none}
+.m22 .plans-2 .pcard .pname{color:#dbe5ff; font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:12.5px}
+.m22 .plans-2 .pcard .ptag{font-family:'Archivo',sans-serif; font-weight:800; font-stretch:100%; font-size:23px; color:#fff; line-height:1.15}
+.m22 .plans-2 .pcard .pcur{font-family:'Archivo',sans-serif; font-weight:900; font-size:30px; color:#fff}
+.m22 .plans-2 .pcard .pamt{font-family:'Archivo',sans-serif; font-weight:900; font-stretch:78%; font-size:84px; line-height:.95; letter-spacing:-.03em;
+  background:none; -webkit-background-clip:border-box; background-clip:border-box; color:#fff; -webkit-text-fill-color:#fff; text-shadow:0 10px 24px rgba(0,0,0,.25)}
+.m22 .plans-2 .pcard .pper{color:#fff; font-weight:600}
+.m22 .plans-2 .pcard .pdivider{background:rgba(255,255,255,.28)}
+.m22 .plans-2 .pcard .pfeat li{color:#fff; font-weight:500}
+.m22 .plans-2 .pcard .pcheck{background:#ffd84d; color:#111}
+.m22 .plans-2 .pcard .buy{background:#fff; color:#0036b8; border-radius:999px; box-shadow:0 10px 26px rgba(0,0,0,.25); font-weight:800}
+.m22 .plans-2 .pcard .buy:hover{color:#0036b8; filter:brightness(.96)}
+.m22 .plans-2 .pcard .buy.selectable.sel{background:#ffd84d; color:#111}
+.m22 .plans-2 .pcard .buy[disabled]{background:rgba(255,255,255,.1); color:#fff; border:1.5px solid rgba(255,216,77,.7); box-shadow:none}
+
+/* ¿Quién enseña? */
+.m22 .pl-next{border:2px solid transparent; border-radius:22px;
+  background:linear-gradient(rgba(8,8,10,.88),rgba(8,8,10,.88)) padding-box,var(--silver) border-box}
+.m22 .pl-next:hover{background:linear-gradient(rgba(0,60,200,.9),rgba(0,60,200,.9)) padding-box,var(--silver) border-box}
+.m22 .pl-av i{font-family:'Archivo',sans-serif; font-weight:900; background:#004feb; color:#fff; border-color:#08080a}
+.m22 .pl-av i+i{background:#ffd84d; color:#111}
+.m22 .pl-next-t{font-family:'Archivo',sans-serif; font-weight:800; color:#fff}
+.m22 .pl-next-s{color:#e6ebfa}
+.m22 .pl-next-b{background:#ffd84d; color:#111; font-weight:800}
+
+/* Condiciones clave */
+.m22 details.pl-conds{border:1.5px solid rgba(255,255,255,.24); border-left:4px solid #ffd84d; border-radius:20px;
+  background:rgba(255,255,255,.07); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px)}
+.m22 .cs-ic{background:#ffd84d; color:#111}
+.m22 .cs-tx span{color:#fff}
+.m22 .cs-tx small{color:#e6ebfa}
+.m22 .pl-conds li{color:#eef2ff}
+.m22 .pl-conds li b{color:#fff}
+@media (max-width:560px){.m22 .plans-2 .pcard .pamt{font-size:70px}}
+.m22 .reassure{color:#d3d9ea}
+.m22 footer.legal{color:#aab3c9}
