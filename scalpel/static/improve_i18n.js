@@ -8,9 +8,9 @@
 (function () {
   var T = {
     en: {
-      "p10.i1": "It is not the same to study the market as to trade it. It is not the same to know where to enter as to execute with real money at stake, or to review a losing trade on your own as to have someone who has been there point out what you cannot see.",
-      "p10.i2": "When your trading is not giving you answers, the usual reaction is to look for more: another strategy, another course, more hours in front of the screen. Information is rarely what is missing. What is usually missing is seeing clearly where what you know and what you do part ways, and why.",
-      "p10.i3": "That is what this space is for. We work on your process (analysis, execution and emotional management) on your own charts, with traders who trade actively. It is education: there are no signals and no trades to copy.",
+      "p10.i1": "Understanding a strategy is one thing; applying it consistently, trade after trade, is something else entirely. When your results do not reflect what you know, the cause is rarely something you have yet to learn: it usually lies in how you execute, how you manage risk or how you respond to pressure in the moment.",
+      "p10.i2": "Closing that gap takes years of study, testing and mistakes, and most traders do it on their own. We decided to document our path: the strategy we apply, how we manage risk, how we work on mindset and the reasoning behind every decision, explained from start to finish.",
+      "p10.i3": "The point is not to copy how we trade, but to understand why we trade that way. In the recorded course we explain it at your own pace; in one-on-one sessions we work on it with your own charts, so that you build your own judgement.",
       "p10.forT": "It is for you if…",
       "p10.for1": "You already know the basics and still repeat the same mistakes.",
       "p10.for2": "You know what to do, but when it is time to execute you hesitate or break your own rules.",
@@ -23,7 +23,7 @@
       "p5.clEn": "English",
       "p10.eyebrow": "Tradeable mentoring",
       "p10.title": "Knowing what to do is not the same as <span class=\"accent\">doing it.</span>",
-      "p10.lead": "Two ways to work on it: at your own pace with the recorded course, or one on one with us.",
+      "p10.lead": "Choose where to start.",
       "p10.metTitle": "Who teaches?",
       "p10.metBtn": "Meet Gabriel and Mauro",
       "p7.a6": "Non-refundable: access is immediate.",
@@ -255,9 +255,9 @@
       
       },
     es: {
-      "p10.i1": "No es lo mismo estudiar el mercado que operarlo. No es lo mismo saber dónde entrar que ejecutar con dinero real en juego, ni repasar a solas un trade perdedor que tener a alguien que ya pasó por ahí y te señale lo que tú no ves.",
-      "p10.i2": "Cuando tu trading no te da respuestas, lo habitual es buscar más: otra estrategia, otro curso, más horas frente a la pantalla. Rara vez es información lo que falta. Lo que suele faltar es ver con claridad en qué punto se separa lo que sabes de lo que haces, y por qué.",
-      "p10.i3": "Para eso existe este espacio. Trabajamos tu proceso (el análisis, la ejecución y la gestión emocional) sobre tus propios gráficos, con traders que operan en activo. Es formación: no hay señales ni operaciones que copiar.",
+      "p10.i1": "Entender una estrategia es una cosa; aplicarla con consistencia, operación tras operación, es otra muy distinta. Cuando los resultados no reflejan lo que sabes, la causa rara vez está en lo que te falta aprender: suele estar en cómo ejecutas, cómo gestionas el riesgo o cómo respondes a la presión del momento.",
+      "p10.i2": "Cerrar esa distancia lleva años de estudio, de pruebas y de errores, y la mayoría de los traders lo hace en solitario. Nosotros decidimos documentar nuestro camino: la estrategia que aplicamos, cómo gestionamos el riesgo, cómo trabajamos la mentalidad y el razonamiento detrás de cada decisión, explicado de principio a fin.",
+      "p10.i3": "No se trata de copiar cómo operamos, sino de entender por qué lo hacemos así. En el curso grabado lo explicamos a tu ritmo; en las sesiones uno a uno lo trabajamos sobre tus propios gráficos, para que construyas tu propio criterio.",
       "p10.forT": "Es para ti si…",
       "p10.for1": "Ya conoces lo básico y aun así repites los mismos errores.",
       "p10.for2": "Sabes lo que tienes que hacer, pero al momento de ejecutar dudas o te saltas tus reglas.",
@@ -270,7 +270,7 @@
       "p5.clEn": "Inglés",
       "p10.eyebrow": "Mentorías Tradeable",
       "p10.title": "Saber qué hacer no es lo mismo que <span class=\"accent\">hacerlo.</span>",
-      "p10.lead": "Dos formas de trabajarlo: a tu ritmo con el curso grabado, o uno a uno con nosotros.",
+      "p10.lead": "Elige por dónde empezar.",
       "p10.metTitle": "¿Quién enseña?",
       "p10.metBtn": "Conoce a Gabriel y a Mauro",
       "p7.a6": "Sin reembolso: el acceso es inmediato.",
@@ -497,9 +497,9 @@
       
       },
     fr: {
-      "p10.i1": "Étudier le marché et le trader, ce n’est pas la même chose. Savoir où entrer et exécuter avec de l’argent réel en jeu non plus, pas plus que revoir seul un trade perdant et avoir à ses côtés quelqu’un qui est déjà passé par là et vous montre ce que vous ne voyez pas.",
-      "p10.i2": "Quand votre trading ne vous apporte pas de réponses, le réflexe habituel est d’en chercher davantage : une autre stratégie, une autre formation, plus d’heures devant l’écran. C’est rarement l’information qui manque. Ce qui manque, le plus souvent, c’est de voir clairement à quel moment ce que vous savez et ce que vous faites se séparent, et pourquoi.",
-      "p10.i3": "C’est la raison d’être de cet espace. Nous travaillons votre processus (l’analyse, l’exécution et la gestion émotionnelle) sur vos propres graphiques, avec des traders en activité. C’est de la formation : il n’y a ni signaux ni opérations à copier.",
+      "p10.i1": "Comprendre une stratégie est une chose ; l’appliquer avec constance, opération après opération, en est une tout autre. Lorsque vos résultats ne reflètent pas ce que vous savez, la cause se trouve rarement dans ce qu’il vous reste à apprendre : elle tient le plus souvent à votre façon d’exécuter, de gérer le risque ou de réagir à la pression du moment.",
+      "p10.i2": "Combler cet écart demande des années d’étude, d’essais et d’erreurs, et la plupart des traders le font seuls. Nous avons choisi de documenter notre propre parcours : la stratégie que nous appliquons, notre gestion du risque, notre travail sur l’état d’esprit et le raisonnement derrière chaque décision, expliqués du début à la fin.",
+      "p10.i3": "Il ne s’agit pas de copier notre façon de trader, mais de comprendre pourquoi nous tradons ainsi. Dans le cours enregistré, nous l’expliquons à votre rythme ; lors des séances en tête-à-tête, nous le travaillons sur vos propres graphiques, pour que vous construisiez votre propre jugement.",
       "p10.forT": "C’est pour vous si…",
       "p10.for1": "Vous connaissez déjà les bases et répétez pourtant les mêmes erreurs.",
       "p10.for2": "Vous savez ce qu’il faut faire, mais au moment d’exécuter vous hésitez ou enfreignez vos propres règles.",
@@ -512,7 +512,7 @@
       "p5.clEn": "Anglais",
       "p10.eyebrow": "Mentorat Tradeable",
       "p10.title": "Savoir quoi faire, ce n’est pas la même chose que <span class=\"accent\">le faire.</span>",
-      "p10.lead": "Deux façons d’y travailler : à votre rythme avec le cours enregistré, ou en tête-à-tête avec nous.",
+      "p10.lead": "Choisissez par où commencer.",
       "p10.metTitle": "Qui enseigne ?",
       "p10.metBtn": "Découvrez Gabriel et Mauro",
       "p7.a6": "Non remboursable : l’accès est immédiat.",
@@ -739,9 +739,9 @@
       
       },
     pt: {
-      "p10.i1": "Não é a mesma coisa estudar o mercado e operá-lo. Não é a mesma coisa saber onde entrar e executar com dinheiro real em jogo, nem revisar sozinho um trade perdedor e ter ao lado alguém que já passou por isso e aponta o que você não vê.",
-      "p10.i2": "Quando o seu trading não traz respostas, a reação comum é buscar mais: outra estratégia, outro curso, mais horas na frente da tela. Raramente é informação o que falta. O que costuma faltar é enxergar com clareza em que ponto o que você sabe se separa do que você faz, e por quê.",
-      "p10.i3": "É para isso que existe este espaço. Trabalhamos o seu processo (a análise, a execução e a gestão emocional) sobre os seus próprios gráficos, com traders em atividade. É formação: não há sinais nem operações para copiar.",
+      "p10.i1": "Entender uma estratégia é uma coisa; aplicá-la com consistência, operação após operação, é outra bem diferente. Quando os resultados não refletem o que você sabe, a causa raramente está no que falta aprender: costuma estar em como você executa, como gerencia o risco ou como reage à pressão do momento.",
+      "p10.i2": "Fechar essa distância leva anos de estudo, de testes e de erros, e a maioria dos traders faz isso sozinha. Nós decidimos documentar o nosso caminho: a estratégia que aplicamos, como gerenciamos o risco, como trabalhamos a mentalidade e o raciocínio por trás de cada decisão, explicados do início ao fim.",
+      "p10.i3": "Não se trata de copiar como operamos, mas de entender por que operamos assim. No curso gravado explicamos no seu ritmo; nas sessões individuais trabalhamos sobre os seus próprios gráficos, para que você construa o seu próprio critério.",
       "p10.forT": "É para você se…",
       "p10.for1": "Você já conhece o básico e mesmo assim repete os mesmos erros.",
       "p10.for2": "Você sabe o que tem que fazer, mas na hora de executar hesita ou quebra as próprias regras.",
@@ -754,7 +754,7 @@
       "p5.clEn": "Inglês",
       "p10.eyebrow": "Mentorias Tradeable",
       "p10.title": "Saber o que fazer não é o mesmo que <span class=\"accent\">fazer.</span>",
-      "p10.lead": "Duas formas de trabalhar isso: no seu ritmo com o curso gravado, ou individualmente com a gente.",
+      "p10.lead": "Escolha por onde começar.",
       "p10.metTitle": "Quem ensina?",
       "p10.metBtn": "Conheça Gabriel e Mauro",
       "p7.a6": "Sem reembolso: o acesso é imediato.",
